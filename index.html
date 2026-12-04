@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5c158">
+  <meta name="theme-color" content="#121212">
   <link rel="manifest" href="manifest.json?v=zur1">
   <link rel="icon" href="icon-192.png?v=zur1">
   <link rel="apple-touch-icon" href="icon-192.png?v=zur1">
@@ -712,18 +712,29 @@
       border-radius:6px !important;
       background:rgba(255,255,255,.06) !important;
     }
-    /* Unified Professional Logout Pill across Admin, Inventory, SUP/TSO, Form & Profile */
+    /* Unified Theme-Matched Logout Pill & File Input Button across all sections */
     .logout-link {
       display:inline-flex !important; align-items:center !important; gap:6px !important; height:28px !important; box-sizing:border-box !important;
-      padding:4px 10px !important; border:1px solid rgba(251,113,133,.45) !important; border-radius:7px !important;
-      background:rgba(251,113,133,.09) !important; color:#fecdd3 !important;
+      padding:4px 10px !important; border:1px solid var(--theme-border,rgba(212,175,55,.45)) !important; border-radius:7px !important;
+      background:color-mix(in srgb,var(--theme-accent,#e5c158) 10%,rgba(255,255,255,.04)) !important;
+      color:var(--portal-heading-color,var(--theme-accent,#e5c158)) !important;
       font-size:11.5px !important; font-weight:700 !important; line-height:1 !important; text-decoration:none !important; white-space:nowrap !important;
       transition:all .16s ease;
     }
-    .logout-link:hover { background:rgba(251,113,133,.2) !important; border-color:#fb7185 !important; color:#fff !important; transform:translateY(-1px); text-decoration:none !important; }
+    .logout-link:hover { background:color-mix(in srgb,var(--theme-accent,#e5c158) 22%,rgba(255,255,255,.08)) !important; border-color:var(--theme-accent,#e5c158) !important; transform:translateY(-1px); text-decoration:none !important; }
     .logout-link svg { width:14px !important; height:14px !important; flex:none !important; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-    body[data-theme="white"] .logout-link { background:rgba(225,29,72,.08) !important; color:#be123c !important; border-color:rgba(225,29,72,.35) !important; }
-    body[data-theme="white"] .logout-link:hover { background:#e11d48 !important; color:#fff !important; }
+    #adminSection input[type="file"]::file-selector-button {
+      border:1px solid var(--theme-border,rgba(212,175,55,.45));
+      border-radius:5px;
+      background:color-mix(in srgb,var(--theme-accent,#e5c158) 14%,rgba(15,23,42,.8));
+      color:var(--portal-heading-color,var(--theme-accent,#e5c158));
+      padding:2px 6px;
+      font-size:10.5px;
+      font-weight:700;
+      cursor:pointer;
+      margin-right:5px;
+    }
+    body[data-theme="white"] #adminSection input[type="file"]::file-selector-button { background:#f1f5f9; color:#0f172a; }
     #adminSection .admin-header-line {
       display:flex;
       flex-wrap:nowrap;
@@ -2392,9 +2403,11 @@
       theme = allowed.indexOf(theme) >= 0 ? theme : "current";
       if (theme === "current") document.body.removeAttribute("data-theme");
       else document.body.setAttribute("data-theme", theme);
-      var optionColors = { current:["#151515","#edf2f4"], ocean:["#0d2232","#edf7fa"], purple:["#20172e","#f4eef9"], emerald:["#0d261f","#eaf8f1"], sunset:["#2b1916","#fff2ea"], rose:["#2a1827","#fff0f7"], sapphire:["#141d35","#eef4ff"], quantum:["#071d1d","#edf8f6"], carbon:["#121c1f","#eef7f5"], "quantum-grid":["#122326","#eef5f3"], white:["#ffffff","#1f2937"] };
+      var optionColors = { current:["#151515","#edf2f4","#121212"], ocean:["#0d2232","#edf7fa","#071726"], purple:["#20172e","#f4eef9","#170d2b"], emerald:["#0d261f","#eaf8f1","#061a17"], sunset:["#2b1916","#fff2ea","#24100b"], rose:["#2a1827","#fff0f7","#210d1c"], sapphire:["#141d35","#eef4ff","#0a1026"], quantum:["#071d1d","#edf8f6","#031311"], carbon:["#121c1f","#eef7f5","#0b1416"], "quantum-grid":["#122326","#eef5f3","#081b1e"], white:["#ffffff","#1f2937","#ffffff"] };
       document.body.style.setProperty("--appearance-option-bg", optionColors[theme][0]);
       document.body.style.setProperty("--appearance-option-text", optionColors[theme][1]);
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && optionColors[theme][2]) metaTheme.setAttribute("content", optionColors[theme][2]);
       var select = document.getElementById("themeSelect");
       if (select) select.value = theme;
     }
