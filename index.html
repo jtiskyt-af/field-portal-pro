@@ -760,17 +760,17 @@
     #adminSection .admin-titlebar > .admin-filter-controls { display:flex; flex:1 1 auto; flex-wrap:nowrap; align-items:flex-end; min-width:0; width:auto; gap:6px; margin:0; padding:4px 6px; overflow-x:auto; scrollbar-width:thin; }
     #adminSection .admin-titlebar > .admin-filter-controls > div { flex:0 0 auto; }
     #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls { grid-template-columns:120px auto; }
-    #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls input[type="date"] { width:120px !important; min-width:120px; height:27px; }
-    #adminSection .admin-titlebar > .admin-filter-controls #adminSalesPointFilter { width:150px; min-width:150px !important; }
-    #adminSection .admin-titlebar > .admin-filter-controls #adminCampaignFilter { width:150px; min-width:150px !important; }
+    #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls input[type="date"] { width:120px !important; min-width:120px; height:25px; font-size:12px !important; }
+    #adminSection .admin-titlebar > .admin-filter-controls #adminSalesPointFilter { width:145px; min-width:130px !important; font-size:12px !important; height:25px; }
+    #adminSection .admin-titlebar > .admin-filter-controls #adminMonthFilter { width:115px; min-width:105px !important; font-size:12px !important; height:25px; }
     #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters { flex:0 0 auto; flex-wrap:nowrap; align-items:flex-end; gap:6px; margin:0; padding:0; border:0; }
     #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div { display:flex; flex:0 0 auto; flex-direction:column; gap:2px; min-width:0; margin:0; }
-    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div:nth-child(1) { width:125px; }
-    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div:nth-child(2) { width:66px; }
-    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div:nth-child(3) { width:130px; }
-    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters select { width:100%; min-width:0 !important; height:27px; margin:0; padding:4px 6px !important; }
+    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div:nth-child(1) { width:128px; }
+    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div:nth-child(2) { width:72px; }
+    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div:nth-child(3) { width:128px; }
+    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters select { width:100%; min-width:0 !important; height:25px; margin:0; padding:2px 6px !important; font-size:12px !important; line-height:1.2; }
     #adminSection .admin-titlebar > .admin-filter-controls > div > label,
-    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters label { display:block; margin:0 0 2px; font-size:10px; line-height:1.2; white-space:nowrap; }
+    #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters label { display:block; margin:0 0 2px; font-size:10px !important; line-height:1.2; white-space:nowrap; }
     #adminSection .admin-titlebar > .admin-filter-controls #reportActionControls { align-items:flex-end; }
     #adminSection .admin-titlebar > .admin-filter-controls #appearanceTools { flex:0 0 auto; margin-left:auto; padding:0 4px; border:0; }
     @media(max-width:1100px) {
@@ -826,48 +826,56 @@
     #adminSection #supCacDashboardLayout.sales-point-mode #pieChartWrap { flex:1 1 auto; min-height:190px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieCanvas { width:160px !important; height:160px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieSubmissionSummary { display:none !important; }
-    /* Daily Activities BA summary donut and split cards layout. */
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] {
+    /* Daily Orders 2 Donuts (Shop Coverage + Target vs Ach) + Summary grid. */
+    #adminSection #dailySummarySections.daily-summary-grid {
+      display:grid;
+      grid-template-columns:minmax(250px,0.85fr) minmax(250px,0.85fr) minmax(0,1.3fr);
+      gap:10px;
+    }
+    @media(max-width:1150px) {
+      #adminSection #dailySummarySections.daily-summary-grid { grid-template-columns:1fr 1fr; }
+      #adminSection #dailySummarySections > .summary-panel[aria-label="Dashboard Summary"] { grid-column:1 / -1; }
+    }
+    @media(max-width:768px) {
+      #adminSection #dailySummarySections.daily-summary-grid { grid-template-columns:1fr !important; }
+    }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) {
       display:grid !important;
-      grid-template-columns:minmax(0,1fr) minmax(150px,180px) !important;
-      grid-template-rows:auto auto minmax(180px,1fr) !important;
+      grid-template-columns:minmax(0,1fr) minmax(132px,154px) !important;
+      grid-template-rows:auto auto minmax(160px,1fr) !important;
       align-items:center !important;
       column-gap:10px !important;
     }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > h3,
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .summary-subtitle { grid-column:1 / -1 !important; }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-donut {
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > h3,
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .summary-subtitle { grid-column:1 / -1 !important; }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut {
       grid-column:1 !important;
       grid-row:3 !important;
-      width:180px !important;
-      height:180px !important;
+      width:152px !important;
+      height:152px !important;
       margin:4px auto !important;
       justify-self:center !important;
     }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-split {
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split {
       grid-column:2 !important;
       grid-row:3 !important;
       display:grid !important;
       grid-template-columns:minmax(0,1fr) !important;
       align-content:center !important;
-      gap:8px !important;
+      gap:10px !important;
       border-top:0 !important;
       padding-top:0 !important;
     }
-    @media(max-width:550px) {
-      #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] { grid-template-columns:minmax(0,1fr) minmax(130px,160px) !important; }
-      #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-donut { width:150px !important; height:150px !important; }
-    }
-    /* Slightly larger Daily Activities submitted/remaining side cards with wider separation. */
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] { grid-template-columns:minmax(0,1fr) minmax(175px,195px) !important; }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-split { gap:14px !important; }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-split > .metric-card {
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card {
       box-sizing:border-box !important;
-      min-height:66px !important;
-      padding:10px 12px !important;
+      min-height:60px !important;
+      padding:8px 10px !important;
     }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card h3 { font-size:17px !important; }
     @media(max-width:550px) {
-      #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] { grid-template-columns:minmax(0,1fr) minmax(150px,175px) !important; }
+      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) { grid-template-columns:1fr !important; }
+      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut { width:146px !important; height:146px !important; }
+      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split { grid-column:1 !important; grid-row:4 !important; grid-template-columns:1fr 1fr !important; }
     }
     /* Auto-adjusting responsive layout: PC (>1100px), Tablet (769-1100px), Mobile (<=768px) */
     @media (min-width: 1101px) {
@@ -880,9 +888,10 @@
       #adminSection .dashboard-sidebar button { padding: 6px 8px; font-size: 12px; }
       #adminSection .admin-titlebar > .admin-filter-controls { flex: 1 1 auto; flex-wrap: nowrap; overflow-x: visible; gap: 5px; padding: 2px 4px; }
       #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls { grid-template-columns: 106px auto; gap: 2px 4px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls input[type="date"] { width: 106px !important; min-width: 106px !important; font-size: 12px !important; height: 25px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #adminSalesPointFilter { width: 116px !important; min-width: 96px !important; font-size: 12px !important; height: 25px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #adminCampaignFilter { width: 116px !important; min-width: 96px !important; font-size: 12px !important; height: 25px; }
+      #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls input[type="date"] { width: 108px !important; min-width: 108px !important; font-size: 12px !important; height: 25px; }
+      #adminSection .admin-titlebar > .admin-filter-controls #adminSalesPointFilter { width: 120px !important; min-width: 100px !important; font-size: 12px !important; height: 25px; }
+      #adminSection .admin-titlebar > .admin-filter-controls #adminMonthFilter { width: 110px !important; min-width: 96px !important; font-size: 12px !important; height: 25px; }
+      #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters select { font-size: 12px !important; height: 25px; padding: 2px 5px !important; }
       #adminSection #themeSelect { width: 96px !important; min-width: 86px !important; font-size: 11px !important; padding: 3px 4px; }
       #adminSection #fontColorSelect { width: 106px !important; min-width: 94px !important; font-size: 11px !important; padding: 3px 4px; }
       #adminSection #appearanceTools { gap: 4px; }
@@ -1265,12 +1274,30 @@
         <div id="activityDateControls">
           <label>Select Date:</label>
           <input type="date" id="adminDateFilter" onfocus="if(this.showPicker){this.showPicker()}" onchange="filterAdminTableData()" style="padding: 6px;">
-          <button type="button" class="glass-filter-btn" onclick="showAllDates()">All Dates</button>
+          <button type="button" class="glass-filter-btn" onclick="showAllDates()">All Dates / Month</button>
         </div>
         <div id="activitySalesPointControl">
-          <label>Sales Point (Filter):</label>
-          <select id="adminSalesPointFilter" onchange="filterAdminTableData()" style="padding: 6px; min-width: 150px;">
+          <label>Sales Point:</label>
+          <select id="adminSalesPointFilter" onchange="filterAdminTableData()" style="padding: 6px; min-width: 140px;">
             <option value="">All Sales Points</option>
+          </select>
+        </div>
+        <div id="activityMonthControl">
+          <label for="adminMonthFilter">Month:</label>
+          <select id="adminMonthFilter" onchange="onAdminMonthFilterChange_()" style="padding: 6px; min-width: 115px;">
+            <option value="">Full / Selected Date</option>
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
           </select>
         </div>
         <div id="reportTypeControl">
@@ -1283,17 +1310,12 @@
             <option value="active_employees">Active Staff Data</option>
           </select>
         </div>
-        <div id="campaignFilterControl">
-          <label>Campaign:</label>
-          <select id="adminCampaignFilter" onchange="filterAdminTableData()" style="min-width:180px;">
-            <option value="">All Campaigns</option>
-          </select>
-        </div>
+        <select id="adminCampaignFilter" class="hidden" onchange="filterAdminTableData()"><option value="">All Campaigns</option></select>
         <div id="activeEmployeeFilters" class="hidden">
           <div>
             <label for="activeEmployeeDesignation">Designation:</label>
             <select id="activeEmployeeDesignation" onchange="filterAdminTableData()">
-              <option value="ALL">All SR / SUP / TSO</option>
+              <option value="ALL">All Staff</option>
               <option value="SR">SR</option>
               <option value="BA">BA</option>
               <option value="SUP">SUP</option>
@@ -1303,31 +1325,31 @@
           </div>
           <div>
             <label for="activeEmployeeYear">Year:</label>
-            <select id="activeEmployeeYear" onchange="filterAdminTableData()"></select>
+            <select id="activeEmployeeYear" onchange="onActiveMonthOrYearChange_()"></select>
           </div>
           <div>
-            <label for="activeEmployeePeriod">Period (Activity Date):</label>
-            <select id="activeEmployeePeriod" onchange="filterAdminTableData()">
-              <option value="ALL">All Dates / Periods</option>
-              <option value="0">15-Jan – 14-Feb</option>
-              <option value="1">15-Feb – 14-Mar</option>
-              <option value="2">15-Mar – 14-Apr</option>
-              <option value="3">15-Apr – 14-May</option>
-              <option value="4">15-May – 14-Jun</option>
-              <option value="5">15-Jun – 14-Jul</option>
-              <option value="6">15-Jul – 14-Aug</option>
-              <option value="7">15-Aug – 14-Sep</option>
-              <option value="8">15-Sep – 14-Oct</option>
-              <option value="9">15-Oct – 14-Nov</option>
-              <option value="10">15-Nov – 14-Dec</option>
-              <option value="11">15-Dec – 14-Jan (next year)</option>
+            <label for="activeEmployeePeriod">Month:</label>
+            <select id="activeEmployeePeriod" onchange="onActiveMonthOrYearChange_()">
+              <option value="ALL">Total (All Months)</option>
+              <option value="0">January</option>
+              <option value="1">February</option>
+              <option value="2">March</option>
+              <option value="3">April</option>
+              <option value="4">May</option>
+              <option value="5">June</option>
+              <option value="6">July</option>
+              <option value="7">August</option>
+              <option value="8">September</option>
+              <option value="9">October</option>
+              <option value="10">November</option>
+              <option value="11">December</option>
             </select>
           </div>
         </div>
         <div id="reportActionControls">
           <label>&nbsp;</label><br>
           <button id="dataRefreshButton" type="button" class="glass-filter-btn" onclick="refreshAdminData()">Data Refresh</button>
-          <button id="allEmployeePeriodsButton" class="period-action-btn hidden" type="button" onclick="showAllEmployeePeriods()">All Dates / Periods</button>
+          <button id="allEmployeePeriodsButton" class="period-action-btn hidden" type="button" onclick="showAllEmployeePeriods()">Full Month</button>
         </div>
         <span id="appearanceTools" class="appearance-tools hidden">
           <label for="themeSelect">Theme</label>
@@ -1354,19 +1376,12 @@
             <option value="amber">Soft Gold</option>
             <option value="black">Black</option>
           </select>
-          <button id="portalSettingsBtn" type="button" class="glass-filter-btn" onclick="openPortalSettingsModal_()" style="width:auto;margin:0;padding:4px 9px;white-space:nowrap;">⚙ Settings</button>
           <small id="appearanceSaveStatus" aria-live="polite"></small>
         </span>
     </div>
     </div>
     <div id="adminLoadError" class="error"></div>
     <div id="adminQuickControls" style="display:flex;align-items:center;gap:9px;flex-wrap:nowrap;overflow-x:auto;margin:8px 0 12px;padding:8px;border:1px solid var(--theme-border);border-radius:7px;white-space:nowrap;">
-      <div id="myReportUploadControl" class="hidden" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
-        <label for="myReportExcelFile" style="margin:0;white-space:nowrap;">Daily Excel:</label>
-        <input id="myReportExcelFile" type="file" accept=".xlsx,.xls" style="width:180px;max-width:180px;margin:0;padding:4px;">
-        <button id="myReportUploadButton" type="button" class="glass-filter-btn" onclick="uploadMyReportExcel()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Upload / Replace</button>
-        <span id="myReportUploadStatus" aria-live="polite"></span>
-      </div>
       <div id="adminAnnouncementControl" class="hidden" style="display:none;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
         <strong style="color:var(--theme-accent);white-space:nowrap;">📢 SR / SUP Announcement:</strong>
         <input id="portalAnnouncementFile" type="file" accept="application/pdf,image/*" style="width:170px;max-width:170px;margin:0;padding:4px;">
@@ -1380,6 +1395,7 @@
         <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Active Submit</button>
         <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
       </div>
+      <button id="portalSettingsBtn" type="button" class="glass-filter-btn hidden" onclick="openPortalSettingsModal_()" style="width:auto;margin:0 0 0 auto;padding:6px 10px;white-space:nowrap;">⚙ Portal Settings</button>
     </div>    <!-- Filters & Stats -->
     <div id="supCacDashboardLayout">
     <div id="adminFilterPanel" class="admin-filter-panel" style="background: rgba(25, 25, 25, 0.9); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(212, 175, 55, 0.3);">
@@ -1459,6 +1475,8 @@
             <div id="baCategoryCards" style="display: contents;">
               <div class="metric-card"><small>Total Carton / Pcs</small><h3 id="primeCampaignSubmittedCount">0</h3></div>
               <div class="metric-card"><small>Order Value (৳)</small><h3 id="urbanRuralSubmittedCount">৳0</h3></div>
+              <div class="metric-card"><small id="statTargetLabel">Target (৳)</small><h3 id="statTargetAmount">৳0</h3></div>
+              <div class="metric-card"><small>Achievement %</small><h3 id="statTargetAchPct">0%</h3></div>
             </div>
           </div>
         </div>
@@ -1471,6 +1489,14 @@
           <div class="submission-split">
             <div class="metric-card"><small>VISITED SHOPS</small><h3 id="dailySubmittedBA">0</h3></div>
             <div class="metric-card"><small>REMAINING SHOPS</small><h3 id="dailyRemainingBA">0</h3></div>
+          </div>
+        </section>
+        <section class="summary-panel" aria-label="Target Achievement Summary">
+          <h3>🎯 Target vs Achievement</h3><div class="summary-subtitle" id="dailyTargetModeLabel">Daily Target vs Order Achieved (৳)</div>
+          <div id="targetAchDonut" class="submission-donut" style="--submitted-angle:0deg"><div class="submission-donut-center" style="color:var(--portal-muted-color,var(--theme-muted,var(--theme-text)));font-size:11px;line-height:1.2;">ACHIEVEMENT<strong id="dailyAchPct" style="display:block;color:var(--portal-font-color,var(--theme-text));font-size:24px;font-weight:700;line-height:1.1;margin-top:3px;">0%</strong></div></div>
+          <div class="submission-split">
+            <div class="metric-card"><small id="dailyTargetCardLabel">TARGET (৳)</small><h3 id="dailyTargetAmount">৳0</h3></div>
+            <div class="metric-card"><small>ACHIEVED (৳)</small><h3 id="dailyAchievedAmount">৳0</h3></div>
           </div>
         </section>
         <section class="summary-panel" aria-label="Dashboard Summary">
@@ -1494,7 +1520,7 @@
     <!-- SR-wise Summary Section -->
     <div id="salesPointSection" class="hidden" style="margin-bottom: 25px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-        <h3 style="color: #e5c158;margin:0;">SR-wise Order & Visit Summary</h3>
+        <h3 style="color: #e5c158;margin:0;">SR-wise Order & Target vs Achievement Summary</h3>
         <button type="button" class="glass-filter-btn" onclick="downloadSrSummaryExcel_()" style="width:auto;margin:0;padding:6px 12px;">⬇ SR Summary Excel Download</button>
       </div>
       <div style="overflow-x: auto; max-height: 450px;">
@@ -1511,7 +1537,10 @@
               <th>Carton</th>
               <th>Loose Pcs</th>
               <th>Total Pcs</th>
-              <th>Order Amount (৳)</th>
+              <th>Target (৳)</th>
+              <th>Achieved (৳)</th>
+              <th>Remaining (৳)</th>
+              <th>Ach %</th>
             </tr>
           </thead>
           <tbody id="spSummaryBody"></tbody>
@@ -1715,10 +1744,6 @@
       }
       var currentPeriodMonth = today.getMonth();
       var currentPeriodYear = today.getFullYear();
-      if (today.getDate() < 15) {
-        currentPeriodMonth--;
-        if (currentPeriodMonth < 0) { currentPeriodMonth = 11; currentPeriodYear--; }
-      }
       if (currentPeriodYear >= 2025 && currentPeriodYear <= 2050) yearSelect.value = String(currentPeriodYear);
       else yearSelect.value = "2025";
       document.getElementById("activeEmployeePeriod").value = String(currentPeriodMonth);
@@ -2255,7 +2280,9 @@
             '<div class="sr-summary-kpi"><small>Remaining Shops</small><strong>' + (data.remainingShopsCount || 0) + '</strong></div>' +
             '<div class="sr-summary-kpi"><small>Total Carton</small><strong>' + (data.totalCarton || 0) + '</strong></div>' +
             '<div class="sr-summary-kpi"><small>Total Pcs (Loose: ' + (data.totalLoosePcs || 0) + ')</small><strong>' + (data.totalPcs || 0) + '</strong></div>' +
-            '<div class="sr-summary-kpi"><small>Total Order Amount</small><strong>' + formatTaka_(data.totalAmount || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Today Sales Amount</small><strong>' + formatTaka_(data.totalAmount || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Daily Target / Ach %</small><strong>' + formatTaka_(data.dailyTarget || 0) + ' · ' + (data.dailyAchPct || 0) + '%</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Monthly Target (MTD)</small><strong>' + formatTaka_(data.mtdAmount || 0) + ' / ' + formatTaka_(data.monthlyTarget || 0) + ' (' + (data.monthlyAchPct || 0) + '%)</strong></div>' +
           '</div>' +
           '<h4 style="margin:10px 0 6px;color:var(--theme-accent,#e5c158);">🏷️ SKU-wise Totals</h4>' +
           '<div style="overflow-x:auto;margin-bottom:12px;"><table><thead><tr><th>Brand</th><th>SKU</th><th>Ctn</th><th>Loose</th><th>Total Pcs</th><th>Amount</th></tr></thead><tbody>' +
@@ -3224,12 +3251,12 @@
 
     function renderAdminData_(res) {
       adminDataCache = res;
-      var uploadControl = document.getElementById("myReportUploadControl");
-      if (uploadControl) uploadControl.style.display = res.isAreaAdmin ? "none" : "flex";
       var announcementControl = document.getElementById("adminAnnouncementControl");
       if (announcementControl) announcementControl.style.display = res.isAreaAdmin ? "none" : "flex";
       var employeeAccess = document.getElementById("adminEmployeeAccessControl");
       if (employeeAccess) employeeAccess.style.display = res.isAreaAdmin ? "none" : "flex";
+      var settingsBtn = document.getElementById("portalSettingsBtn");
+      if (settingsBtn) settingsBtn.classList.toggle("hidden", !!res.isAreaAdmin);
       if (res.portalConfig) applyPortalConfig_(res.portalConfig);
       renderVaoSummaryCards(res.vaoTypes || []);
       document.getElementById("appearanceTools").classList.toggle("hidden", !!res.isAreaAdmin);
@@ -3239,6 +3266,9 @@
       var spSet = new Set();
       [...(res.baList || []), ...(res.supCacList || [])].forEach(function(item) {
         if(item.salesPoint) spSet.add(item.salesPoint);
+      });
+      (res.staffRosterBySalesPoint || []).forEach(function(p) {
+        if (p.salesPoint) spSet.add(p.salesPoint);
       });
 
       var spSelect = document.getElementById("adminSalesPointFilter");
@@ -3250,17 +3280,6 @@
         spSelect.appendChild(opt);
       });
       if (Array.from(spSelect.options).some(function(o) { return o.value === previousSp; })) spSelect.value = previousSp;
-
-      var campaignSelect = document.getElementById("adminCampaignFilter");
-      var previousCampaign = campaignSelect.value;
-      campaignSelect.innerHTML = '<option value="">All Campaigns</option>';
-      (res.campaignNames || []).forEach(function(campaign) {
-        var option = document.createElement("option");
-        option.value = campaign;
-        option.textContent = campaign;
-        campaignSelect.appendChild(option);
-      });
-      if (Array.from(campaignSelect.options).some(function(option) { return option.value === previousCampaign; })) campaignSelect.value = previousCampaign;
 
       filterAdminTableData();
     }
@@ -3301,98 +3320,21 @@
       }).getAdminSummaryData(adminUserID, adminToken);
     }
 
-    function uploadMyReportExcel() {
-      var input = document.getElementById("myReportExcelFile");
-      var status = document.getElementById("myReportUploadStatus");
-      var button = document.getElementById("myReportUploadButton");
-      var file = input && input.files && input.files[0];
-      if (!file) { status.textContent = "Choose an Excel file first."; return; }
-      if (!window.XLSX) { status.textContent = "Excel reader did not load. Refresh and try again."; return; }
-      button.disabled = true; status.textContent = "Reading Excel…";
-      var reader = new FileReader();
-      reader.onerror = function() { button.disabled = false; status.textContent = "Could not read the selected file."; };
-      reader.onload = function(event) {
-        try {
-          var workbook = XLSX.read(event.target.result, { type: "array", cellDates: true });
-          var sheet = workbook.Sheets["Activation Raw"];
-          if (!sheet) throw new Error('The workbook must contain an "Activation Raw" sheet.');
-          var rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: "" });
-          var map = { date:-1, loginID:-1, supID:-1, cacID:-1, attGap:16, trialTarget:23, trialAch:24, sensoGold:25, sensoPlatinum:26,
-            totalDial:52, vaoDial:53, successfulCall:55, easAbove18:56, smoker:57, talked:58, brandMessage:59,
-            rightBrand:63, fakeCall:87, trialAccuracy:88, allStarAccuracy:89, vaoSuccessful:92,
-            vaoAccuracy:94, nonVaoCount:96, nonVaoAccuracy:97 };
-          var headerRowIndex = -1;
-          for (var h = 0; h < Math.min(rows.length, 20); h++) {
-            var headers = (rows[h] || []).map(function(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, ""); });
-            var dateCol = headers.indexOf("date");
-            var userCol = headers.indexOf("userid");
-            var supCol = headers.indexOf("supcode");
-            var cacCol = headers.indexOf("caccode");
-            if (dateCol >= 0 && userCol >= 0 && supCol >= 0 && cacCol >= 0) {
-              map.date = dateCol; map.loginID = userCol; map.supID = supCol; map.cacID = cacCol; headerRowIndex = h; break;
-            }
-          }
-          if (headerRowIndex < 0) throw new Error('Could not find the required Date, User ID, Sup Code, and CAC Code headers in "Activation Raw".');
-          function dateISO(value) {
-            if (value instanceof Date && !isNaN(value.getTime())) return [value.getFullYear(), String(value.getMonth()+1).padStart(2,"0"), String(value.getDate()).padStart(2,"0")].join("-");
-            if (typeof value === "number" && isFinite(value)) {
-              var parts = XLSX.SSF.parse_date_code(value);
-              if (parts) return [parts.y, String(parts.m).padStart(2,"0"), String(parts.d).padStart(2,"0")].join("-");
-            }
-            var s = String(value || "").trim();
-            var iso = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
-            if (iso) return iso[1] + "-" + String(iso[2]).padStart(2,"0") + "-" + String(iso[3]).padStart(2,"0");
-            var dmy = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
-            if (dmy) return dmy[3] + "-" + String(dmy[2]).padStart(2,"0") + "-" + String(dmy[1]).padStart(2,"0");
-            return "";
-          }
-          var source = [];
-          var maxDate = "";
-          for (var i = headerRowIndex + 1; i < rows.length; i++) {
-            var row = rows[i] || [];
-            var date = dateISO(row[map.date]);
-            var linkedLoginIDs = [row[map.loginID], row[map.supID], row[map.cacID]].map(function(value) { return String(value || "").trim(); }).filter(function(value, index, all) { return value && all.indexOf(value) === index; });
-            if (!date || !linkedLoginIDs.length) continue;
-            if (date > maxDate) maxDate = date;
-            var metricValues = [row[map.attGap],row[map.trialTarget],row[map.trialAch],row[map.sensoGold],row[map.sensoPlatinum],row[map.totalDial],row[map.vaoDial],row[map.successfulCall],row[map.easAbove18],row[map.smoker],row[map.talked],row[map.brandMessage],row[map.rightBrand],row[map.fakeCall],row[map.trialAccuracy],row[map.allStarAccuracy],row[map.vaoSuccessful],row[map.vaoAccuracy],row[map.nonVaoCount],row[map.nonVaoAccuracy]];
-            linkedLoginIDs.forEach(function(login) { source.push({ date: date, loginID: login, values: metricValues }); });
-          }
-          if (!source.length) throw new Error("No rows with both Date and Login ID were found.");
-          var maxTime = new Date(maxDate + "T00:00:00Z").getTime();
-          var minTime = maxTime - 6 * 86400000;
-          var records = source.filter(function(item) { var t = new Date(item.date + "T00:00:00Z").getTime(); return t >= minTime && t <= maxTime; });
-          status.textContent = "Uploading " + records.length + " rows…";
-          google.script.run.withSuccessHandler(function(result) {
-            button.disabled = false;
-            status.textContent = "Uploaded " + result.rows + " rows for " + result.from + " to " + result.to + ". Previous data replaced.";
-            input.value = "";
-          }).withFailureHandler(function(error) {
-            button.disabled = false; status.textContent = "Upload failed: " + (error && error.message ? error.message : error);
-          }).replaceMyReportUploadData(sessionStorage.getItem("adminUserID") || "", sessionStorage.getItem("adminSessionToken") || "", records);
-        } catch (error) {
-          button.disabled = false; status.textContent = "Excel import failed: " + (error && error.message ? error.message : error);
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
     function renderMyReportWindow_(reportWindow, data) {
-      if (!data || !data.success) { reportWindow.document.body.innerHTML = "<button type='button' style='padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:#0c2d3e;color:#8bdcff;font-weight:bold;cursor:pointer' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Field Activities</button><p>" + escapeHtml_(data && data.message || "No report data available.") + "</p>"; return; }
-      var labels = ["Att-Gap","Trial Ach","Trial Accuracy","All Star Accuracy","VAO Successful Call %","VAO Accuracy %","Non-VAO Accuracy %","Non-Smoker %","Below 18 %","Fake Call %","Successful Call %","Consumer Meet BA %","Brand Messages Recall %","Right SOB %","Senso Platinum %","Senso Gold %"];
-      var percentRows = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]);
-      var roundWhole = function(value) {
-        var number = Number(value);
-        return Number.isFinite(number) ? String(Math.round(number)) : String(value);
-      };
+      if (!data || !data.success) { reportWindow.document.body.innerHTML = "<button type='button' style='padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:#0c2d3e;color:#8bdcff;font-weight:bold;cursor:pointer' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Portal</button><p>" + escapeHtml_(data && data.message || "No report data available.") + "</p>"; return; }
+      var labels = Array.isArray(data.labels) && data.labels.length ? data.labels : ["Shops Visited","Total Orders","Total Carton","Loose Pcs","Total Pcs","Daily Target (৳)","Order Amount (৳)","Daily Ach %"];
       var fmt = function(value, rowIndex) {
         if (value === null || value === undefined || value === "") return "-";
         var number = Number(value);
         if (!Number.isFinite(number)) return String(value);
-        return percentRows.has(rowIndex) ? roundWhole(number * 100) + "%" : roundWhole(number);
+        if (rowIndex === 5 || rowIndex === 6) return "৳" + number.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        if (rowIndex === 7) return number.toFixed(1) + "%";
+        return String(Math.round(number));
       };
-      var heading = data.adminView ? "Employee Report — 7 Days (Friday excluded)" : "My Report — 7 Days (Friday excluded)";
-      var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + heading + "</title><style>body{font:14px Arial,sans-serif;background:#0b1d2a;color:#e8f3fb;padding:20px}h2{color:#67c7ef}.backBtn{display:inline-block;margin:0 0 10px;padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:rgba(12,45,62,.72);color:#8bdcff;font-weight:bold;cursor:pointer}.backBtn:hover{background:#126c79;color:#fff}p{color:#b8d5e5}.wrap{overflow:auto;border:1px solid #167c93;border-radius:8px}table{border-collapse:collapse;min-width:1100px;width:100%}th,td{border:1px solid #29404e;padding:9px;text-align:center;white-space:nowrap}th{background:#126c79}td:first-child{text-align:left;font-weight:bold}tbody tr:nth-child(even){background:#152733}</style></head><body><button class='backBtn' type='button' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Field Activities</button><h2>" + heading + "</h2><p>Login ID: <b>" + escapeHtml_(data.loginID) + "</b> · " + escapeHtml_(data.from) + " to " + escapeHtml_(data.to) + (data.adminView ? " · Admin view" : "") + "</p><div class='wrap'><table><thead><tr><th>Metric</th>";
-      html += "<th>7 Non-Friday Days Total / Rate</th>";
+      var heading = data.adminView ? "SR 7-Day Performance & Target Report (Friday excluded)" : "My Report — 7 Days Order & Target (Friday excluded)";
+      var mtdBanner = "<p style='color:#fde68a;font-weight:bold;'>Monthly Target: ৳" + Number(data.monthlyTarget || 0).toLocaleString("en-US") + " · MTD Achieved: ৳" + Number(data.mtdAmount || 0).toLocaleString("en-US") + " (" + Number(data.monthlyAchPct || 0).toFixed(1) + "%)</p>";
+      var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + heading + "</title><style>body{font:14px Arial,sans-serif;background:#0b1d2a;color:#e8f3fb;padding:20px}h2{color:#67c7ef}.backBtn{display:inline-block;margin:0 0 10px;padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:rgba(12,45,62,.72);color:#8bdcff;font-weight:bold;cursor:pointer}.backBtn:hover{background:#126c79;color:#fff}p{color:#b8d5e5}.wrap{overflow:auto;border:1px solid #167c93;border-radius:8px}table{border-collapse:collapse;min-width:900px;width:100%}th,td{border:1px solid #29404e;padding:9px;text-align:center;white-space:nowrap}th{background:#126c79}td:first-child{text-align:left;font-weight:bold}tbody tr:nth-child(even){background:#152733}</style></head><body><button class='backBtn' type='button' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Portal</button><h2>" + heading + "</h2><p>Login ID: <b>" + escapeHtml_(data.loginID) + "</b> · " + escapeHtml_(data.from) + " to " + escapeHtml_(data.to) + (data.adminView ? " · Admin view" : "") + "</p>" + mtdBanner + "<div class='wrap'><table><thead><tr><th>Metric</th>";
+      html += "<th>7-Day Total / Rate</th>";
       for (var dateIndex = data.dates.length - 1; dateIndex >= 0; dateIndex--) html += "<th>" + escapeHtml_(data.dates[dateIndex]) + "</th>";
       html += "</tr></thead><tbody>";
       labels.forEach(function(label, ri) {
@@ -3536,7 +3478,21 @@
     }
 
     function showAllDates() {
-      document.getElementById("adminDateFilter").value = "";
+      var dateEl = document.getElementById("adminDateFilter");
+      if (dateEl) dateEl.value = "";
+      filterAdminTableData();
+    }
+
+    function onAdminMonthFilterChange_() {
+      var monthEl = document.getElementById("adminMonthFilter");
+      var dateEl = document.getElementById("adminDateFilter");
+      if (monthEl && monthEl.value !== "" && dateEl) dateEl.value = "";
+      filterAdminTableData();
+    }
+
+    function onActiveMonthOrYearChange_() {
+      var dateEl = document.getElementById("adminDateFilter");
+      if (dateEl) dateEl.value = "";
       filterAdminTableData();
     }
 
@@ -3546,8 +3502,57 @@
     }
 
     function showAllEmployeePeriods() {
-      document.getElementById("activeEmployeePeriod").value = "ALL";
+      var dateEl = document.getElementById("adminDateFilter");
+      if (dateEl) dateEl.value = "";
+      var periodEl = document.getElementById("activeEmployeePeriod");
+      if (periodEl) periodEl.value = "ALL";
       filterAdminTableData();
+    }
+
+    function getAdminDateScope_() {
+      var selectedDate = String((document.getElementById("adminDateFilter") || {}).value || "").trim();
+      var selectedMonthRaw = String((document.getElementById("adminMonthFilter") || {}).value || "").trim();
+      var yearEl = document.getElementById("activeEmployeeYear");
+      var refYear = (yearEl && yearEl.value) ? Number(yearEl.value) : new Date().getFullYear();
+      if (selectedDate) {
+        return { mode: "daily", dateOnly: selectedDate, monthPrefix: "", label: selectedDate };
+      }
+      if (selectedMonthRaw !== "") {
+        var m = Number(selectedMonthRaw);
+        if (Number.isFinite(m) && m >= 0 && m <= 11) {
+          var prefix = String(refYear) + "-" + String(m + 1).padStart(2, "0");
+          var mNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          return { mode: "monthly", dateOnly: "", monthPrefix: prefix, label: mNames[m] + " " + refYear };
+        }
+      }
+      return { mode: "monthly", dateOnly: "", monthPrefix: "", label: "All Dates (Monthly Target)" };
+    }
+
+    function getTargetStatsForFilter_(salesPointFilter, filteredOrders) {
+      var scope = getAdminDateScope_();
+      var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
+      var spKey = String(salesPointFilter || "").trim().toLowerCase();
+      var roster = adminDataCache.staffRosterBySalesPoint || [];
+      var totalTarget = 0;
+      roster.forEach(function(p) {
+        if (!isFieldRole_(p.designation)) return;
+        if (spKey && String(p.salesPoint || "").trim().toLowerCase() !== spKey) return;
+        totalTarget += Number(p[targetField] || 0);
+      });
+      var totalAchieved = (filteredOrders || []).reduce(function(sum, r) {
+        return sum + (Number(r.orderAmount) || 0);
+      }, 0);
+      totalTarget = Math.round(totalTarget * 100) / 100;
+      totalAchieved = Math.round(totalAchieved * 100) / 100;
+      var achPct = totalTarget > 0 ? Math.round((totalAchieved / totalTarget) * 1000) / 10 : 0;
+      return {
+        mode: scope.mode,
+        label: scope.label,
+        totalTarget: totalTarget,
+        totalAchieved: totalAchieved,
+        remaining: Math.max(0, Math.round((totalTarget - totalAchieved) * 100) / 100),
+        achPct: achPct
+      };
     }
 
     function normalizeVaoTypeKey(value) {
@@ -3561,25 +3566,18 @@
     }
 
     function getFilteredOrderDetails_() {
-      var selectedDate = String((document.getElementById("adminDateFilter") || {}).value || "").trim();
+      var scope = getAdminDateScope_();
       var selectedSP = String((document.getElementById("adminSalesPointFilter") || {}).value || "").trim().toLowerCase();
-      var selectedCampaign = String((document.getElementById("adminCampaignFilter") || {}).value || "").trim().toLowerCase();
       var searchKeyword = String((document.getElementById("searchInput") || {}).value || "").trim().toLowerCase();
-      var campaignByKey = {};
-      (adminDataCache.srOrders || adminDataCache.baList || []).forEach(function(o) {
-        var k = [o.dateOnly, String(o.loginID || "").toLowerCase(), String(o.shopCode || "").toLowerCase()].join("|");
-        if (!campaignByKey[k]) campaignByKey[k] = String(o.campaignName || "").trim().toLowerCase();
-      });
       return (adminDataCache.orderDetails || []).filter(function(d) {
-        var matchDate = !selectedDate || d.dateOnly === selectedDate;
+        var matchDate = scope.dateOnly
+          ? d.dateOnly === scope.dateOnly
+          : (!scope.monthPrefix || String(d.dateOnly || "").slice(0, 7) === scope.monthPrefix);
         var matchSP = !selectedSP || String(d.salesPoint || "").trim().toLowerCase() === selectedSP;
-        var campKey = [d.dateOnly, String(d.loginID || "").toLowerCase(), String(d.shopCode || "").toLowerCase()].join("|");
-        var campVal = campaignByKey[campKey] || "";
-        var matchCampaign = !selectedCampaign || campVal === selectedCampaign;
         var matchSearch = !searchKeyword || Object.values(d).some(function(val) {
           return String(val == null ? "" : val).toLowerCase().indexOf(searchKeyword) >= 0;
         });
-        return matchDate && matchSP && matchCampaign && matchSearch;
+        return matchDate && matchSP && matchSearch;
       });
     }
 
@@ -3652,6 +3650,23 @@
       document.getElementById("dailyUrbanBA").textContent = sumLoose;
       document.getElementById("dailyRuralBA").textContent = sumPcs;
       document.getElementById("dailyMetroBA").textContent = formatTaka_(sumAmount);
+
+      var tgStats = getTargetStatsForFilter_(salesPointKey, filteredList);
+      var tgDonut = document.getElementById("targetAchDonut");
+      var tgPctEl = document.getElementById("dailyAchPct");
+      var tgAmtEl = document.getElementById("dailyTargetAmount");
+      var achAmtEl = document.getElementById("dailyAchievedAmount");
+      var tgModeEl = document.getElementById("dailyTargetModeLabel");
+      var tgCardLabelEl = document.getElementById("dailyTargetCardLabel");
+      if (tgDonut) {
+        var tgAngle = tgStats.totalTarget > 0 ? Math.min(1, tgStats.totalAchieved / tgStats.totalTarget) * 360 : 0;
+        tgDonut.style.setProperty("--submitted-angle", tgAngle + "deg");
+      }
+      if (tgPctEl) tgPctEl.textContent = tgStats.achPct + "%";
+      if (tgAmtEl) tgAmtEl.textContent = formatTaka_(tgStats.totalTarget);
+      if (achAmtEl) achAmtEl.textContent = formatTaka_(tgStats.totalAchieved);
+      if (tgModeEl) tgModeEl.textContent = (tgStats.mode === "daily" ? "Daily Target" : "Monthly Target") + " vs Achieved (" + tgStats.label + ")";
+      if (tgCardLabelEl) tgCardLabelEl.textContent = tgStats.mode === "daily" ? "DAILY TARGET (৳)" : "MONTHLY TARGET (৳)";
 
       var brandMap = {};
       getFilteredOrderDetails_().forEach(function(d) {
@@ -3757,8 +3772,9 @@
         chartBox.classList.toggle("hidden", isDailyActivityReport || isActiveEmployeeReport);
       });
       document.getElementById("executiveDashboardSection").classList.toggle("hidden", isActiveEmployeeReport);
-      setReportControlHidden("activityDateControls", isActiveEmployeeReport);
+      setReportControlHidden("activityDateControls", false);
       setReportControlHidden("activitySalesPointControl", isActiveEmployeeReport);
+      setReportControlHidden("activityMonthControl", isActiveEmployeeReport);
       setReportControlHidden("activeEmployeeFilters", !isActiveEmployeeReport);
       setReportControlHidden("allEmployeePeriodsButton", !isActiveEmployeeReport);
       setReportControlHidden("dataRefreshButton", isActiveEmployeeReport);
@@ -3772,21 +3788,21 @@
         renderActiveEmployeeTable();
         return;
       }
-      var selectedDate = document.getElementById("adminDateFilter").value;
+      var scope = getAdminDateScope_();
       var selectedSP = document.getElementById("adminSalesPointFilter").value;
-      var selectedCampaign = document.getElementById("adminCampaignFilter").value.toLowerCase();
       var searchKeyword = document.getElementById("searchInput").value.toLowerCase();
 
       var rawList = (selectedType === "SUP_CAC") ? (adminDataCache.supCacList || []) : (adminDataCache.srOrders || adminDataCache.baList || []);
 
       var filteredList = rawList.filter(function(row) {
-        var matchDate = !selectedDate || row.dateOnly === selectedDate;
+        var matchDate = scope.dateOnly
+          ? row.dateOnly === scope.dateOnly
+          : (!scope.monthPrefix || String(row.dateOnly || "").slice(0, 7) === scope.monthPrefix);
         var matchSP = !selectedSP || row.salesPoint === selectedSP;
-        var matchCampaign = !selectedCampaign || String(row.campaignName || "").trim().toLowerCase() === selectedCampaign;
         var matchSearch = !searchKeyword || Object.values(row).some(function(val) {
           return String(val == null ? "" : val).toLowerCase().indexOf(searchKeyword) > -1;
         });
-        return matchDate && matchSP && matchCampaign && matchSearch;
+        return matchDate && matchSP && matchSearch;
       });
 
       var counts = {
@@ -3834,6 +3850,13 @@
       document.getElementById("supCampaignCount").textContent = counts.supCampaignSubmitted;
       document.getElementById("primeCampaignSubmittedCount").textContent = counts.totalCarton + " Ctn / " + counts.totalPcs + " Pcs";
       document.getElementById("urbanRuralSubmittedCount").textContent = formatTaka_(counts.totalAmount);
+      var statTg = getTargetStatsForFilter_(selectedSP, filteredList);
+      var statTgLblEl = document.getElementById("statTargetLabel");
+      var statTgAmtEl = document.getElementById("statTargetAmount");
+      var statTgPctEl = document.getElementById("statTargetAchPct");
+      if (statTgLblEl) statTgLblEl.textContent = statTg.mode === "daily" ? "Daily Target (৳)" : "Monthly Target (৳)";
+      if (statTgAmtEl) statTgAmtEl.textContent = formatTaka_(statTg.totalTarget);
+      if (statTgPctEl) statTgPctEl.textContent = statTg.achPct + "%";
       updateDailyDashboardCards_(filteredList, counts);
       document.getElementById("statTotalBox").classList.toggle("hidden", isSupCacReport);
       ["supSummaryGroup", "cacSummaryGroup"].forEach(function(id) {
@@ -3935,35 +3958,67 @@
 
     function renderActiveEmployeeTable() {
       var selectedRole = document.getElementById("activeEmployeeDesignation").value;
-      var selectedCampaign = document.getElementById("adminCampaignFilter").value.trim().toLowerCase();
+      var selectedDate = String((document.getElementById("adminDateFilter") || {}).value || "").trim();
+      var selectedCampaign = "";
       var period = document.getElementById("activeEmployeePeriod").value;
-      var allActivityDates = period === "ALL";
-      var year = Number(document.getElementById("activeEmployeeYear").value);
+      var year = Number(document.getElementById("activeEmployeeYear").value) || new Date().getFullYear();
       var month = Number(period);
+      var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      var allActivityDates = !selectedDate && period === "ALL";
       var startDate = "", endDate = "";
-      if (!allActivityDates) {
-        startDate = [year, String(month + 1).padStart(2, "0"), "15"].join("-");
-        var endDateObj = new Date(Date.UTC(year, month + 1, 14));
-        endDate = [endDateObj.getUTCFullYear(), String(endDateObj.getUTCMonth() + 1).padStart(2, "0"), String(endDateObj.getUTCDate()).padStart(2, "0")].join("-");
+      var periodLabel = "All Months (Total)";
+
+      if (selectedDate) {
+        startDate = selectedDate;
+        endDate = selectedDate;
+        allActivityDates = false;
+        periodLabel = "Date: " + selectedDate;
+      } else if (!allActivityDates && Number.isFinite(month) && month >= 0 && month <= 11) {
+        var bounds = getActivityPeriodBounds_(year, month);
+        startDate = bounds.start;
+        endDate = bounds.end;
+        periodLabel = monthNames[month] + " " + year;
       }
+
       updateActiveRoleCards_(selectedCampaign, startDate, endDate, allActivityDates);
-      renderActiveAttritionComparison(year, month, selectedCampaign, allActivityDates);
+      renderActiveAttritionComparison(year, month, selectedCampaign, allActivityDates || !!selectedDate);
+
+      var salesByLogin = {};
+      (adminDataCache.srOrders || adminDataCache.baList || []).forEach(function(o) {
+        var d = String(o.dateOnly || "");
+        var matchD = allActivityDates || (d >= startDate && d <= endDate);
+        if (!matchD) return;
+        var lid = String(o.loginID || "").trim().toLowerCase();
+        if (!lid) return;
+        if (!salesByLogin[lid]) salesByLogin[lid] = { orders: 0, amount: 0 };
+        salesByLogin[lid].orders++;
+        salesByLogin[lid].amount += Number(o.orderAmount || 0);
+      });
+      var targetField = selectedDate ? "dailyTarget" : "monthlyTarget";
+      var targetsByLogin = adminDataCache.srTargetsByLogin || {};
+
       var keyword = document.getElementById("activeEmployeeSearch").value.trim().toLowerCase();
       var rows = (adminDataCache.activeEmployeeList || []).map(function(row) {
         var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
         var matchedDetails = details.filter(function(detail) {
-          var campaignMatch = !selectedCampaign || String(detail.campaignName || "").trim().toLowerCase() === selectedCampaign;
-          var dateMatch = allActivityDates || (detail.dateOnly >= startDate && detail.dateOnly <= endDate);
-          return campaignMatch && dateMatch;
+          return allActivityDates || (detail.dateOnly >= startDate && detail.dateOnly <= endDate);
         });
-        var campaignNames = [];
-        matchedDetails.forEach(function(detail) {
-          var name = String(detail.campaignName || "").trim();
-          if (name && campaignNames.map(function(item) { return item.toLowerCase(); }).indexOf(name.toLowerCase()) < 0) campaignNames.push(name);
+        var lid = String(row.loginID || "").trim().toLowerCase();
+        var sStat = salesByLogin[lid] || { orders: 0, amount: 0 };
+        var tgRec = targetsByLogin[lid] || {};
+        var tgAmt = Number(tgRec[targetField] || 0);
+        var achAmt = Math.round(sStat.amount * 100) / 100;
+        var achPct = tgAmt > 0 ? Math.round((achAmt / tgAmt) * 1000) / 10 : 0;
+        return Object.assign({}, row, {
+          campaignName: row.campaignName || "",
+          matchedActivityDetails: matchedDetails,
+          periodOrders: sStat.orders,
+          periodTarget: tgAmt,
+          periodSales: achAmt,
+          periodAchPct: achPct
         });
-        return Object.assign({}, row, { campaignName: campaignNames.join(", "), matchedActivityDetails: matchedDetails });
       }).filter(function(row) {
-        var roleMatch = selectedRole === "ALL" || row.designation === selectedRole;
+        var roleMatch = selectedRole === "ALL" || String(row.designation || "").toUpperCase() === selectedRole;
         var activityMatch = row.matchedActivityDetails.length > 0;
         var searchMatch = !keyword || Object.keys(row).some(function(key) { return String(row[key] == null ? "" : row[key]).toLowerCase().indexOf(keyword) >= 0; });
         return roleMatch && activityMatch && searchMatch;
@@ -3982,7 +4037,7 @@
       });
       var totalCountNode = document.getElementById("activeEmployeeTotalCount");
       var categorizedTotal = categoryCounts.urban + categoryCounts.rural + categoryCounts.metro;
-      if (totalCountNode) totalCountNode.textContent = categorizedTotal;
+      if (totalCountNode) totalCountNode.textContent = categorizedTotal || rows.length;
       var baCountNode = document.getElementById("activeEmployeeBACount");
       if (baCountNode) baCountNode.textContent = designationCounts.BA;
       var supCountNode = document.getElementById("activeEmployeeSUPCount");
@@ -3992,16 +4047,15 @@
       document.getElementById("activeEmployeeUrbanCount").textContent = categoryCounts.urban;
       document.getElementById("activeEmployeeRuralCount").textContent = categoryCounts.rural;
       document.getElementById("activeEmployeeMetroCount").textContent = categoryCounts.metro;
-      var periodLabel = allActivityDates ? "All Activity Dates" : startDate + " to " + endDate;
       var reportHeading = document.getElementById("activeEmployeeHeading") || document.getElementById("tableHeadingTitle");
-      if (reportHeading) reportHeading.innerText = "📋 Active Employee Data by Activity Date (" + periodLabel + ") — " + rows.length;
+      if (reportHeading) reportHeading.innerText = "📋 Active Staff Data (" + periodLabel + ") — " + rows.length;
       var reportHeader = document.getElementById("activeEmployeeTableHeader") || document.getElementById("summaryTableHeader");
-      if (reportHeader) reportHeader.innerHTML = "<tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr>";
+      if (reportHeader) reportHeader.innerHTML = "<tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Orders</th><th>Target (৳)</th><th>Sales (৳)</th><th>Ach %</th><th>Payment Method</th><th>Bank/Bkash Number</th><th>Last Login</th></tr>";
       var tbody = document.getElementById("activeEmployeeTableBody") || document.getElementById("summaryTableBody");
       if (!tbody) throw new Error("Active employee table body element was not found.");
       tbody.innerHTML = "";
       if (!rows.length) {
-        tbody.innerHTML = "<tr><td colspan='12' style='text-align:center;padding:20px;'>No matching active employees found in Day Wise or SUP_CAC activity for this period.</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='12' style='text-align:center;padding:20px;'>No active staff records found for " + escapeHtml_(periodLabel) + ".</td></tr>";
         return;
       }
       rows.forEach(function(row) {
@@ -4022,7 +4076,7 @@
           photoCell.appendChild(missing);
         }
         tr.appendChild(photoCell);
-        [row.loginID, row.uniqueCode, row.name, row.phoneNumber, row.bankNumber, row.paymentMethod, row.joiningDate, row.nid, row.emergencyContact, row.campaignName, row.lastWorkingDate].forEach(function(value) {
+        [row.loginID, row.uniqueCode, row.name, row.phoneNumber, row.periodOrders, formatTaka_(row.periodTarget), formatTaka_(row.periodSales), row.periodAchPct + "%", row.paymentMethod, row.bankNumber, row.lastWorkingDate].forEach(function(value) {
           var td = document.createElement("td");
           td.textContent = value == null ? "" : String(value);
           tr.appendChild(td);
@@ -4041,7 +4095,7 @@
       if (allActivityDates || !Number.isFinite(year) || !Number.isFinite(month)) {
         roleKeys.forEach(function(role) {
           document.getElementById(cardIDs[role][0]).textContent = "—";
-          document.getElementById(cardIDs[role][1]).textContent = "Select a period";
+          document.getElementById(cardIDs[role][1]).textContent = "Select a month";
         });
         if (Number.isFinite(year)) renderYearlyAttritionChart(year, selectedCampaign, null);
         else drawActiveAttritionComboChart_([]);
@@ -4052,16 +4106,16 @@
       if (!bounds.cutoff) {
         roleKeys.forEach(function(role) {
           document.getElementById(cardIDs[role][0]).textContent = "—";
-          document.getElementById(cardIDs[role][1]).textContent = "Period has not started";
+          document.getElementById(cardIDs[role][1]).textContent = "Month has not started";
         });
         return;
       }
       var periodSets = { BA: {}, SUP: {}, CAC: {} };
       var checkpointSets = { BA: {}, SUP: {}, CAC: {} };
-      var selectedCampaignKey = String(selectedCampaign || "").trim().toLowerCase();
 
       (adminDataCache.activeEmployeeList || []).forEach(function(row) {
-        var role = String(row.designation || "").trim().toUpperCase();
+        var rawRole = String(row.designation || "").trim().toUpperCase();
+        var role = isFieldRole_(rawRole) ? "BA" : (isSupRole_(rawRole) ? (rawRole === "CAC" ? "CAC" : "SUP") : rawRole);
         if (!periodSets[role]) return;
         var uniqueCode = String(row.uniqueCode || "").trim().toLowerCase();
         var loginID = String(row.loginID || "").trim().toLowerCase();
@@ -4070,8 +4124,6 @@
         var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
         details.forEach(function(detail) {
           var dateOnly = String(detail.dateOnly || "");
-          var campaignMatches = !selectedCampaignKey || String(detail.campaignName || "").trim().toLowerCase() === selectedCampaignKey;
-          if (!campaignMatches) return;
           if (dateOnly >= bounds.start && dateOnly <= bounds.cutoff) {
             periodSets[role][identity] = true;
             if (dateOnly === bounds.cutoff) checkpointSets[role][identity] = true;
@@ -4085,15 +4137,15 @@
         var attritionCount = Math.max(0, periodTotal - checkpointCount);
         var rate = periodTotal ? (attritionCount / periodTotal) * 100 : 0;
         document.getElementById(cardIDs[role][0]).textContent = String(attritionCount);
-        document.getElementById(cardIDs[role][1]).textContent = Math.round(rate) + "% · Period total: " + periodTotal + " · Active on " + bounds.cutoff;
+        document.getElementById(cardIDs[role][1]).textContent = Math.round(rate) + "% · Month total: " + periodTotal + " · Active on " + bounds.cutoff;
       });
 
-      document.getElementById("activeAttritionPeriodLabel").textContent = "Period total unique submitters − unique submitters on " + bounds.cutoff + " | " + (selectedCampaignKey ? "Campaign: " + selectedCampaign : "All campaigns");
+      document.getElementById("activeAttritionPeriodLabel").textContent = "Month unique submitters − unique submitters on " + bounds.cutoff;
     }
 
     function getActivityPeriodBounds_(year, month) {
-      var startDate = new Date(Date.UTC(year, month, 15));
-      var endDate = new Date(Date.UTC(year, month + 1, 14));
+      var startDate = new Date(Date.UTC(year, month, 1));
+      var endDate = new Date(Date.UTC(year, month + 1, 0));
       var toISO = function(date) { return date.toISOString().slice(0, 10); };
       var today = new Date();
       var todayISO = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
@@ -4104,39 +4156,30 @@
     function renderYearlyAttritionChart(year, selectedCampaign, selectedPeriodMonth) {
       var yearValue = Number(year);
       if (!Number.isFinite(yearValue)) { drawActiveAttritionComboChart_([]); return; }
-      var campaignKey = String(selectedCampaign || "").trim().toLowerCase();
       var sourceRows = adminDataCache.activeEmployeeList || [];
       var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      var periodLabels = ["15-Jan – 14-Feb", "15-Feb – 14-Mar", "15-Mar – 14-Apr", "15-Apr – 14-May", "15-May – 14-Jun", "15-Jun – 14-Jul", "15-Jul – 14-Aug", "15-Aug – 14-Sep", "15-Sep – 14-Oct", "15-Oct – 14-Nov", "15-Nov – 14-Dec", "15-Dec – 14-Jan (next year)"];
 
-      function periodParts_(dateOnly) {
+      function monthParts_(dateOnly) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOnly)) return null;
         var date = new Date(dateOnly + "T00:00:00Z");
         if (isNaN(date.getTime())) return null;
-        var periodYear = date.getUTCFullYear();
-        var periodMonth = date.getUTCMonth();
-        if (date.getUTCDate() < 15) {
-          periodMonth--;
-          if (periodMonth < 0) { periodMonth = 11; periodYear--; }
-        }
-        return { year: periodYear, month: periodMonth };
+        return { year: date.getUTCFullYear(), month: date.getUTCMonth() };
       }
 
       var maxAvailableMonth = -1;
       sourceRows.forEach(function(row) {
         var role = String(row.designation || "").trim().toUpperCase();
         if (!isFieldRole_(role) && !isSupRole_(role)) return;
-        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
+        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly }; });
         details.forEach(function(detail) {
-          if (campaignKey && String(detail.campaignName || "").trim().toLowerCase() !== campaignKey) return;
-          var parts = periodParts_(String(detail.dateOnly || ""));
+          var parts = monthParts_(String(detail.dateOnly || ""));
           if (parts && parts.year === yearValue) maxAvailableMonth = Math.max(maxAvailableMonth, parts.month);
         });
       });
       var throughMonth = Number.isFinite(selectedPeriodMonth) ? Math.min(Number(selectedPeriodMonth), maxAvailableMonth) : maxAvailableMonth;
       var data = [];
       for (var monthIndex = 0; monthIndex < 12; monthIndex++) {
-        var label = periodLabels[monthIndex];
+        var label = monthNames[monthIndex] + " " + yearValue;
         if (monthIndex > throughMonth) {
           data.push({ label: label, attrition: null, rate: null });
           continue;
@@ -4154,10 +4197,9 @@
           var loginID = String(row.loginID || "").trim().toLowerCase();
           if (!uniqueID || !loginID) return;
           var identity = role + "|" + uniqueID + "|" + loginID;
-          var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
+          var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly }; });
           details.forEach(function(detail) {
             var dateOnly = String(detail.dateOnly || "");
-            if (campaignKey && String(detail.campaignName || "").trim().toLowerCase() !== campaignKey) return;
             if (dateOnly >= bounds.start && dateOnly <= bounds.cutoff) {
               periodParticipants[identity] = true;
               if (dateOnly === bounds.cutoff) checkpointParticipants[identity] = true;
@@ -4170,7 +4212,7 @@
         data.push({ label: label, attrition: attrition, rate: periodTotal ? (attrition / periodTotal) * 100 : 0 });
       }
       var lastDataMonth = throughMonth >= 0 ? monthNames[throughMonth] : "No activity";
-      document.getElementById("activeAttritionPeriodLabel").textContent = "Year: " + yearValue + " | Attrition = period unique submitters − last-day unique submitters | Activity periods through " + lastDataMonth + (campaignKey ? " | Campaign: " + selectedCampaign : " | All campaigns");
+      document.getElementById("activeAttritionPeriodLabel").textContent = "Year: " + yearValue + " | Monthly attrition (active in month − active on last day) | Through " + lastDataMonth;
       drawActiveAttritionComboChart_(data);
     }
     function drawActiveAttritionComboChart_(data) {
@@ -4256,14 +4298,14 @@
     }
 
     function downloadActiveEmployeeExcel() {
-      var columns = ["Unique Code", "Name", "Phone Number", "Joining Date", "Payment Method", "Bank/Bkash Number", "NID / BC", "Designation", "Login ID", "Date of Birth", "Email Address", "Home Address", "Last Working Date (Last Login)", "Emergency Contact", "Campaign Name"];
+      var columns = ["Unique Code", "Name", "Phone Number", "Joining Date", "Payment Method", "Bank/Bkash Number", "NID / BC", "Designation", "Login ID", "Date of Birth", "Email Address", "Home Address", "Orders", "Target (BDT)", "Sales (BDT)", "Ach %", "Last Login Date", "Emergency Contact"];
       var rows = activeEmployeeExportRows || [];
       var escapeCell = function(value) {
         return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;");
       };
       var tableRows = "<tr>" + columns.map(function(value) { return "<th>" + escapeCell(value) + "</th>"; }).join("") + "</tr>";
       rows.forEach(function(row) {
-        var values = [row.uniqueCode, row.name, row.phoneNumber, row.joiningDate, row.paymentMethod, row.bankNumber, row.nid, row.designation, row.loginID, row.dateOfBirth, row.email, row.homeAddress, row.lastWorkingDate, row.emergencyContact, row.campaignName];
+        var values = [row.uniqueCode, row.name, row.phoneNumber, row.joiningDate, row.paymentMethod, row.bankNumber, row.nid, row.designation, row.loginID, row.dateOfBirth, row.email, row.homeAddress, row.periodOrders || 0, row.periodTarget || 0, row.periodSales || 0, (row.periodAchPct || 0) + "%", row.lastWorkingDate, row.emergencyContact];
         tableRows += "<tr>" + values.map(function(value) { return "<td style='mso-number-format:\\@'>" + escapeCell(value) + "</td>"; }).join("") + "</tr>";
       });
       var workbook = "\uFEFF<html><head><meta charset='UTF-8'></head><body><table><tbody>" + tableRows + "</tbody></table></body></html>";
@@ -4324,24 +4366,31 @@
       if (isSupCacReport) drawDesignationStatusChart_(chartData, true);
       else drawBaSubmissionPie_(chartData[0].submitted, chartData[0].total);
 
-      var campaignFilter = document.getElementById("adminCampaignFilter").value.trim().toLowerCase();
       var selectedSalesPoint = document.getElementById("adminSalesPointFilter").value.trim().toLowerCase();
+      var scope = getAdminDateScope_();
+      var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
       var roster = adminDataCache.staffRosterBySalesPoint || [];
       var pointMap = {};
       function pointKey_(name) { return String(name || "Unknown").trim().toLowerCase(); }
       function ensurePoint_(name) {
         var key = pointKey_(name);
-        if (!pointMap[key]) pointMap[key] = { name: String(name || "Unknown"), rosterIDs: new Set(), submittedIDs: new Set() };
+        if (!pointMap[key]) pointMap[key] = { name: String(name || "Unknown"), rosterIDs: new Set(), submittedIDs: new Set(), targetAmt: 0, achievedAmt: 0 };
         return pointMap[key];
       }
+      var hasAnyTarget = false;
       roster.forEach(function(person) {
         var role = String(person.designation || "").trim().toUpperCase();
         var eligible = isSupCacReport ? isSupRole_(role) : isFieldRole_(role);
-        var campaign = String(person.campaignName || "").trim().toLowerCase();
         var salesPoint = String(person.salesPoint || "Unknown");
-        if (!eligible || (campaignFilter && campaign !== campaignFilter) || (selectedSalesPoint && pointKey_(salesPoint) !== selectedSalesPoint)) return;
+        if (!eligible || (selectedSalesPoint && pointKey_(salesPoint) !== selectedSalesPoint)) return;
+        var pt = ensurePoint_(salesPoint);
         var rosterIdentity = String(person.loginID || "").trim().toLowerCase();
-        if (rosterIdentity) ensurePoint_(salesPoint).rosterIDs.add(rosterIdentity);
+        if (rosterIdentity) pt.rosterIDs.add(rosterIdentity);
+        if (!isSupCacReport) {
+          var tg = Number(person[targetField] || 0);
+          if (tg > 0) hasAnyTarget = true;
+          pt.targetAmt += tg;
+        }
       });
       filteredList.forEach(function(row, index) {
         var role = String(row.designation || "").trim().toUpperCase();
@@ -4351,16 +4400,30 @@
         var point = ensurePoint_(salesPoint);
         var identity = String(row.loginID || row.uniqueID || ("record-" + index)).trim().toLowerCase();
         if (identity) point.submittedIDs.add(identity);
+        if (!isSupCacReport) point.achievedAmt += Number(row.orderAmount || 0);
       });
 
       var barContainer = document.getElementById("salesPointBarChart");
       barContainer.innerHTML = "";
       barContainer.style.height = "210px";
+      var showMoneyBars = !isSupCacReport && hasAnyTarget;
+      if (!isSupCacReport && showMoneyBars) {
+        document.getElementById("salesChartTitle").innerText = "Sales Point-wise Target vs Achievement (" + scope.label + ")";
+        if (barLegend) {
+          barLegend.innerHTML = '<span><i class="sp-bar-swatch submitted"></i>Achieved (৳)</span><span><i class="sp-bar-swatch remaining"></i>Remaining Target (৳)</span>';
+        }
+      }
       var pointRows = Object.keys(pointMap).map(function(key) {
         var point = pointMap[key];
+        if (showMoneyBars) {
+          var ach = Math.round(point.achievedAmt);
+          var tg = Math.round(point.targetAmt);
+          var maxBar = Math.max(tg, ach);
+          return { name: point.name, submitted: ach, total: maxBar, target: tg, remaining: Math.max(0, tg - ach), isMoney: true };
+        }
         var submitted = point.submittedIDs.size;
         var total = Math.max(point.rosterIDs.size, submitted);
-        return { name: point.name, submitted: submitted, total: total, remaining: Math.max(0, total - submitted) };
+        return { name: point.name, submitted: submitted, total: total, target: total, remaining: Math.max(0, total - submitted), isMoney: false };
       }).sort(function(a, b) { return a.name.localeCompare(b.name); });
       if (!pointRows.length) {
         var empty = document.createElement("div"); empty.textContent = isSupCacReport ? "No SUP/TSO roster found for this filter." : "No SR roster found for this filter.";
@@ -4369,8 +4432,12 @@
       var maxTotal = Math.max.apply(null, pointRows.map(function(row) { return row.total; })) || 1;
       pointRows.forEach(function(row) {
         var barItem = document.createElement("div"); barItem.className = "bar-item";
-        barItem.title = row.name + ": " + row.submitted + " active, " + row.remaining + " remaining, " + row.total + " total";
-        var value = document.createElement("div"); value.className = "bar-value"; value.textContent = row.submitted + " / " + row.total;
+        var pct = row.target > 0 ? Math.round((row.submitted / row.target) * 100) : 0;
+        barItem.title = row.isMoney
+          ? (row.name + ": Achieved " + formatTaka_(row.submitted) + " / Target " + formatTaka_(row.target) + " (" + pct + "%)")
+          : (row.name + ": " + row.submitted + " active, " + row.remaining + " remaining, " + row.total + " total");
+        var value = document.createElement("div"); value.className = "bar-value";
+        value.textContent = row.isMoney ? (pct + "%") : (row.submitted + " / " + row.total);
         var column = document.createElement("div"); column.className = "bar-column";
         column.style.cssText = "height:145px;width:42px;align-items:flex-end;";
         var stack = document.createElement("div"); stack.className = "sp-bar-stack";
@@ -4379,7 +4446,7 @@
           var remainingSegment = document.createElement("div"); remainingSegment.className = "sp-bar-remaining";
           remainingSegment.style.height = (row.remaining / row.total * 100) + "%";
           var submittedSegment = document.createElement("div"); submittedSegment.className = "sp-bar-submitted";
-          submittedSegment.style.height = (row.submitted / row.total * 100) + "%";
+          submittedSegment.style.height = (Math.min(row.submitted, row.total) / row.total * 100) + "%";
           stack.appendChild(remainingSegment); stack.appendChild(submittedSegment);
         }
         column.appendChild(stack);
@@ -4514,9 +4581,9 @@
     }
 
     function downloadSrSummaryExcel_() {
-      var cols = ["Area", "Territory", "Sales Point", "SR ID", "SR Name", "Shops Visited", "Orders", "Carton", "Loose Pcs", "Total Pcs", "Order Amount (BDT)"];
+      var cols = ["Area", "Territory", "Sales Point", "SR ID", "SR Name", "Shops Visited", "Orders", "Carton", "Loose Pcs", "Total Pcs", "Target (BDT)", "Achieved (BDT)", "Remaining (BDT)", "Ach %"];
       var rows = (latestSrSummaryExportRows_ || []).map(function(r) {
-        return [r.area, r.territory, r.salesPoint, r.loginID, r.userName, r.shopsVisited, r.orders, r.totalCarton, r.loosePcs, r.totalPcs, r.orderAmount];
+        return [r.area, r.territory, r.salesPoint, r.loginID, r.userName, r.shopsVisited, r.orders, r.totalCarton, r.loosePcs, r.totalPcs, r.targetAmount, r.orderAmount, r.remainingAmount, r.achPct + "%"];
       });
       exportHtmlTableExcel_(cols, rows, "SR_Order_Summary");
     }
@@ -4540,27 +4607,63 @@
     function renderSalesPointWiseTable(dataList) {
       var tbody = document.getElementById("spSummaryBody");
       if (!tbody) return;
+      var scope = getAdminDateScope_();
+      var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
+      var selectedSP = String((document.getElementById("adminSalesPointFilter") || {}).value || "").trim().toLowerCase();
+      var keyword = String((document.getElementById("searchInput") || {}).value || "").trim().toLowerCase();
+      var nameByLogin = {};
+      (adminDataCache.activeEmployeeList || []).forEach(function(e) {
+        var l = String(e.loginID || "").trim().toLowerCase();
+        if (l && e.name) nameByLogin[l] = e.name;
+      });
       var summaryMap = {};
+      (adminDataCache.staffRosterBySalesPoint || []).forEach(function(p) {
+        if (!isFieldRole_(p.designation)) return;
+        if (selectedSP && String(p.salesPoint || "").trim().toLowerCase() !== selectedSP) return;
+        var sp = p.salesPoint || "Unknown";
+        var srId = p.displayLoginID || p.loginID || "";
+        if (!srId) return;
+        var key = sp.toLowerCase() + "|" + srId.toLowerCase();
+        summaryMap[key] = {
+          area: p.area || "",
+          territory: p.territory || "",
+          salesPoint: sp,
+          loginID: srId,
+          userName: nameByLogin[srId.toLowerCase()] || "",
+          shopSet: new Set(),
+          orders: 0,
+          totalCarton: 0,
+          loosePcs: 0,
+          totalPcs: 0,
+          targetAmount: Number(p[targetField] || 0),
+          orderAmount: 0
+        };
+      });
+
+      var targetsByLogin = adminDataCache.srTargetsByLogin || {};
       (dataList || []).forEach(function(row) {
         var sp = row.salesPoint || "Unknown";
         var srId = row.loginID || row.uniqueID || "N/A";
-        var key = sp + "|" + srId;
+        var key = sp.toLowerCase() + "|" + srId.toLowerCase();
         if (!summaryMap[key]) {
+          var tgRec = targetsByLogin[srId.toLowerCase()] || {};
           summaryMap[key] = {
             area: row.area || "",
             territory: row.territory || "",
             salesPoint: sp,
             loginID: srId,
-            userName: row.userName || "",
+            userName: row.userName || nameByLogin[srId.toLowerCase()] || "",
             shopSet: new Set(),
             orders: 0,
             totalCarton: 0,
             loosePcs: 0,
             totalPcs: 0,
+            targetAmount: Number(tgRec[targetField] || 0),
             orderAmount: 0
           };
         }
         var item = summaryMap[key];
+        if (!item.userName && row.userName) item.userName = row.userName;
         var sc = String(row.shopCode || row.shopName || "").trim().toLowerCase();
         if (sc) item.shopSet.add(sc);
         item.orders++;
@@ -4572,6 +4675,10 @@
 
       var rows = Object.keys(summaryMap).map(function(k) {
         var it = summaryMap[k];
+        var achieved = Math.round(it.orderAmount * 100) / 100;
+        var target = Math.round(it.targetAmount * 100) / 100;
+        var remaining = Math.max(0, Math.round((target - achieved) * 100) / 100);
+        var achPct = target > 0 ? Math.round((achieved / target) * 1000) / 10 : 0;
         return {
           area: it.area,
           territory: it.territory,
@@ -4583,14 +4690,20 @@
           totalCarton: it.totalCarton,
           loosePcs: it.loosePcs,
           totalPcs: it.totalPcs,
-          orderAmount: Math.round(it.orderAmount * 100) / 100
+          targetAmount: target,
+          orderAmount: achieved,
+          remainingAmount: remaining,
+          achPct: achPct
         };
-      }).sort(function(a, b) { return b.orderAmount - a.orderAmount; });
+      }).filter(function(it) {
+        if (!keyword) return true;
+        return (it.area + " " + it.territory + " " + it.salesPoint + " " + it.loginID + " " + it.userName).toLowerCase().indexOf(keyword) >= 0;
+      }).sort(function(a, b) { return (b.orderAmount - a.orderAmount) || (b.targetAmount - a.targetAmount); });
       latestSrSummaryExportRows_ = rows;
 
       tbody.innerHTML = "";
       if (!rows.length) {
-        tbody.innerHTML = "<tr><td colspan='11' style='text-align:center; padding: 20px;'>No SR orders found.</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='14' style='text-align:center; padding: 20px;'>No SR orders or targets found.</td></tr>";
         return;
       }
       rows.forEach(function(item) {
@@ -4606,7 +4719,10 @@
           "<td style='text-align:center;'>" + item.totalCarton + "</td>" +
           "<td style='text-align:center;'>" + item.loosePcs + "</td>" +
           "<td style='text-align:center;font-weight:bold;'>" + item.totalPcs + "</td>" +
-          "<td style='text-align:right;color:#e5c158;font-weight:bold;'>" + formatTaka_(item.orderAmount) + "</td>";
+          "<td style='text-align:right;'>" + formatTaka_(item.targetAmount) + "</td>" +
+          "<td style='text-align:right;color:#e5c158;font-weight:bold;'>" + formatTaka_(item.orderAmount) + "</td>" +
+          "<td style='text-align:right;'>" + formatTaka_(item.remainingAmount) + "</td>" +
+          "<td style='text-align:center;font-weight:bold;'>" + item.achPct + "%</td>";
         tbody.appendChild(tr);
       });
     }
