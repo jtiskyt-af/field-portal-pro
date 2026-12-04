@@ -720,35 +720,38 @@
     #adminSection .logout-link svg { width:14px; height:14px; flex:none; }
     #adminSection .admin-header-line {
       display:flex;
-      flex-wrap:wrap;
+      flex-wrap:nowrap;
       align-items:center;
       justify-content:space-between;
-      gap:8px;
+      gap:6px;
       margin:0 0 10px;
-      padding:6px 10px;
+      padding:5px 8px;
       border:1px solid var(--theme-border);
       border-radius:9px;
       background:color-mix(in srgb,var(--theme-panel,rgba(20,24,30,.88)) 94%,transparent);
       min-width:0;
+      overflow-x:auto;
+      scrollbar-width:thin;
     }
     #adminSection .admin-header-line .admin-filter-controls {
-      flex:1 1 auto;
+      flex:0 0 auto;
       min-width:0;
       width:auto;
       display:flex;
-      flex-wrap:wrap;
+      flex-wrap:nowrap;
       align-items:center;
-      gap:7px;
+      gap:6px;
       padding:0 !important;
       margin:0 !important;
       border:0 !important;
       background:transparent !important;
       overflow:visible;
     }
-    #adminSection .admin-filter-controls > div:not(#activeEmployeeFilters) {
+    #adminSection #reportTypeControl { display:none !important; }
+    #adminSection .admin-filter-controls > div:not(#activeEmployeeFilters):not(#reportTypeControl) {
       display:inline-flex !important;
       align-items:center;
-      gap:5px;
+      gap:4px;
       flex:0 0 auto;
     }
     #adminSection .admin-filter-controls > div:not(#activeEmployeeFilters) > label {
@@ -757,40 +760,42 @@
       white-space:nowrap;
     }
     #adminSection .admin-filter-controls #activityDateControls input[type="date"] {
-      width:124px !important; min-width:124px !important; height:28px !important; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px;
+      width:110px !important; min-width:110px !important; height:27px !important; margin:0 !important; padding:2px 5px !important; font-size:11.5px !important; border-radius:6px;
     }
-    #adminSection .admin-filter-controls #adminSalesPointFilter { width:136px !important; min-width:120px !important; height:28px !important; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px; }
-    #adminSection .admin-filter-controls #adminMonthFilter { width:128px !important; min-width:112px !important; height:28px !important; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px; }
-    #adminSection #activeEmployeeFilters { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:0 0 0 8px; border-left:1px solid var(--theme-border); }
-    #adminSection #activeEmployeeFilters > div { display:inline-flex; align-items:center; gap:5px; }
-    #adminSection #activeEmployeeFilters select { height:28px !important; min-width:96px; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px; }
+    #adminSection .admin-filter-controls #adminSalesPointFilter { width:112px !important; min-width:100px !important; height:27px !important; margin:0 !important; padding:2px 5px !important; font-size:11.5px !important; border-radius:6px; }
+    #adminSection .admin-filter-controls #adminMonthFilter { width:104px !important; min-width:95px !important; height:27px !important; margin:0 !important; padding:2px 5px !important; font-size:11.5px !important; border-radius:6px; }
+    #adminSection #activeEmployeeFilters { display:flex; align-items:center; flex-wrap:nowrap; gap:5px; padding:0 0 0 6px; border-left:1px solid var(--theme-border); }
+    #adminSection #activeEmployeeFilters > div { display:inline-flex; align-items:center; gap:4px; }
+    #adminSection #activeEmployeeFilters select { height:27px !important; min-width:84px; margin:0 !important; padding:2px 5px !important; font-size:11.5px !important; border-radius:6px; }
     #adminSection #reportActionControls > br { display:none !important; }
     #adminSection #adminQuickControls {
       flex:0 0 auto;
       width:auto;
-      max-width:100%;
-      min-width:0;
+      max-width:none;
+      min-width:max-content;
       display:flex !important;
-      flex-wrap:wrap;
+      flex-wrap:nowrap;
       align-items:center;
-      gap:6px !important;
+      gap:5px !important;
       overflow:visible !important;
-      margin:0 !important;
+      margin:0 0 0 auto !important;
       padding:0 0 0 8px !important;
       border:0 !important;
       border-left:1px solid var(--theme-border) !important;
       background:transparent !important;
       white-space:nowrap;
     }
-    #adminSection #adminQuickControls input[type="file"] { width:140px !important; max-width:140px !important; height:28px !important; font-size:11px; padding:3px 5px !important; margin:0 !important; border-radius:6px; }
-    #adminSection #adminQuickControls #adminEmployeeAccessControl input { width:126px !important; height:28px !important; margin:0 !important; padding:2px 7px !important; font-size:12px !important; border-radius:6px; }
+    #adminSection #adminQuickControls input[type="file"] { width:92px !important; max-width:92px !important; height:27px !important; font-size:10.5px; padding:2px 4px !important; margin:0 !important; border-radius:6px; }
+    #adminSection #adminQuickControls #adminEmployeeAccessControl input { width:92px !important; height:27px !important; margin:0 !important; padding:2px 6px !important; font-size:11.5px !important; border-radius:6px; }
     #adminSection .glass-filter-btn,
     #adminSection .period-action-btn,
     #adminSection #adminQuickControls .glass-filter-btn {
-      height:28px !important; min-height:28px !important; padding:4px 9px !important; margin:0 !important; font-size:11.5px !important; border-radius:6px !important;
+      height:27px !important; min-height:27px !important; padding:3px 7px !important; margin:0 !important; font-size:11px !important; border-radius:6px !important;
     }
     @media(max-width:960px) {
-      #adminSection #adminQuickControls { flex:1 1 100%; padding:6px 0 0 !important; border-left:0 !important; border-top:1px solid var(--theme-border) !important; }
+      #adminSection .admin-header-line { flex-wrap:wrap; overflow:visible; }
+      #adminSection .admin-header-line .admin-filter-controls { flex:1 1 100%; flex-wrap:wrap; }
+      #adminSection #adminQuickControls { flex:1 1 100%; flex-wrap:wrap; min-width:0; margin:0 !important; padding:6px 0 0 !important; border-left:0 !important; border-top:1px solid var(--theme-border) !important; }
     }
     #adminSection .metric-card { border-color:var(--theme-border) !important; }
     body[data-theme="white"] #adminSection .metric-card { background:var(--theme-tile) !important; color:var(--portal-font-color,var(--theme-text)) !important; box-shadow:0 2px 8px rgba(15,23,42,.08) !important; }
@@ -984,10 +989,10 @@
     #adminSection #supCacDashboardLayout.sales-point-mode #pieChartWrap { flex:1 1 auto; min-height:190px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieCanvas { width:160px !important; height:160px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieSubmissionSummary { display:none !important; }
-    /* Daily Orders: Preserve Target vs Ach Donut size + Full-width Brand/SKU Pair Cards with auto height. */
+    /* Daily Orders: Slightly larger & taller Target vs Ach Donut + Full-width Brand/SKU Pair Cards with auto height. */
     #adminSection #dailySummarySections.daily-summary-grid {
       display:grid;
-      grid-template-columns:minmax(225px,275px) minmax(0,1fr);
+      grid-template-columns:minmax(265px,320px) minmax(0,1fr);
       gap:10px;
       align-items:start;
     }
@@ -996,41 +1001,42 @@
     }
     #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] {
       display:grid !important;
-      padding:10px !important;
-      grid-template-columns:minmax(0,1fr) minmax(88px,106px) !important;
-      grid-template-rows:auto auto minmax(122px,1fr) !important;
+      min-height:228px;
+      padding:12px 12px 14px !important;
+      grid-template-columns:minmax(0,1fr) minmax(96px,116px) !important;
+      grid-template-rows:auto auto minmax(154px,1fr) !important;
       align-items:center !important;
-      column-gap:7px !important;
+      column-gap:10px !important;
     }
     #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > h3,
     #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .summary-subtitle { grid-column:1 / -1 !important; margin-bottom:2px !important; }
     #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut {
       grid-column:1 !important;
       grid-row:3 !important;
-      width:114px !important;
-      height:114px !important;
-      margin:2px auto !important;
+      width:140px !important;
+      height:140px !important;
+      margin:4px auto !important;
       justify-self:center !important;
     }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut:before { inset:11px !important; }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut strong { font-size:19px !important; margin-top:1px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut:before { inset:14px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut strong { font-size:22px !important; margin-top:2px !important; }
     #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split {
       grid-column:2 !important;
       grid-row:3 !important;
       display:grid !important;
       grid-template-columns:minmax(0,1fr) !important;
       align-content:center !important;
-      gap:6px !important;
+      gap:8px !important;
       border-top:0 !important;
       padding-top:0 !important;
     }
     #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card {
       box-sizing:border-box !important;
-      min-height:42px !important;
-      padding:4px 6px !important;
+      min-height:52px !important;
+      padding:6px 8px !important;
     }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card small { font-size:9.5px !important; }
-    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card h3 { font-size:13.5px !important; margin-top:2px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card small { font-size:10px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card h3 { font-size:14.5px !important; margin-top:3px !important; }
     /* Expanded SR Order Summary (BRAND TOTALS only, paired brands with soft shadow partition & SKU list) */
     #adminSection .sr-order-summary-head {
       display:flex;
@@ -4849,9 +4855,8 @@
 
       if (!brandList.length) {
         var emptyDiv = document.createElement("div");
-        emptyDiv.className = "metric-card";
-        emptyDiv.style.padding = "14px";
-        emptyDiv.innerHTML = '<small>Brand Orders</small><h3 style="font-size:13px;margin-top:4px;">এই ফিল্টারে কোনো Brand / SKU অর্ডার নেই</h3>';
+        emptyDiv.style.cssText = "padding:18px 12px;text-align:center;border:1px dashed var(--theme-border,#3a3f4a);border-radius:9px;color:var(--portal-muted-color,var(--theme-muted,#94a3b8));font-size:12.5px;font-weight:600;";
+        emptyDiv.textContent = "এই ফিল্টারে কোনো Brand / SKU অর্ডার নেই";
         brandRoot.appendChild(emptyDiv);
         return;
       }
