@@ -287,7 +287,7 @@
     .dashboard-overview { display:grid; grid-template-columns:1fr; gap:10px; align-items:stretch; margin-bottom:8px; }
     #statsSummary { grid-template-columns:repeat(7,minmax(105px,1fr)); overflow-x:auto; }
     #statsSummary.hidden, #dailySummarySections.hidden { display:none !important; }
-    #statsSummary.sup-cac-view { grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:stretch; gap:10px; overflow:visible; }
+    #statsSummary.sup-cac-view { grid-template-columns:minmax(0,1fr); align-items:stretch; gap:10px; overflow:visible; }
      #statsSummary.sup-cac-view .metric-card-group { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:8px; padding:10px; border:1px solid var(--theme-border,#1e7490); border-radius:10px; background:rgba(8,24,36,.82); }
      #statsSummary.sup-cac-view #supSummaryGroup { grid-template-columns:repeat(3,minmax(0,1fr)); }
     #statsSummary.sup-cac-view .metric-card-group .metric-group-title { display:block !important; grid-column:1 / -1; color:var(--theme-accent,#41f0bd); font-size:14px; font-weight:800; padding-bottom:6px; border-bottom:1px solid var(--theme-border,#1e7490); }
@@ -740,20 +740,20 @@
       #adminSection .admin-header-line .admin-filter-controls { flex:0 0 auto; width:auto; min-width:max-content; overflow:visible; gap:6px; padding:4px 6px; }
       #adminSection #adminQuickControls.admin-quick-inline { flex:0 0 auto; width:max-content; max-width:none; margin:0 !important; padding:4px 6px !important; gap:6px !important; }
       @media(max-width:900px) { #adminSection .admin-header-line { flex-wrap:wrap; overflow:visible; } #adminSection .admin-header-line .admin-filter-controls { flex:1 1 100%; width:100%; min-width:0; overflow-x:auto; } #adminSection #adminQuickControls.admin-quick-inline { flex:1 1 100%; width:100%; overflow-x:auto !important; } }
-    /* SUP/CAC layout from the requested reference: executive summary left, submitted/total chart right. */
+    /* SUP/TSO layout: executive summary left, TSO Target vs Achievement bar chart right. */
     #adminSection #supCacDashboardLayout.sup-cac-mode {
       display:grid !important;
       width:100% !important;
       min-width:0 !important;
-      grid-template-columns:minmax(0,2fr) minmax(260px,.9fr) !important;
+      grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr) !important;
       grid-template-rows:auto !important;
       align-items:stretch !important;
       gap:8px !important;
     }
     #adminSection #supCacDashboardLayout.sup-cac-mode #adminFilterPanel { display:contents !important; }
     #adminSection #supCacDashboardLayout.sup-cac-mode #executiveDashboardSection { grid-column:1 !important; grid-row:1 !important; width:100% !important; min-width:0 !important; margin:0 !important; }
-    #adminSection #supCacDashboardLayout.sup-cac-mode .primary-chart-box { display:flex !important; grid-column:2 !important; grid-row:1 !important; width:100% !important; min-width:0 !important; min-height:100% !important; }
-    #adminSection #supCacDashboardLayout.sup-cac-mode .primary-chart-box .chart-title { display:none !important; }
+    #adminSection #supCacDashboardLayout.sup-cac-mode .primary-chart-box { display:flex !important; flex-direction:column !important; grid-column:2 !important; grid-row:1 !important; width:100% !important; min-width:0 !important; min-height:100% !important; }
+    #adminSection #supCacDashboardLayout.sup-cac-mode .primary-chart-box .chart-title { display:block !important; }
     #adminSection #supCacDashboardLayout.sup-cac-mode .sales-chart-box { display:none !important; }
     #adminSection #supCacDashboardLayout.sup-cac-mode #executiveDashboardSection .metric-card-group { min-width:0; }
     @media(max-width:850px) {
@@ -1400,7 +1400,8 @@
       </div>
       <div id="adminEmployeeAccessControl" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:0;flex:0 0 auto;">
         <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Staff Login ID:</label>
-        <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="SR / SUP / TSO ID" style="width:140px;margin:0;padding:5px;">
+        <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="SR / SUP / TSO ID" onkeydown="if(event.key==='Enter'){event.preventDefault();openStaffTargetModal_();}" style="width:140px;margin:0;padding:5px;">
+        <button type="button" class="glass-filter-btn" onclick="openStaffTargetModal_()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">🎯 Target vs Ach</button>
         <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">7-Day Report</button>
         <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Active Submit</button>
         <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
@@ -1417,8 +1418,10 @@
       <!-- Pie chart for SR; designation bar chart replaces it for SUP/TSO -->
       <div class="chart-box primary-chart-box" style="text-align:center;">
         <div class="chart-title" id="designationChartTitle">Active SRs / Total SRs</div>
-        <div id="designationBarWrap" style="display:none;">
-          <canvas id="designationBarCanvas" width="400" height="220" aria-label="Submitted and remaining submissions by designation"></canvas>
+        <div id="designationBarWrap" style="display:none;width:100%;">
+          <div class="sp-bar-legend" id="tsoBarLegend"><span><i class="sp-bar-swatch submitted"></i>Achieved (৳)</span><span><i class="sp-bar-swatch remaining"></i>Remaining Target (৳)</span></div>
+          <div class="bar-chart-container" id="tsoTargetBarChart"></div>
+          <canvas id="designationBarCanvas" width="400" height="220" style="display:none;" aria-label="Submitted and remaining submissions by designation"></canvas>
         </div>
         <div id="pieChartWrap" style="position:relative;width:100%;height:auto;max-width:100%;margin:0 auto;">
           <div id="pieCanvas" class="report-submission-donut" role="img" aria-label="Submitted SR out of total SR"></div>
@@ -1717,6 +1720,17 @@
     </div>
   </div>
 
+  <!-- Staff Target vs Achievement Lookup Modal -->
+  <div id="staffTargetModal" class="sr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="staffTargetModalTitle">
+    <div class="sr-modal-box">
+      <div class="sr-modal-header">
+        <h3 id="staffTargetModalTitle">🎯 Staff Target vs Achievement</h3>
+        <button type="button" class="sr-modal-close" onclick="closeStaffTargetModal_()">✕ Close</button>
+      </div>
+      <div id="staffTargetModalBody"></div>
+    </div>
+  </div>
+
   <div id="imageZoomOverlay" class="image-zoom-overlay" aria-hidden="true"><img id="imageZoomPreview" alt="Activity photo preview"></div>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>
@@ -1875,7 +1889,7 @@
       var supSet = [];
       var addRole = function(arr, val) {
         var r = String(val || "").trim().toUpperCase();
-        if (r && r !== "ADMIN" && r !== "ADMIN AREA" && r !== "USER TYPE" && arr.indexOf(r) < 0) arr.push(r);
+        if (r && r !== "ADMIN" && r !== "ADMIN AREA" && r !== "USER TYPE" && r !== "CAC" && arr.indexOf(r) < 0) arr.push(r);
       };
       if (Array.isArray(cache.fieldRoleKeys) && cache.fieldRoleKeys.length) {
         cache.fieldRoleKeys.forEach(function(r) { addRole(fieldSet, r); });
@@ -1885,7 +1899,7 @@
       }
       (cache.staffRosterBySalesPoint || []).forEach(function(p) {
         var r = String(p.designation || "").trim().toUpperCase();
-        if (!r || r === "ADMIN" || r === "ADMIN AREA") return;
+        if (!r || r === "ADMIN" || r === "ADMIN AREA" || r === "CAC") return;
         if (isSupRole_(r)) addRole(supSet, r);
         else addRole(fieldSet, r);
       });
@@ -3596,11 +3610,35 @@
       var scope = getAdminDateScope_();
       var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
       var spKey = String(salesPointFilter || "").trim().toLowerCase();
+      var searchKw = String((document.getElementById("searchInput") || {}).value || "").trim().toLowerCase();
       var roster = adminDataCache.staffRosterBySalesPoint || [];
+      var filteredIds = null;
+      if (searchKw) {
+        var matchedRoster = roster.filter(function(p) {
+          if (!isFieldRole_(p.designation)) return false;
+          if (spKey && String(p.salesPoint || "").trim().toLowerCase() !== spKey) return false;
+          var hay = [p.loginID, p.displayLoginID, p.userName, p.salesPoint, p.territory, p.area].join(" ").toLowerCase();
+          return hay.indexOf(searchKw) >= 0;
+        });
+        if (!matchedRoster.length && filteredOrders && filteredOrders.length) {
+          filteredIds = new Set();
+          filteredOrders.forEach(function(o) {
+            var lid = String(o.loginID || "").trim().toLowerCase();
+            if (lid) filteredIds.add(lid);
+          });
+        } else if (matchedRoster.length) {
+          filteredIds = new Set();
+          matchedRoster.forEach(function(p) {
+            var lid = String(p.loginID || "").trim().toLowerCase();
+            if (lid) filteredIds.add(lid);
+          });
+        }
+      }
       var totalTarget = 0;
       roster.forEach(function(p) {
         if (!isFieldRole_(p.designation)) return;
         if (spKey && String(p.salesPoint || "").trim().toLowerCase() !== spKey) return;
+        if (filteredIds && !filteredIds.has(String(p.loginID || "").trim().toLowerCase())) return;
         totalTarget += Number(p[targetField] || 0);
       });
       var totalAchieved = (filteredOrders || []).reduce(function(sum, r) {
@@ -3617,6 +3655,195 @@
         remaining: Math.max(0, Math.round((totalTarget - totalAchieved) * 100) / 100),
         achPct: achPct
       };
+    }
+
+    function getOrdersForScope_(scope) {
+      var orders = adminDataCache.srOrders || adminDataCache.baList || [];
+      return orders.filter(function(o) {
+        if (scope.dateOnly) return o.dateOnly === scope.dateOnly;
+        if (scope.monthPrefix) return String(o.dateOnly || "").slice(0, 7) === scope.monthPrefix;
+        return true;
+      });
+    }
+
+    function computeTsoTargetRows_() {
+      var scope = getAdminDateScope_();
+      var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
+      var selectedSP = String((document.getElementById("adminSalesPointFilter") || {}).value || "").trim().toLowerCase();
+      var searchKw = String((document.getElementById("searchInput") || {}).value || "").trim().toLowerCase();
+      var roster = adminDataCache.staffRosterBySalesPoint || [];
+      var scopedOrders = getOrdersForScope_(scope);
+
+      var supList = roster.filter(function(p) {
+        var r = String(p.designation || "").trim().toUpperCase();
+        return isSupRole_(r) && r !== "CAC";
+      });
+      // Prefer TSO rows if any exist in MasterData; otherwise show SUP/ASM rows cleanly.
+      var tsoOnly = supList.filter(function(p) { return String(p.designation || "").trim().toUpperCase() === "TSO"; });
+      var activeSups = tsoOnly.length ? tsoOnly : supList;
+      var fieldRoster = roster.filter(function(p) { return isFieldRole_(p.designation); });
+
+      var achByLogin = {};
+      scopedOrders.forEach(function(o) {
+        var lid = String(o.loginID || "").trim().toLowerCase();
+        if (!lid) return;
+        achByLogin[lid] = (achByLogin[lid] || 0) + (Number(o.orderAmount) || 0);
+      });
+
+      return activeSups.map(function(sup) {
+        var sp = String(sup.salesPoint || "").trim().toLowerCase();
+        var ter = String(sup.territory || "").trim().toLowerCase();
+        var ar = String(sup.area || "").trim().toLowerCase();
+        var matchedSrs = [];
+        if (sp && sp !== "unknown") {
+          matchedSrs = fieldRoster.filter(function(sr) { return String(sr.salesPoint || "").trim().toLowerCase() === sp; });
+        }
+        if (!matchedSrs.length && ter) {
+          matchedSrs = fieldRoster.filter(function(sr) { return String(sr.territory || "").trim().toLowerCase() === ter; });
+        }
+        if (!matchedSrs.length && ar) {
+          matchedSrs = fieldRoster.filter(function(sr) { return String(sr.area || "").trim().toLowerCase() === ar; });
+        }
+        var ownTarget = Number(sup[targetField] || 0);
+        var teamTarget = matchedSrs.reduce(function(sum, sr) { return sum + Number(sr[targetField] || 0); }, 0);
+        var targetAmt = Math.round((ownTarget > 0 ? ownTarget : teamTarget) * 100) / 100;
+        var achAmt = 0;
+        if (matchedSrs.length) {
+          var seenSr = new Set();
+          matchedSrs.forEach(function(sr) {
+            var k = String(sr.loginID || "").trim().toLowerCase();
+            if (k && !seenSr.has(k)) { seenSr.add(k); achAmt += (achByLogin[k] || 0); }
+          });
+        } else {
+          scopedOrders.forEach(function(o) {
+            var oSp = String(o.salesPoint || "").trim().toLowerCase();
+            var oTer = String(o.territory || "").trim().toLowerCase();
+            var oAr = String(o.area || "").trim().toLowerCase();
+            if ((sp && sp !== "unknown" && oSp === sp) || (ter && oTer === ter) || (ar && oAr === ar)) {
+              achAmt += (Number(o.orderAmount) || 0);
+            }
+          });
+        }
+        achAmt = Math.round(achAmt * 100) / 100;
+        var remainingAmt = Math.max(0, Math.round((targetAmt - achAmt) * 100) / 100);
+        var achPct = targetAmt > 0 ? Math.round((achAmt / targetAmt) * 1000) / 10 : 0;
+        return {
+          loginID: sup.displayLoginID || sup.loginID,
+          rawLogin: sup.loginID,
+          userName: sup.userName || "",
+          designation: sup.designation,
+          area: sup.area || "",
+          territory: sup.territory || "",
+          salesPoint: sup.salesPoint || "",
+          srCount: matchedSrs.length,
+          matchedSrs: matchedSrs,
+          targetAmt: targetAmt,
+          achievedAmt: achAmt,
+          remainingAmt: remainingAmt,
+          achPct: achPct
+        };
+      }).filter(function(row) {
+        if (selectedSP && String(row.salesPoint || "").trim().toLowerCase() !== selectedSP &&
+            !row.matchedSrs.some(function(sr) { return String(sr.salesPoint || "").trim().toLowerCase() === selectedSP; })) {
+          return false;
+        }
+        if (searchKw) {
+          var hay = [row.loginID, row.userName, row.designation, row.area, row.territory, row.salesPoint].join(" ").toLowerCase();
+          if (hay.indexOf(searchKw) < 0) return false;
+        }
+        return true;
+      }).sort(function(a, b) { return (b.achPct - a.achPct) || (b.achievedAmt - a.achievedAmt) || (b.targetAmt - a.targetAmt); });
+    }
+
+    function closeStaffTargetModal_() {
+      var modal = document.getElementById("staffTargetModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function openStaffTargetModal_(optionalId) {
+      var inputEl = document.getElementById("adminTargetLoginID");
+      var query = String(optionalId != null ? optionalId : (inputEl ? inputEl.value : "")).trim();
+      var modal = document.getElementById("staffTargetModal");
+      var body = document.getElementById("staffTargetModalBody");
+      var status = document.getElementById("adminEmployeeAccessStatus");
+      if (!query) {
+        if (status) status.textContent = "আগে একটি Staff Login ID লিখুন।";
+        if (inputEl) inputEl.focus();
+        return;
+      }
+      if (status) status.textContent = "";
+      var roster = adminDataCache.staffRosterBySalesPoint || [];
+      var qLower = query.toLowerCase();
+      var staff = roster.find(function(p) { return String(p.loginID || "").toLowerCase() === qLower; })
+        || roster.find(function(p) { return String(p.loginID || "").toLowerCase().indexOf(qLower) >= 0 || String(p.userName || "").toLowerCase().indexOf(qLower) >= 0; });
+      if (!staff) {
+        if (status) status.textContent = "\"" + query + "\" কোনো Staff ID পাওয়া যায়নি।";
+        return;
+      }
+      var scope = getAdminDateScope_();
+      var allOrders = adminDataCache.srOrders || adminDataCache.baList || [];
+      var now = new Date();
+      var refDate = scope.dateOnly || [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+      var monthPrefix = scope.monthPrefix || refDate.slice(0, 7);
+      var lidLower = String(staff.loginID || "").toLowerCase();
+      var isSup = isSupRole_(staff.designation);
+
+      var html = '<div style="margin-bottom:10px;padding:9px;border:1px solid var(--theme-border,#334155);border-radius:8px;background:rgba(255,255,255,0.03);">' +
+        '<strong style="color:var(--theme-accent,#e5c158);font-size:16px;">' + escapeHtml_(staff.displayLoginID || staff.loginID) + (staff.userName ? " — " + escapeHtml_(staff.userName) : "") + '</strong>' +
+        '<div style="font-size:12px;color:var(--theme-muted,#aaa);margin-top:3px;">Role: <b>' + escapeHtml_(staff.designation) + '</b> · Area: ' + escapeHtml_(staff.area || "-") + ' · Territory: ' + escapeHtml_(staff.territory || "-") + ' · Sales Point: ' + escapeHtml_(staff.salesPoint || "-") + '</div></div>';
+
+      if (!isSup) {
+        var myOrders = allOrders.filter(function(o) { return String(o.loginID || "").toLowerCase() === lidLower; });
+        var dayOrders = myOrders.filter(function(o) { return o.dateOnly === refDate; });
+        var monthOrders = myOrders.filter(function(o) { return String(o.dateOnly || "").slice(0, 7) === monthPrefix; });
+        var dayAch = Math.round(dayOrders.reduce(function(s, o) { return s + (Number(o.orderAmount) || 0); }, 0) * 100) / 100;
+        var monthAch = Math.round(monthOrders.reduce(function(s, o) { return s + (Number(o.orderAmount) || 0); }, 0) * 100) / 100;
+        var dTg = Number(staff.dailyTarget || 0);
+        var mTg = Number(staff.monthlyTarget || 0);
+        var dPct = dTg > 0 ? Math.round((dayAch / dTg) * 1000) / 10 : 0;
+        var mPct = mTg > 0 ? Math.round((monthAch / mTg) * 1000) / 10 : 0;
+        var scopedOrders = scope.mode === "daily" ? dayOrders : monthOrders;
+
+        html += '<div class="sr-summary-kpis">' +
+          '<div class="sr-summary-kpi"><small>Daily Target (' + escapeHtml_(refDate) + ')</small><strong>' + formatTaka_(dTg) + '</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Daily Achieved</small><strong>' + formatTaka_(dayAch) + ' (' + dPct + '%)</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Daily Remaining</small><strong>' + formatTaka_(Math.max(0, dTg - dayAch)) + '</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Monthly Target (' + escapeHtml_(monthPrefix) + ')</small><strong>' + formatTaka_(mTg) + '</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Monthly Achieved (MTD)</small><strong>' + formatTaka_(monthAch) + ' (' + mPct + '%)</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Monthly Remaining</small><strong>' + formatTaka_(Math.max(0, mTg - monthAch)) + '</strong></div>' +
+        '</div>';
+
+        var rowsHtml = scopedOrders.map(function(o) {
+          return '<tr><td>' + escapeHtml_(o.dateOnly) + '</td><td><b>' + escapeHtml_([o.shopCode, o.shopName].filter(Boolean).join(" - ")) + '</b></td><td style="white-space:normal;min-width:160px;">' + escapeHtml_(o.orderSummary) + '</td><td>' + Number(o.totalCarton || 0) + ' / ' + Number(o.loosePcs || 0) + '</td><td><b>' + formatTaka_(o.orderAmount) + '</b></td></tr>';
+        }).join("");
+        html += '<h4 style="margin:8px 0 6px;color:var(--theme-accent,#e5c158);">📦 Orders (' + escapeHtml_(scope.mode === "daily" ? refDate : monthPrefix) + ' — ' + scopedOrders.length + ')</h4>' +
+          '<div style="overflow-x:auto;max-height:260px;"><table><thead><tr><th>Date</th><th>Shop</th><th>Items</th><th>Ctn/Loose</th><th>Amount</th></tr></thead><tbody>' +
+          (rowsHtml || '<tr><td colspan="5" style="text-align:center;">এই সময়ের মধ্যে কোনো অর্ডার নেই।</td></tr>') + '</tbody></table></div>';
+      } else {
+        var tsoRows = computeTsoTargetRows_().filter(function(r) { return String(r.rawLogin || "").toLowerCase() === lidLower; });
+        var info = tsoRows[0] || { targetAmt: 0, achievedAmt: 0, remainingAmt: 0, achPct: 0, matchedSrs: [] };
+        var srScopedOrders = getOrdersForScope_(scope);
+        var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
+        var srRowsHtml = (info.matchedSrs || []).map(function(sr) {
+          var sLid = String(sr.loginID || "").toLowerCase();
+          var sTg = Number(sr[targetField] || 0);
+          var sAch = srScopedOrders.filter(function(o) { return String(o.loginID || "").toLowerCase() === sLid; }).reduce(function(sum, o) { return sum + (Number(o.orderAmount) || 0); }, 0);
+          sAch = Math.round(sAch * 100) / 100;
+          var sPct = sTg > 0 ? Math.round((sAch / sTg) * 1000) / 10 : 0;
+          return '<tr><td><b>' + escapeHtml_(sr.displayLoginID || sr.loginID) + '</b></td><td>' + escapeHtml_(sr.userName || "") + '</td><td>' + escapeHtml_(sr.salesPoint) + '</td><td>' + formatTaka_(sTg) + '</td><td><b>' + formatTaka_(sAch) + '</b></td><td><b>' + sPct + '%</b></td></tr>';
+        }).join("");
+        html += '<div class="sr-summary-kpis">' +
+          '<div class="sr-summary-kpi"><small>' + (scope.mode === "daily" ? "Daily" : "Monthly") + ' Team Target</small><strong>' + formatTaka_(info.targetAmt) + '</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Team Achieved</small><strong>' + formatTaka_(info.achievedAmt) + '</strong></div>' +
+          '<div class="sr-summary-kpi"><small>Team Ach % (Rem: ' + formatTaka_(info.remainingAmt) + ')</small><strong>' + info.achPct + '%</strong></div>' +
+        '</div>' +
+        '<h4 style="margin:8px 0 6px;color:var(--theme-accent,#e5c158);">👥 Team SRs (' + (info.matchedSrs ? info.matchedSrs.length : 0) + ')</h4>' +
+        '<div style="overflow-x:auto;max-height:260px;"><table><thead><tr><th>SR ID</th><th>Name</th><th>Sales Point</th><th>Target</th><th>Achieved</th><th>Ach %</th></tr></thead><tbody>' +
+        (srRowsHtml || '<tr><td colspan="6" style="text-align:center;">এই সুপারভাইজারের অধীনে কোনো SR পাওয়া যায়নি।</td></tr>') + '</tbody></table></div>';
+      }
+
+      if (body) body.innerHTML = html;
+      if (modal) modal.classList.add("open");
     }
 
     function normalizeVaoTypeKey(value) {
@@ -3837,11 +4064,17 @@
     }
 
     function renderDynamicSupSummaryCards_(filteredList) {
-      var supRoles = getMasterRoleGroups_().supRoles;
+      var supRoles = getMasterRoleGroups_().supRoles.filter(function(r) { return r !== "CAC"; });
+      if (!supRoles.length) supRoles = ["SUP"];
       var designationTotals = adminDataCache.designationTotals || {};
       var supGroup = document.getElementById("supSummaryGroup");
       var cacGroup = document.getElementById("cacSummaryGroup");
-      if (!supGroup || !cacGroup) return;
+      if (!supGroup) return;
+      if (cacGroup) {
+        cacGroup.innerHTML = "";
+        cacGroup.classList.add("hidden");
+        cacGroup.style.display = "none";
+      }
 
       var roleStats = {};
       supRoles.forEach(function(role) {
@@ -3849,6 +4082,7 @@
       });
       (filteredList || []).forEach(function(row) {
         var r = String(row.designation || "").trim().toUpperCase();
+        if (r === "CAC") return;
         if (!roleStats[r]) roleStats[r] = { visits: 0, activeUsers: new Set(), uniqueStaffVisited: new Set(), visitCountByUser: {}, metroVisits: 0 };
         var st = roleStats[r];
         st.visits++;
@@ -3862,40 +4096,27 @@
         if (String(row.baCategory || "").trim().toLowerCase() === "metro") st.metroVisits++;
       });
 
-      var renderGroupInto = function(container, role, isSecondary) {
-        var st = roleStats[role] || { visits: 0, activeUsers: new Set(), uniqueStaffVisited: new Set(), visitCountByUser: {}, metroVisits: 0 };
-        var totalAlloc = Number(designationTotals[role] || 0);
-        var qualified3Plus = Object.keys(st.visitCountByUser).filter(function(k) { return st.visitCountByUser[k] >= 3; }).length;
-        var cardClass = isSecondary ? "cac-summary-card" : "sup-summary-card";
-        container.innerHTML =
-          '<div class="metric-group-title">' + escapeHtml_(role) + ' SUMMARY</div>' +
-          '<div class="metric-card ' + cardClass + '"><small>' + escapeHtml_(role) + ' Allocated</small><h3>' + totalAlloc + '</h3></div>' +
-          '<div class="metric-card ' + cardClass + '"><small>Active ' + escapeHtml_(role) + '</small><h3>' + st.activeUsers.size + '</h3></div>' +
-          '<div class="metric-card ' + cardClass + '"><small>' + escapeHtml_(role) + ' Visits (QTY)</small><h3>' + st.visits + '</h3></div>' +
-          '<div class="metric-card ' + cardClass + '"><small>Unique Staff Visits</small><h3>' + st.uniqueStaffVisited.size + '</h3></div>' +
-          (!isSecondary ? '<div class="metric-card ' + cardClass + '"><small>' + escapeHtml_(role) + ' 3+ Visits</small><h3>' + qualified3Plus + '</h3></div>' : '') +
-          (!isSecondary ? '<div class="metric-card ' + cardClass + '"><small>Metro Visits</small><h3>' + st.metroVisits + '</h3></div>' : '');
-      };
-
-      var primaryRole = supRoles[0] || "SUP";
-      renderGroupInto(supGroup, primaryRole, false);
-      if (supRoles.length > 1) {
-        var secondaryRole = supRoles[1];
-        renderGroupInto(cacGroup, secondaryRole, true);
-        // Append summary cards if there are 3+ supervisor roles in MasterData
-        for (var idx = 2; idx < supRoles.length; idx++) {
-          var rExtra = supRoles[idx];
-          var extraSt = roleStats[rExtra];
-          var extraCard = document.createElement("div");
-          extraCard.className = "metric-card cac-summary-card";
-          extraCard.innerHTML = '<small>' + escapeHtml_(rExtra) + ' Visits / Active</small><h3>' + extraSt.visits + ' / ' + extraSt.activeUsers.size + '</h3>';
-          cacGroup.appendChild(extraCard);
-        }
-        cacGroup.classList.remove("hidden");
-      } else {
-        cacGroup.innerHTML = "";
-        cacGroup.classList.add("hidden");
-      }
+      var totalAlloc = supRoles.reduce(function(s, r) { return s + Number(designationTotals[r] || 0); }, 0);
+      var totalVisits = 0, activeCount = 0, qualified3Plus = 0, metroVisits = 0;
+      var uniqueStaffAll = new Set();
+      supRoles.forEach(function(r) {
+        var st = roleStats[r];
+        if (!st) return;
+        totalVisits += st.visits;
+        activeCount += st.activeUsers.size;
+        metroVisits += st.metroVisits;
+        st.uniqueStaffVisited.forEach(function(v) { uniqueStaffAll.add(v); });
+        qualified3Plus += Object.keys(st.visitCountByUser).filter(function(k) { return st.visitCountByUser[k] >= 3; }).length;
+      });
+      var supLabel = supRoles.join(" / ");
+      supGroup.innerHTML =
+        '<div class="metric-group-title">' + escapeHtml_(supLabel) + ' SUMMARY</div>' +
+        '<div class="metric-card sup-summary-card"><small>' + escapeHtml_(supLabel) + ' Allocated</small><h3>' + totalAlloc + '</h3></div>' +
+        '<div class="metric-card sup-summary-card"><small>Active ' + escapeHtml_(supLabel) + '</small><h3>' + activeCount + '</h3></div>' +
+        '<div class="metric-card sup-summary-card"><small>Total Visits (QTY)</small><h3>' + totalVisits + '</h3></div>' +
+        '<div class="metric-card sup-summary-card"><small>Unique Staff Visits</small><h3>' + uniqueStaffAll.size + '</h3></div>' +
+        '<div class="metric-card sup-summary-card"><small>' + escapeHtml_(supLabel) + ' 3+ Visits</small><h3>' + qualified3Plus + '</h3></div>' +
+        '<div class="metric-card sup-summary-card"><small>Metro Visits</small><h3>' + metroVisits + '</h3></div>';
     }
 
     function normalizeSupSummaryCards_() {
@@ -4553,7 +4774,7 @@
         pieLegendEl.innerHTML = '<span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Active <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b></span>';
       }
       document.getElementById("designationChartTitle").innerText = isSupCacReport
-        ? (supLabel + " Submitted / Total")
+        ? (supLabel + "-wise Target vs Achievement (%)")
         : ("Active " + fieldLabel + " / Total " + fieldLabel);
       document.getElementById("salesChartTitle").innerText = isSupCacReport
         ? ("Sales Point-wise " + supLabel + " Logins (Submitted / Total)")
@@ -4564,28 +4785,23 @@
           : '<span><i class="sp-bar-swatch submitted"></i>Active ' + escapeHtml_(fieldLabel) + '</span><span><i class="sp-bar-swatch remaining"></i>Remaining ' + escapeHtml_(fieldLabel) + '</span>';
       }
 
-      var chartData = designationKeys.map(function(key) {
-        var submittedIds = new Set();
-        filteredList.forEach(function(row, index) {
-          var r = String(row.designation || "").trim().toUpperCase();
-          var match = isSupCacReport ? (r === key) : isFieldRole_(r);
-          if (!match) return;
-          var identity = String(row.loginID || row.uniqueID || ("record-" + index)).trim().toLowerCase();
-          if (identity) submittedIds.add(identity);
-        });
-        var submitted = submittedIds.size;
-        var rosterTotal = isSupCacReport
-          ? Number(designationTotals[key] || 0)
-          : rolesInfo.fieldRoles.reduce(function(s, fr) { return s + Number(designationTotals[fr] || 0); }, 0);
-        if (!isSupCacReport && !rosterTotal) rosterTotal = Number(designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
-        var total = Math.max(rosterTotal, submitted);
-        return { designation: key, total: total, submitted: submitted, remaining: Math.max(0, total - submitted) };
-      });
       designationWrap.style.display = isSupCacReport ? "block" : "none";
       pieWrap.style.display = isSupCacReport ? "none" : "grid";
       document.getElementById("pieSubmissionSummary").style.display = isSupCacReport ? "none" : "block";
-      if (isSupCacReport) drawDesignationStatusChart_(chartData, true);
-      else drawBaSubmissionPie_(chartData[0].submitted, chartData[0].total);
+      if (isSupCacReport) {
+        renderTsoTargetBarChart_();
+      } else {
+        var submittedIds = new Set();
+        filteredList.forEach(function(row, index) {
+          var r = String(row.designation || "").trim().toUpperCase();
+          if (!isFieldRole_(r)) return;
+          var identity = String(row.loginID || row.uniqueID || ("record-" + index)).trim().toLowerCase();
+          if (identity) submittedIds.add(identity);
+        });
+        var rosterTotal = rolesInfo.fieldRoles.reduce(function(s, fr) { return s + Number(designationTotals[fr] || 0); }, 0);
+        if (!rosterTotal) rosterTotal = Number(designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
+        drawBaSubmissionPie_(submittedIds.size, Math.max(rosterTotal, submittedIds.size));
+      }
 
       var selectedSalesPoint = document.getElementById("adminSalesPointFilter").value.trim().toLowerCase();
       var scope = getAdminDateScope_();
@@ -4674,6 +4890,70 @@
         barItem.appendChild(value); barItem.appendChild(column); barItem.appendChild(label); barContainer.appendChild(barItem);
       });
     }
+    function renderTsoTargetBarChart_() {
+      var container = document.getElementById("tsoTargetBarChart");
+      var legend = document.getElementById("tsoBarLegend");
+      if (!container) return;
+      var tsoRows = computeTsoTargetRows_();
+      var scope = getAdminDateScope_();
+      if (legend) {
+        legend.innerHTML = '<span><i class="sp-bar-swatch submitted"></i>Achieved (৳)</span><span><i class="sp-bar-swatch remaining"></i>Remaining Target (৳)</span>';
+      }
+      container.innerHTML = "";
+      container.style.height = "195px";
+      if (!tsoRows.length) {
+        container.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px;width:100%;">No TSO / SUP target data found for this filter.</div>';
+        return;
+      }
+      var maxScale = Math.max.apply(null, tsoRows.map(function(r) { return Math.max(r.targetAmt, r.achievedAmt); }).concat([1]));
+      var hasAnyMoney = tsoRows.some(function(r) { return r.targetAmt > 0 || r.achievedAmt > 0; });
+      tsoRows.forEach(function(row) {
+        var total = hasAnyMoney ? Math.max(row.targetAmt, row.achievedAmt) : 1;
+        var achieved = hasAnyMoney ? row.achievedAmt : 0;
+        var remaining = hasAnyMoney ? Math.max(0, total - achieved) : 1;
+        var barItem = document.createElement("div");
+        barItem.className = "bar-item";
+        barItem.style.cursor = "pointer";
+        barItem.onclick = function() { openStaffTargetModal_(row.rawLogin); };
+        barItem.title = row.loginID + (row.userName ? " (" + row.userName + ")" : "") +
+          " · " + (row.territory || row.salesPoint || row.area || "") +
+          " | Target: " + formatTaka_(row.targetAmt) +
+          " | Achieved: " + formatTaka_(row.achievedAmt) +
+          " | Ach: " + row.achPct + "% (Click for team details)";
+
+        var value = document.createElement("div");
+        value.className = "bar-value";
+        value.innerHTML = row.achPct + "%<br><span style='font-size:9.5px;opacity:.88;'>" +
+          formatTaka_(row.achievedAmt) + "/" + formatTaka_(row.targetAmt) + "</span>";
+
+        var column = document.createElement("div");
+        column.className = "bar-column";
+        column.style.cssText = "height:125px;width:44px;align-items:flex-end;";
+        var stack = document.createElement("div");
+        stack.className = "sp-bar-stack";
+        stack.style.height = (hasAnyMoney ? Math.max(total ? 8 : 0, Math.round(total / maxScale * 115)) : 24) + "px";
+
+        var remSeg = document.createElement("div");
+        remSeg.className = "sp-bar-remaining";
+        remSeg.style.height = (total ? (remaining / total * 100) : 100) + "%";
+        var achSeg = document.createElement("div");
+        achSeg.className = "sp-bar-submitted";
+        achSeg.style.height = (total ? (Math.min(achieved, total) / total * 100) : 0) + "%";
+        stack.appendChild(remSeg);
+        stack.appendChild(achSeg);
+        column.appendChild(stack);
+
+        var label = document.createElement("div");
+        label.className = "bar-label";
+        label.textContent = row.userName || row.loginID;
+        label.title = row.loginID + (row.territory ? " (" + row.territory + ")" : "");
+        barItem.appendChild(value);
+        barItem.appendChild(column);
+        barItem.appendChild(label);
+        container.appendChild(barItem);
+      });
+    }
+
     function drawDesignationStatusChart_(chartData, uniqueOnly) {
       var canvas = document.getElementById("designationBarCanvas");
       var canvasParent = canvas.parentElement;
