@@ -962,6 +962,43 @@
       #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] { grid-template-columns: 1fr !important; }
       #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-split { grid-template-columns: 1fr 1fr !important; }
     }
+    /* SR Order Form, Multi-SKU Cart, Saved Shop Photo & Modals */
+    .sr-box { margin: 10px 0; padding: 11px; border: 1px solid var(--theme-border, #3f4a5a); border-radius: 8px; background: rgba(255,255,255,0.03); }
+    .sr-box-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .sr-box-head h3, .sr-box-head label { margin:0; font-size:15px; color:var(--theme-accent, #e5c158); font-weight:700; }
+    .sr-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .sr-locked-badge { font-size:11px; color:var(--submitted-main, #34d399); font-weight:600; margin-left:4px; }
+    .sr-editable-badge { font-size:11px; color:var(--remaining-main, #f59e0b); font-weight:600; margin-left:4px; }
+    input[readonly], textarea[readonly] { opacity:0.84; cursor:not-allowed; border-style:dashed; }
+    .sr-cart-row { border:1px solid var(--theme-border, #3f4a5a); border-radius:7px; padding:8px; margin-bottom:8px; background:rgba(0,0,0,0.14); }
+    .sr-cart-row-grid { display:grid; grid-template-columns:1.2fr 1.5fr 0.7fr 0.7fr auto; gap:6px; align-items:end; }
+    .sr-cart-row label { font-size:11px; margin:0 0 2px; display:block; color:var(--theme-muted, #aebcbc); }
+    .sr-cart-row select, .sr-cart-row input { margin:0; padding:7px 8px; font-size:13px; }
+    .sr-cart-line-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:6px; font-size:12px; color:var(--theme-muted, #aebcbc); border-top:1px dashed rgba(255,255,255,0.12); padding-top:5px; }
+    .sr-cart-line-meta b { color:var(--theme-accent, #e5c158); }
+    .sr-cart-remove-btn { width:auto !important; margin:0 !important; padding:7px 10px !important; background:#991b1b !important; color:#fff !important; border:0 !important; border-radius:6px !important; font-size:12px !important; cursor:pointer; }
+    .sr-cart-summary { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin-top:8px; padding:9px; border-radius:7px; border:1px solid var(--theme-accent, #e5c158); background:rgba(212,175,55,0.08); text-align:center; }
+    .sr-cart-summary small { display:block; font-size:11px; color:var(--theme-muted, #aebcbc); }
+    .sr-cart-summary b { font-size:15px; color:var(--theme-accent, #e5c158); }
+    .sr-photo-saved-box { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid var(--submitted-main, #34d399); border-radius:8px; background:rgba(16,185,129,0.1); margin:8px 0; }
+    .sr-photo-saved-box img { width:76px; height:76px; object-fit:cover; border-radius:6px; border:1px solid var(--submitted-main, #34d399); flex-shrink:0; }
+    .sr-modal-overlay { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.72); display:none; align-items:center; justify-content:center; padding:14px; box-sizing:border-box; }
+    .sr-modal-overlay.open { display:flex; }
+    .sr-modal-box { width:100%; max-width:720px; max-height:90vh; overflow-y:auto; background:var(--theme-card, #1c1c1c); color:var(--theme-text, #f1f5f9); border:1px solid var(--theme-accent, #d4af37); border-radius:12px; padding:16px; box-sizing:border-box; box-shadow:0 18px 40px rgba(0,0,0,0.55); }
+    .sr-modal-header { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--theme-border, #334155); padding-bottom:10px; margin-bottom:12px; }
+    .sr-modal-header h3 { margin:0; color:var(--theme-accent, #e5c158); font-size:18px; }
+    .sr-modal-close { width:auto !important; margin:0 !important; padding:6px 12px !important; background:#334155 !important; color:#fff !important; border-radius:6px !important; border:0; cursor:pointer; }
+    .sr-summary-kpis { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .sr-summary-kpi { padding:8px 10px; border-radius:8px; border:1px solid var(--theme-border, #334155); background:rgba(255,255,255,0.04); text-align:center; }
+    .sr-summary-kpi small { display:block; font-size:11px; color:var(--theme-muted, #aebcbc); }
+    .sr-summary-kpi strong { display:block; font-size:17px; color:var(--theme-accent, #e5c158); margin-top:2px; }
+    @media (max-width: 640px) {
+      .sr-grid-2 { grid-template-columns:1fr; }
+      .sr-cart-row-grid { grid-template-columns:1fr 1fr; }
+      .sr-cart-row-grid > div:first-child, .sr-cart-row-grid > div:nth-child(2) { grid-column: 1 / -1; }
+      .sr-cart-summary { grid-template-columns:repeat(2, minmax(0,1fr)); }
+      .sr-summary-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -1071,8 +1108,11 @@
       <button type="button" class="glass-filter-btn" onclick="returnToAdminDashboard()" style="width:auto;margin:0 0 0 10px;">Return to Admin Dashboard</button>
     </div>
     <div id="formTitleRow">
-      <h2 id="formTitle">Field Activities & Collage Photo</h2>
-      <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
+      <h2 id="formTitle">SR Order & Shop Visit</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button id="srSummaryButton" type="button" class="glass-filter-btn" onclick="openSrDailySummaryModal_()">📊 Today's Summary</button>
+        <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
+      </div>
     </div>
     <p>Logged in as: <b id="displayUser" style="color: #f0ad4e;"></b></p>
     <div id="submitMsg" class="success"></div>
@@ -1097,85 +1137,126 @@
       <option value="">Sales Point নির্বাচন করুন</option>
     </select>
 
-    <!-- Shop-Wise Route Selector (visible only when Shop Mode = ON in Settings) -->
-    <div id="shopSelectBox" class="hidden" style="margin: 8px 0; padding: 10px; border: 1px solid var(--theme-border, #444); border-radius: 6px; background: rgba(255,255,255,0.03);">
-      <label id="fShopLabel" style="display:block;">Shop / Outlet (ShopList):</label>
+    <!-- Shop-Wise Route Selector -->
+    <div id="shopSelectBox" class="sr-box">
+      <div class="sr-box-head">
+        <label id="fShopLabel">🏬 Shop / Outlet (ShopList):</label>
+      </div>
       <input type="text" id="fShopSearch" placeholder="দোকানের নাম বা কোড দিয়ে খুঁজুন..." oninput="renderShopSelector_()" style="margin-bottom: 6px;">
       <select id="fShopCode" onchange="onShopSelectChange_()">
         <option value="">দোকান নির্বাচন করুন</option>
       </select>
-      <small id="fShopMeta" style="color: var(--theme-muted, #aaa); display: block; margin-top: 2px;"></small>
+      <small id="fShopMeta" style="color: var(--theme-muted, #aaa); display: block; margin-top: 4px;"></small>
     </div>
 
-    <!-- Standard Form Fields -->
-    <div id="standardFields">
-      <label>VAO Type:</label>
-      <select id="fVaoType">
-        <option value="">VAO Type নির্বাচন করুন</option>
-      </select>
-      
-      <label id="fConsumerNoLabel">Consumer Number (11 Digits):</label>
-      <input type="text" id="fConsumerNo" inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX">
-      
-      <label id="fTrackingNoLabel">VAO Tracking Number (Min 5 Digits):</label>
+    <!-- SR Order & Shop Profile Fields -->
+    <div id="srOrderFields">
+      <div class="sr-box" id="shopProfileFieldsBox">
+        <div class="sr-box-head">
+          <h3>📋 Shop Information</h3>
+          <small style="color:var(--theme-muted,#aaa);font-size:11px;">থাকলে অটো পূরণ ও লক থাকবে</small>
+        </div>
+        <div class="sr-grid-2">
+          <div>
+            <label>Shop Code:</label>
+            <input type="text" id="fShopCodeInput" readonly placeholder="অটো / বিদ্যমান কোড">
+          </div>
+          <div>
+            <label>Shop Name *:</label>
+            <input type="text" id="fShopNameInput" placeholder="দোকানের নাম লিখুন">
+          </div>
+        </div>
+        <label>Owner Mobile *:<span id="fOwnerMobileLockNote"></span></label>
+        <input type="tel" id="fOwnerMobileInput" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+
+        <label>Shop Address *:<span id="fShopAddressLockNote"></span></label>
+        <textarea id="fShopAddressInput" rows="2" placeholder="দোকানের ঠিকানা লিখুন"></textarea>
+      </div>
+
+      <div class="sr-box" id="srCartSection">
+        <div class="sr-box-head">
+          <h3>🛒 Product Order (Brand / SKU / Carton & Loose)</h3>
+          <button type="button" class="glass-filter-btn" id="addSkuRowBtn" onclick="addOrderRow_()" style="width:auto;margin:0;padding:5px 10px;">+ Add SKU</button>
+        </div>
+        <div id="orderItemsContainer"></div>
+        <div class="sr-cart-summary">
+          <div><small>Total Carton</small><b id="orderTotalCarton">0</b></div>
+          <div><small>Loose Pcs</small><b id="orderTotalLoose">0</b></div>
+          <div><small>Total Pcs</small><b id="orderTotalPcs">0</b></div>
+          <div><small>Grand Total</small><b id="orderGrandTotal">৳0</b></div>
+        </div>
+        <label style="margin-top:8px;">Remarks (Optional):</label>
+        <textarea id="fSrRemarks" rows="2" placeholder="অর্ডার সম্পর্কিত কোনো নোট থাকলে লিখুন"></textarea>
+      </div>
+    </div>
+
+    <!-- Hidden Legacy Fallback Inputs (for backward helper compatibility) -->
+    <div id="standardFields" class="hidden">
+      <select id="fVaoType"><option value="">নির্বাচন করুন</option></select>
+      <input type="text" id="fConsumerNo">
       <input type="text" id="fTrackingNo">
     </div>
 
-    <!-- SUP / CAC Specific Fields -->
+    <!-- SUP / TSO Specific Fields -->
     <div id="supCacFields" class="hidden">
-      <label>BA ID:</label>
+      <label>Field Staff / SR ID:</label>
       <select id="fBaID">
-        <option value="">BA ID নির্বাচন করুন</option>
+        <option value="">SR / Staff ID নির্বাচন করুন</option>
       </select>
 
-      <label>Outlet Code:</label>
-      <input type="text" id="fOutletCode" placeholder="Outlet Code লিখুন">
+      <label>Outlet / Shop Code:</label>
+      <input type="text" id="fOutletCode" placeholder="Outlet / Shop Code লিখুন">
 
-      <label>Did he work on the tab?:</label>
+      <label>Did staff work properly?:</label>
       <select id="fTabWorkStatus">
         <option value="">নির্বাচন করুন</option>
         <option value="Yes">Yes</option>
         <option value="No">No</option>
       </select>
 
-      <label>BA Grooming / Remarks:</label>
-      <textarea id="fRemarks" rows="2" placeholder="নোট বা মস্তব্য লিখুন"></textarea>
+      <label>Market Visit / Remarks:</label>
+      <textarea id="fRemarks" rows="2" placeholder="নোট বা মন্তব্য লিখুন"></textarea>
     </div>
 
     <!-- Dynamic Custom Form Fields (from FormFields sheet) -->
     <div id="customFormFields" class="hidden"></div>
 
-    <hr style="border-color: #333; margin: 20px 0;">
-    <h3 id="photoSectionHeading" style="color: #e5c158;">৩টি ছবি তুলুন (সরাসরি ক্যামেরা)</h3>
-    <p id="photoSectionHint" style="font-size: 12px; color: #aaa;">ছবি ৩টি দিয়ে ৩-ইমেজ কোলাজ তৈরি হবে (১টি উপরে, ২টি নিচে)।</p>
+    <hr style="border-color: #333; margin: 16px 0;">
     <p id="geoStatus" style="font-size: 12px; color: #f0ad4e;">GPS Location: Fetching...</p>
 
-    <div id="dynamicPhotoInputs">
-    <div class="cam-box">
-      <label>ছবি ১ (উপরে বড়):</label><br><input type="file" accept="image/*" capture="environment" id="cam1" onchange="previewImage(this, 'prev1', 0)"><br><img id="prev1" class="preview-img">
+    <div id="savedShopPhotoBox" class="sr-photo-saved-box hidden">
+      <img id="savedShopPhotoImg" alt="Saved Shop Photo">
+      <div>
+        <strong style="color:var(--submitted-main,#34d399);display:block;margin-bottom:3px;">✓ দোকানের ছবি প্রোফাইলে সংরক্ষিত আছে</strong>
+        <small style="color:var(--theme-muted,#cbd5e1);">এই দোকানের ছবি আগে একবার তোলা হয়েছে — এখন নতুন করে ছবি তোলার প্রয়োজন নেই।</small>
+      </div>
     </div>
-    <div class="cam-box">
-      <label>ছবি ২ (নিচে বামে):</label><br><input type="file" accept="image/*" capture="environment" id="cam2" onchange="previewImage(this, 'prev2', 1)"><br><img id="prev2" class="preview-img">
-    </div>
-    <div class="cam-box">
-      <label>ছবি ৩ (নিচে ডানে):</label><br><input type="file" accept="image/*" capture="environment" id="cam3" onchange="previewImage(this, 'prev3', 2)"><br><img id="prev3" class="preview-img">
-    </div>
+
+    <div id="photoCaptureWrap">
+      <h3 id="photoSectionHeading" style="color: #e5c158;">দোকানের ছবি তুলুন (বাধ্যতামূলক ১ বার)</h3>
+      <p id="photoSectionHint" style="font-size: 12px; color: #aaa;">প্রথমবার দোকানের ছবি তোলা বাধ্যতামূলক। একবার সেভ হলে পরবর্তীতে আর চাইবে না।</p>
+      <div id="dynamicPhotoInputs">
+      <div class="cam-box">
+        <label>ছবি ১:</label><br><input type="file" accept="image/*" capture="environment" id="cam1" onchange="previewImage(this, 'prev1', 0)"><br><img id="prev1" class="preview-img">
+      </div>
+      </div>
     </div>
     
     <button id="portalAnnouncementFormButton" class="glass-filter-btn hidden" type="button" onclick="openPortalAnnouncement_()" style="width:100%;margin:10px 0;">📢 Announcement দেখুন</button>
-    <button id="submitBtn" onclick="submitData()">কোলাজ ফ্রেম ও ডেটা সাবমিট করুন</button>
+    <button id="submitBtn" onclick="submitData()">অর্ডার ও তথ্য সাবমিট করুন</button>
   </div>
 
   <!-- 4. Admin Dashboard Section -->
   <div id="adminSection" class="admin-card hidden">
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
     <div class="admin-titlebar">
-      <h2>Admin Dashboard & Reports Portal</h2>
+      <h2>SR Order & Sales Admin Dashboard</h2>
       <nav class="dashboard-sidebar" aria-label="Dashboard navigation">
-        <button type="button" class="active" data-report="daily_activities" onclick="switchAdminDashboard_('daily_activities')">Daily Activities</button>
-        <button type="button" data-report="sales_point_wise" onclick="switchAdminDashboard_('sales_point_wise')">Sales Point-wise</button>
-        <button type="button" data-report="SUP_CAC" onclick="switchAdminDashboard_('SUP_CAC')">SUP / CAC</button>
-        <button type="button" data-report="active_employees" onclick="switchAdminDashboard_('active_employees')">Active Employees</button>
+        <button type="button" class="active" data-report="daily_activities" onclick="switchAdminDashboard_('daily_activities')">Daily Orders</button>
+        <button type="button" data-report="sales_point_wise" onclick="switchAdminDashboard_('sales_point_wise')">SR Summary</button>
+        <button type="button" data-report="sku_report" onclick="switchAdminDashboard_('sku_report')">SKU / Brand</button>
+        <button type="button" data-report="SUP_CAC" onclick="switchAdminDashboard_('SUP_CAC')">SUP / TSO</button>
+        <button type="button" data-report="active_employees" onclick="switchAdminDashboard_('active_employees')">Active Staff</button>
       </nav>
     </div>
     <div class="admin-header-line">
@@ -1195,10 +1276,11 @@
         <div id="reportTypeControl">
           <label>Report Type:</label>
           <select id="adminReportFilter" onchange="onReportTypeChange()" style="padding: 6px; min-width: 220px;">
-            <option value="daily_activities">Daily Activities with Pic</option>
-            <option value="sales_point_wise">Sales Point-wise Data</option>
-            <option value="SUP_CAC">SUP / CAC Visit Reports</option>
-            <option value="active_employees">Active Employee Data</option>
+            <option value="daily_activities">Daily Orders & Shop Visits</option>
+            <option value="sales_point_wise">SR-wise Order Summary</option>
+            <option value="sku_report">Brand & SKU Order Report</option>
+            <option value="SUP_CAC">SUP / TSO Visit Reports</option>
+            <option value="active_employees">Active Staff Data</option>
           </select>
         </div>
         <div id="campaignFilterControl">
@@ -1211,9 +1293,11 @@
           <div>
             <label for="activeEmployeeDesignation">Designation:</label>
             <select id="activeEmployeeDesignation" onchange="filterAdminTableData()">
-              <option value="ALL">All BA / SUP / CAC</option>
+              <option value="ALL">All SR / SUP / TSO</option>
+              <option value="SR">SR</option>
               <option value="BA">BA</option>
               <option value="SUP">SUP</option>
+              <option value="TSO">TSO</option>
               <option value="CAC">CAC</option>
             </select>
           </div>
@@ -1270,6 +1354,7 @@
             <option value="amber">Soft Gold</option>
             <option value="black">Black</option>
           </select>
+          <button id="portalSettingsBtn" type="button" class="glass-filter-btn" onclick="openPortalSettingsModal_()" style="width:auto;margin:0;padding:4px 9px;white-space:nowrap;">⚙ Settings</button>
           <small id="appearanceSaveStatus" aria-live="polite"></small>
         </span>
     </div>
@@ -1283,14 +1368,14 @@
         <span id="myReportUploadStatus" aria-live="polite"></span>
       </div>
       <div id="adminAnnouncementControl" class="hidden" style="display:none;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
-        <strong style="color:var(--theme-accent);white-space:nowrap;">📢 BA / SUP / CAC Announcement:</strong>
+        <strong style="color:var(--theme-accent);white-space:nowrap;">📢 SR / SUP Announcement:</strong>
         <input id="portalAnnouncementFile" type="file" accept="application/pdf,image/*" style="width:170px;max-width:170px;margin:0;padding:4px;">
         <button id="portalAnnouncementUploadButton" type="button" class="glass-filter-btn" onclick="uploadPortalAnnouncement_()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Upload / Replace</button>
         <span id="portalAnnouncementStatus" aria-live="polite"></span>
       </div>
       <div id="adminEmployeeAccessControl" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:0;flex:0 0 auto;">
-        <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Employee Login ID:</label>
-        <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="BA / SUP / CAC ID" style="width:140px;margin:0;padding:5px;">
+        <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Staff Login ID:</label>
+        <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="SR / SUP / TSO ID" style="width:140px;margin:0;padding:5px;">
         <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">7-Day Report</button>
         <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Active Submit</button>
         <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
@@ -1299,21 +1384,21 @@
     <div id="supCacDashboardLayout">
     <div id="adminFilterPanel" class="admin-filter-panel" style="background: rgba(25, 25, 25, 0.9); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(212, 175, 55, 0.3);">
       <div class="chart-box sales-chart-box">
-        <div class="chart-title" id="salesChartTitle">Sales Point-wise BA Submissions</div>
-        <div class="sp-bar-legend" id="salesPointBarLegend"><span><i class="sp-bar-swatch submitted"></i>Submitted BA</span><span><i class="sp-bar-swatch remaining"></i>Remaining BA</span></div>
+        <div class="chart-title" id="salesChartTitle">Sales Point-wise Active SRs / Shop Coverage</div>
+        <div class="sp-bar-legend" id="salesPointBarLegend"><span><i class="sp-bar-swatch submitted"></i>Submitted SRs</span><span><i class="sp-bar-swatch remaining"></i>Remaining SRs</span></div>
         <div class="bar-chart-container" id="salesPointBarChart"></div>
       </div>
-      <!-- Pie chart for BA; designation bar chart replaces it for SUP/CAC -->
+      <!-- Pie chart for SR; designation bar chart replaces it for SUP/TSO -->
       <div class="chart-box primary-chart-box" style="text-align:center;">
-        <div class="chart-title" id="designationChartTitle">Submitted BA / Total BA</div>
+        <div class="chart-title" id="designationChartTitle">Active SRs / Total SRs</div>
         <div id="designationBarWrap" style="display:none;">
           <canvas id="designationBarCanvas" width="400" height="220" aria-label="Submitted and remaining submissions by designation"></canvas>
         </div>
         <div id="pieChartWrap" style="position:relative;width:100%;height:auto;max-width:100%;margin:0 auto;">
-          <div id="pieCanvas" class="report-submission-donut" role="img" aria-label="Submitted BA out of total BA"></div>
+          <div id="pieCanvas" class="report-submission-donut" role="img" aria-label="Submitted SR out of total SR"></div>
           <div id="pieCenterText"><span id="pieSubmittedCenter" class="submitted-value">0</span><span class="ratio-divider">/</span><span id="pieTotalCenter" class="total-value">0</span></div>
         </div>
-        <div id="pieSubmissionSummary" style="font-size:14px;font-weight:700;color:#dbeafe;text-align:center;margin-top:2px;"><span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Submitted <b id="pieSubmittedLegend">0</b> BA</span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b> BA</span></div>
+        <div id="pieSubmissionSummary" style="font-size:14px;font-weight:700;color:#dbeafe;text-align:center;margin-top:2px;"><span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Active <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b></span></div>
       </div>
     </div>
 
@@ -1353,27 +1438,27 @@
       <!-- Compact summary and chart layout -->
       <div class="dashboard-overview">
         <div id="statsSummary" class="metric-card-grid">
-          <div id="statTotalBox" class="metric-card"><small>Total Pic Submissions</small><h3 id="statTotal">0</h3></div>
-          <div id="statRemainingBox" class="metric-card"><small>Remaining Submissions</small><h3 id="statRemaining">0</h3></div>
+          <div id="statTotalBox" class="metric-card"><small>Total Orders</small><h3 id="statTotal">0</h3></div>
+          <div id="statRemainingBox" class="metric-card"><small>Remaining Shops / SRs</small><h3 id="statRemaining">0</h3></div>
           <div id="supSummaryGroup" class="metric-card-group hidden">
-            <div class="metric-group-title">SUP SUMMARY</div>
-            <div class="metric-card sup-summary-card"><small>SUP BA Visits (QTY)</small><h3 id="supVisitQty">0</h3></div>
-            <div class="metric-card sup-summary-card"><small>SUPs completing 3+ BA visits</small><h3 id="supQualifiedCount">0</h3></div>
-            <div class="metric-card sup-summary-card"><small>SUP Unique BA Visits</small><h3 id="supUniqueBaVisit">0</h3></div>
-            <div class="metric-card sup-summary-card"><small>Metro SUP BA Visit (QTY)</small><h3 id="supMetroVisitQty">0</h3></div>
-            <div id="supPrimeCard" class="metric-card sup-summary-card"><small>Prime SUP BA Visit (QTY)</small><h3 id="supPrimeCount">0</h3></div>
-            <div id="supCampaignCard" class="metric-card sup-summary-card"><small>Campaign SUP BA Visit (QTY)</small><h3 id="supCampaignCount">0</h3></div>
+            <div class="metric-group-title">SUP / TSO SUMMARY</div>
+            <div class="metric-card sup-summary-card"><small>SUP Visits (QTY)</small><h3 id="supVisitQty">0</h3></div>
+            <div class="metric-card sup-summary-card"><small>SUPs completing 3+ visits</small><h3 id="supQualifiedCount">0</h3></div>
+            <div class="metric-card sup-summary-card"><small>SUP Unique Staff Visits</small><h3 id="supUniqueBaVisit">0</h3></div>
+            <div class="metric-card sup-summary-card"><small>Metro SUP Visits (QTY)</small><h3 id="supMetroVisitQty">0</h3></div>
+            <div id="supPrimeCard" class="metric-card sup-summary-card"><small>Prime SUP Visits (QTY)</small><h3 id="supPrimeCount">0</h3></div>
+            <div id="supCampaignCard" class="metric-card sup-summary-card"><small>Campaign SUP Visits (QTY)</small><h3 id="supCampaignCount">0</h3></div>
           </div>
           <div id="cacSummaryGroup" class="metric-card-group hidden">
-            <div class="metric-group-title">CAC SUMMARY</div>
-            <div class="metric-card cac-summary-card"><small>CAC Visits (QTY)</small><h3 id="cacVisitQty">0</h3></div>
-            <div class="metric-card cac-summary-card"><small>CAC Unique BA Visits</small><h3 id="cacUniqueBaVisit">0</h3></div>
+            <div class="metric-group-title">TSO / CAC SUMMARY</div>
+            <div class="metric-card cac-summary-card"><small>TSO/CAC Visits (QTY)</small><h3 id="cacVisitQty">0</h3></div>
+            <div class="metric-card cac-summary-card"><small>Unique Staff Visits</small><h3 id="cacUniqueBaVisit">0</h3></div>
           </div>
           <div id="categoryStats" style="display: contents;">
             <div id="dynamicVaoCards" style="display: contents;"></div>
             <div id="baCategoryCards" style="display: contents;">
-              <div class="metric-card"><small>Prime / Campaign Submitted</small><h3 id="primeCampaignSubmittedCount">0</h3></div>
-              <div class="metric-card"><small>Urban / Rural Submitted</small><h3 id="urbanRuralSubmittedCount">0</h3></div>
+              <div class="metric-card"><small>Total Carton / Pcs</small><h3 id="primeCampaignSubmittedCount">0</h3></div>
+              <div class="metric-card"><small>Order Value (৳)</small><h3 id="urbanRuralSubmittedCount">৳0</h3></div>
             </div>
           </div>
         </div>
@@ -1381,46 +1466,37 @@
       </div>
       <div id="dailySummarySections" class="daily-summary-grid">
         <section class="summary-panel" aria-label="BA Submission Summary">
-          <h3>BA Submission Summary</h3><div class="summary-subtitle">Submitted BA vs remaining BA</div>
-          <div id="baSubmissionDonut" class="submission-donut" style="--submitted-angle:0deg"><div class="submission-donut-center" style="color:var(--portal-muted-color,var(--theme-muted,var(--theme-text)));font-size:11px;line-height:1.2;">TOTAL BA<strong id="dailyTotalBA" style="display:block;color:var(--portal-font-color,var(--theme-text));font-size:28px;font-weight:700;line-height:1.1;margin-top:3px;">0</strong></div></div>
+          <h3>Shop Visit & SR Coverage</h3><div class="summary-subtitle">Visited vs remaining shops (or active SRs)</div>
+          <div id="baSubmissionDonut" class="submission-donut" style="--submitted-angle:0deg"><div class="submission-donut-center" style="color:var(--portal-muted-color,var(--theme-muted,var(--theme-text)));font-size:11px;line-height:1.2;">TOTAL SHOPS<strong id="dailyTotalBA" style="display:block;color:var(--portal-font-color,var(--theme-text));font-size:28px;font-weight:700;line-height:1.1;margin-top:3px;">0</strong></div></div>
           <div class="submission-split">
-            <div class="metric-card"><small>SUBMITTED BA</small><h3 id="dailySubmittedBA">0</h3></div>
-            <div class="metric-card"><small>REMAINING BA</small><h3 id="dailyRemainingBA">0</h3></div>
+            <div class="metric-card"><small>VISITED SHOPS</small><h3 id="dailySubmittedBA">0</h3></div>
+            <div class="metric-card"><small>REMAINING SHOPS</small><h3 id="dailyRemainingBA">0</h3></div>
           </div>
         </section>
         <section class="summary-panel" aria-label="Dashboard Summary">
-          <h3>Dashboard Summary</h3><div class="summary-subtitle">BA allocation and submitted picture quantity</div>
+          <h3>SR Order Summary</h3><div class="summary-subtitle">Total orders, cartons, loose pieces, total pieces & brand totals</div>
           <div class="daily-summary-grid" style="grid-template-columns:1fr 1fr;margin:0;gap:10px;">
-            <div class="summary-panel"><h3 style="font-size:16px;">♟ BA INFO</h3><div class="summary-subtitle">BA counts and total picture submissions</div><div class="daily-info-grid">
-              <div class="metric-card"><small>Total Pic Submissions</small><h3 id="dailyPicSubmissions">0</h3></div>
-              <div class="metric-card"><small>Prime BA</small><h3 id="dailyPrimeBA">0</h3></div>
-              <div class="metric-card"><small>Campaign BA</small><h3 id="dailyCampaignBA">0</h3></div>
-              <div class="metric-card"><small>Urban BA</small><h3 id="dailyUrbanBA">0</h3></div>
-              <div class="metric-card"><small>Rural BA</small><h3 id="dailyRuralBA">0</h3></div>
-              <div class="metric-card"><small>Metro BA</small><h3 id="dailyMetroBA">0</h3></div>
+            <div class="summary-panel"><h3 style="font-size:16px;">📦 ORDER TOTALS</h3><div class="summary-subtitle">Order & quantity overview</div><div class="daily-info-grid">
+              <div class="metric-card"><small>Total Orders</small><h3 id="dailyPicSubmissions">0</h3></div>
+              <div class="metric-card"><small>Active SRs</small><h3 id="dailyPrimeBA">0</h3></div>
+              <div class="metric-card"><small>Total Carton</small><h3 id="dailyCampaignBA">0</h3></div>
+              <div class="metric-card"><small>Loose Pcs</small><h3 id="dailyUrbanBA">0</h3></div>
+              <div class="metric-card"><small>Total Pcs</small><h3 id="dailyRuralBA">0</h3></div>
+              <div class="metric-card"><small>Order Amount</small><h3 id="dailyMetroBA">৳0</h3></div>
             </div></div>
-            <div class="summary-panel"><h3 style="font-size:16px;">📊 ALL VAO</h3><div class="summary-subtitle">Submitted picture quantity by VAO type</div><div id="dailyVaoCards"></div></div>
-          </div>
-          <div id="shopSummaryBanner" class="hidden" style="margin-top:10px;">
-            <div class="summary-panel" style="padding:10px;">
-              <h3 style="font-size:15px;">🏬 Shop Visit Summary</h3>
-              <div class="summary-subtitle">Assigned shops vs visited shops for the selected filter</div>
-              <div class="daily-info-grid" style="grid-template-columns:repeat(4,minmax(80px,1fr));">
-                <div class="metric-card"><small>Total Shops</small><h3 id="shopTotalCount">0</h3></div>
-                <div class="metric-card"><small>Visited Shops</small><h3 id="shopVisitedCount" style="color:var(--submitted-main,#34d399);">0</h3></div>
-                <div class="metric-card"><small>Remaining Shops</small><h3 id="shopRemainingCount" style="color:var(--remaining-main,#f59e0b);">0</h3></div>
-                <div class="metric-card"><small>Visit Rate</small><h3 id="shopVisitRate">0%</h3></div>
-              </div>
-            </div>
+            <div class="summary-panel"><h3 style="font-size:16px;">🏷️ BRAND TOTALS</h3><div class="summary-subtitle">Order quantity & value by brand</div><div id="dailyVaoCards"></div></div>
           </div>
         </section>
       </div>
     </div>
     </div>
     
-    <!-- Sales Point-wise Data সেকশন -->
+    <!-- SR-wise Summary Section -->
     <div id="salesPointSection" class="hidden" style="margin-bottom: 25px;">
-      <h3 style="color: #e5c158;">Sales Point & BA Code Summary (Sheets Format)</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="color: #e5c158;margin:0;">SR-wise Order & Visit Summary</h3>
+        <button type="button" class="glass-filter-btn" onclick="downloadSrSummaryExcel_()" style="width:auto;margin:0;padding:6px 12px;">⬇ SR Summary Excel Download</button>
+      </div>
       <div style="overflow-x: auto; max-height: 450px;">
         <table id="spSummaryTable">
           <thead>
@@ -1428,13 +1504,14 @@
               <th>Area</th>
               <th>Territory</th>
               <th>Sales Point</th>
-              <th>BA Code</th>
-              <th>Pic Submitted</th>
-              <th>Lighter</th>
-              <th>Money Bag</th>
-              <th>Key Ring</th>
-              <th>Perfume</th>
-              <th>Flip Cass</th>
+              <th>SR ID</th>
+              <th>SR Name</th>
+              <th>Shops Visited</th>
+              <th>Orders</th>
+              <th>Carton</th>
+              <th>Loose Pcs</th>
+              <th>Total Pcs</th>
+              <th>Order Amount (৳)</th>
             </tr>
           </thead>
           <tbody id="spSummaryBody"></tbody>
@@ -1442,11 +1519,39 @@
       </div>
     </div>
 
-    <!-- Daily Activities with Pic সেকশন -->
+    <!-- Brand & SKU Report Section -->
+    <div id="skuReportSection" class="hidden" style="margin-bottom: 25px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="color: #e5c158;margin:0;">Brand & SKU Order Report</h3>
+        <button type="button" class="glass-filter-btn" onclick="downloadSkuReportExcel_()" style="width:auto;margin:0;padding:6px 12px;">⬇ SKU Report Excel Download</button>
+      </div>
+      <div style="overflow-x: auto; max-height: 450px;">
+        <table id="skuReportTable">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>SKU Name</th>
+              <th>Pcs / Carton</th>
+              <th>Orders</th>
+              <th>Total Carton</th>
+              <th>Loose Pcs</th>
+              <th>Total Pcs</th>
+              <th>Total Amount (৳)</th>
+            </tr>
+          </thead>
+          <tbody id="skuReportBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Daily Orders Section -->
     <div id="detailedSection">
-      <h3 style="color: #e5c158;" id="tableHeadingTitle">Daily Activities with Pic</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="color: #e5c158;margin:0;" id="tableHeadingTitle">Daily SR Orders</h3>
+        <button type="button" id="downloadDailyOrdersBtn" class="glass-filter-btn" onclick="downloadDailyOrdersExcel_()" style="width:auto;margin:0;padding:6px 12px;">⬇ Daily Orders Excel Download</button>
+      </div>
       <div style="margin-bottom: 10px;">
-        <input type="text" id="searchInput" onkeyup="filterAdminTableData()" placeholder="Search by keyword..." style="max-width: 400px;">
+        <input type="text" id="searchInput" onkeyup="filterAdminTableData()" placeholder="Search by shop, SR, product, or mobile..." style="max-width: 400px;">
       </div>
 
       <div style="overflow-x: auto; max-height: 450px;">
@@ -1458,16 +1563,16 @@
     </div>
 
     <div id="activeEmployeeSection" class="hidden">
-      <h3 style="color:var(--theme-accent,#e5c158);" id="activeEmployeeHeading">Active Employee Data</h3>
+      <h3 style="color:var(--theme-accent,#e5c158);" id="activeEmployeeHeading">Active Staff Data</h3>
       <div id="activeEmployeeRoleCards" class="active-role-grid">
-        <article class="active-role-card" data-role-card="BA"><div class="active-role-head"><strong>BA</strong><b id="activeAllocBA">0</b></div><div class="active-role-content"><small>ALLOCATED BA</small><div class="active-role-pair"><div class="metric-card"><small>Prime BA</small><h3 id="allocatedPrimeBA">0</h3></div><div class="metric-card"><small>Campaign BA</small><h3 id="allocatedCampaignBA">0</h3></div></div><div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong id="allocatedUrbanBA">0</strong> · Rural <strong id="allocatedRuralBA">0</strong> · Metro <strong id="allocatedMetroBA">0</strong></div><div class="active-role-inline"><small>ACTIVE THIS PERIOD · <span id="activeThisPeriodBA">0</span></small><br>Prime <strong id="activePrimeBA">0</strong> · Campaign <strong id="activeCampaignBA">0</strong> · Urban <strong id="activeUrbanBA">0</strong> · Rural <strong id="activeRuralBA">0</strong> · Metro <strong id="activeMetroBA">0</strong></div><div class="active-role-attrition"><b id="baAttritionCount">—</b><strong>BA ATTRITION</strong><div class="attrition-rate" id="baAttritionRate">Select a period</div></div></div></article>
-        <article class="active-role-card" data-role-card="SUP"><div class="active-role-head"><strong>SUP</strong><b id="activeAllocSUP">0</b></div><div class="active-role-content"><small>ALLOCATED SUP</small><div class="active-role-pair"><div class="metric-card"><small>Prime SUP</small><h3 id="allocatedPrimeSUP">0</h3></div><div class="metric-card"><small>Campaign SUP</small><h3 id="allocatedCampaignSUP">0</h3></div></div><div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong id="allocatedUrbanSUP">0</strong> · Rural <strong id="allocatedRuralSUP">0</strong> · Metro <strong id="allocatedMetroSUP">0</strong></div><div class="active-role-inline"><small>ACTIVE THIS PERIOD · <span id="activeThisPeriodSUP">0</span></small><br>Prime <strong id="activePrimeSUP">0</strong> · Campaign <strong id="activeCampaignSUP">0</strong> · Urban <strong id="activeUrbanSUP">0</strong> · Rural <strong id="activeRuralSUP">0</strong> · Metro <strong id="activeMetroSUP">0</strong></div><div class="active-role-attrition"><b id="supAttritionCount">—</b><strong>SUP ATTRITION</strong><div class="attrition-rate" id="supAttritionRate">Select a period</div></div></div></article>
+        <article class="active-role-card" data-role-card="BA"><div class="active-role-head"><strong>SR / FIELD</strong><b id="activeAllocBA">0</b></div><div class="active-role-content"><small>ALLOCATED SR</small><div class="active-role-pair"><div class="metric-card"><small>Prime SR</small><h3 id="allocatedPrimeBA">0</h3></div><div class="metric-card"><small>Campaign SR</small><h3 id="allocatedCampaignBA">0</h3></div></div><div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong id="allocatedUrbanBA">0</strong> · Rural <strong id="allocatedRuralBA">0</strong> · Metro <strong id="allocatedMetroBA">0</strong></div><div class="active-role-inline"><small>ACTIVE THIS PERIOD · <span id="activeThisPeriodBA">0</span></small><br>Prime <strong id="activePrimeBA">0</strong> · Campaign <strong id="activeCampaignBA">0</strong> · Urban <strong id="activeUrbanBA">0</strong> · Rural <strong id="activeRuralBA">0</strong> · Metro <strong id="activeMetroBA">0</strong></div><div class="active-role-attrition"><b id="baAttritionCount">—</b><strong>SR ATTRITION</strong><div class="attrition-rate" id="baAttritionRate">Select a period</div></div></div></article>
+        <article class="active-role-card" data-role-card="SUP"><div class="active-role-head"><strong>SUP / TSO</strong><b id="activeAllocSUP">0</b></div><div class="active-role-content"><small>ALLOCATED SUP / TSO</small><div class="active-role-pair"><div class="metric-card"><small>Prime SUP</small><h3 id="allocatedPrimeSUP">0</h3></div><div class="metric-card"><small>Campaign SUP</small><h3 id="allocatedCampaignSUP">0</h3></div></div><div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong id="allocatedUrbanSUP">0</strong> · Rural <strong id="allocatedRuralSUP">0</strong> · Metro <strong id="allocatedMetroSUP">0</strong></div><div class="active-role-inline"><small>ACTIVE THIS PERIOD · <span id="activeThisPeriodSUP">0</span></small><br>Prime <strong id="activePrimeSUP">0</strong> · Campaign <strong id="activeCampaignSUP">0</strong> · Urban <strong id="activeUrbanSUP">0</strong> · Rural <strong id="activeRuralSUP">0</strong> · Metro <strong id="activeMetroSUP">0</strong></div><div class="active-role-attrition"><b id="supAttritionCount">—</b><strong>SUP ATTRITION</strong><div class="attrition-rate" id="supAttritionRate">Select a period</div></div></div></article>
         <article class="active-role-card" data-role-card="CAC"><div class="active-role-head"><strong>CAC</strong><b id="activeAllocCAC">0</b></div><div class="active-role-content"><small>ALLOCATED CAC</small><div class="active-role-inline" style="margin-top:10px;"><small>ACTIVE THIS PERIOD</small><br>Unique CAC IDs <strong id="activeThisPeriodCAC">0</strong></div><div class="active-role-attrition"><b id="cacAttritionCount">—</b><strong>CAC ATTRITION</strong><div class="attrition-rate" id="cacAttritionRate">Select a period</div></div></div></article>
       </div>
       <div id="activeEmployeeSummary" class="metric-card-grid hidden">
-        <div class="metric-card"><small>Total Active Employees</small><h3 id="activeEmployeeTotalCount">0</h3></div>
-        <div class="metric-card"><small>Total Active BA</small><h3 id="activeEmployeeBACount">0</h3></div>
-        <div class="metric-card"><small>Total Active SUP</small><h3 id="activeEmployeeSUPCount">0</h3></div>
+        <div class="metric-card"><small>Total Active Staff</small><h3 id="activeEmployeeTotalCount">0</h3></div>
+        <div class="metric-card"><small>Total Active SR</small><h3 id="activeEmployeeBACount">0</h3></div>
+        <div class="metric-card"><small>Total Active SUP/TSO</small><h3 id="activeEmployeeSUPCount">0</h3></div>
         <div class="metric-card"><small>Total Active CAC</small><h3 id="activeEmployeeCACCount">0</h3></div>
         <div class="metric-card"><small>Total Active Urban</small><h3 id="activeEmployeeUrbanCount">0</h3></div>
         <div class="metric-card"><small>Total Active Rural</small><h3 id="activeEmployeeRuralCount">0</h3></div>
@@ -1491,6 +1596,84 @@
           <thead id="activeEmployeeTableHeader"><tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr></thead>
           <tbody id="activeEmployeeTableBody"></tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SR Daily Summary Modal -->
+  <div id="srSummaryModal" class="sr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="srSummaryModalTitle">
+    <div class="sr-modal-box">
+      <div class="sr-modal-header">
+        <h3 id="srSummaryModalTitle">📊 আজকের অর্ডার ও ভিজিট সামারি</h3>
+        <button type="button" class="sr-modal-close" onclick="closeSrDailySummaryModal_()">✕ Close</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+        <label for="srSummaryDateInput" style="margin:0;font-size:13px;">তারিখ:</label>
+        <input type="date" id="srSummaryDateInput" style="width:auto;margin:0;padding:5px 8px;">
+        <button type="button" class="glass-filter-btn" onclick="loadSrDailySummary_()" style="width:auto;margin:0;padding:6px 12px;">Refresh</button>
+        <small id="srSummaryStatusText" style="color:var(--theme-muted,#aaa);"></small>
+      </div>
+      <div id="srSummaryContent"></div>
+    </div>
+  </div>
+
+  <!-- Admin Portal Settings Modal -->
+  <div id="adminSettingsModal" class="sr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminSettingsModalTitle">
+    <div class="sr-modal-box">
+      <div class="sr-modal-header">
+        <h3 id="adminSettingsModalTitle">⚙ Portal Settings (Google Sheets Sync)</h3>
+        <button type="button" class="sr-modal-close" onclick="closePortalSettingsModal_()">✕ Close</button>
+      </div>
+      <div class="sr-grid-2">
+        <div>
+          <label>Portal Title:</label>
+          <input type="text" id="cfgPortalTitle" placeholder="SR Sales & Order Portal">
+        </div>
+        <div>
+          <label>Brand / Footer Badge:</label>
+          <input type="text" id="cfgBrandBadge" placeholder="DEVELOPED BY ZILHAZUR">
+        </div>
+        <div>
+          <label>Login Header:</label>
+          <input type="text" id="cfgLoginHeader" placeholder="SR Login Portal">
+        </div>
+        <div>
+          <label>Form Header:</label>
+          <input type="text" id="cfgFormHeader" placeholder="SR Order & Shop Visit">
+        </div>
+        <div>
+          <label>Admin Dashboard Header:</label>
+          <input type="text" id="cfgAdminHeader" placeholder="SR Order & Sales Admin Dashboard">
+        </div>
+        <div>
+          <label>First-Time Shop Photo Count (1–6):</label>
+          <input type="number" id="cfgPhotoCount" min="1" max="6" value="1">
+        </div>
+      </div>
+      <label>Photo Labels (কমা দিয়ে আলাদা করুন):</label>
+      <input type="text" id="cfgPhotoLabels" placeholder="দোকানের ছবি (১ বার বাধ্যতামূলক)">
+      <div class="sr-grid-2">
+        <div>
+          <label>Field / SR Roles (কমা দিয়ে):</label>
+          <input type="text" id="cfgFieldRoles" placeholder="SR, BA">
+        </div>
+        <div>
+          <label>Supervisor Roles (কমা দিয়ে):</label>
+          <input type="text" id="cfgSupRoles" placeholder="SUP, TSO, CAC, ASM">
+        </div>
+        <div>
+          <label>Collage / Shop Photos Drive Folder ID বা Link:</label>
+          <input type="text" id="cfgCollageFolderId" placeholder="Drive Folder ID or URL">
+        </div>
+        <div>
+          <label>Employee Profile Drive Folder ID বা Link:</label>
+          <input type="text" id="cfgProfileFolderId" placeholder="Drive Folder ID or URL">
+        </div>
+      </div>
+      <p id="cfgSaveStatus" style="font-size:13px;margin:8px 0;color:var(--theme-accent,#e5c158);"></p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="sr-modal-close" onclick="closePortalSettingsModal_()">Cancel</button>
+        <button type="button" id="cfgSaveBtn" onclick="savePortalSettingsModal_()" style="width:auto;margin:0;padding:8px 18px;">Save Settings</button>
       </div>
     </div>
   </div>
@@ -1613,39 +1796,43 @@
     }
 
     var portalConfig = {
-      portalTitle: "Field Activity Portal",
-      loginHeader: "Login Portal",
-      formHeader: "Field Activities & Collage Photo",
-      adminHeader: "Admin Dashboard & Reports Portal",
+      portalTitle: "SR Sales & Order Portal",
+      loginHeader: "SR Login Portal",
+      formHeader: "SR Order & Shop Visit",
+      adminHeader: "SR Order & Sales Admin Dashboard",
       brandBadge: "DEVELOPED BY ZILHAZUR",
-      photoCount: 3,
-      photoLabels: ["ছবি ১ (উপরে বড়)", "ছবি ২ (নিচে বামে)", "ছবি ৩ (নিচে ডানে)"],
+      photoCount: 1,
+      photoLabels: ["দোকানের ছবি (১ বার বাধ্যতামূলক)"],
       vaoItems: [],
-      vaoLabel: "VAO Type",
-      fieldRoles: ["BA"],
-      supRoles: ["SUP", "CAC"],
-      shopMode: false,
-      consumerLabel: "Consumer Number (11 Digits)",
+      vaoLabel: "Brand / SKU",
+      fieldRoles: ["SR", "BA"],
+      supRoles: ["SUP", "TSO", "CAC", "ASM"],
+      shopMode: true,
+      collageFolderId: "",
+      profileFolderId: "",
+      consumerLabel: "Owner Mobile",
       validateMobile: true,
-      trackingLabel: "VAO Tracking Number (Min 5 Digits)",
+      trackingLabel: "Shop Code",
       customFields: []
     };
-    var currentPhotoCount = 3;
+    var currentPhotoCount = 1;
     var globalShopList = [];
+    var globalProducts = [];
     var globalVisitedShopsToday = {};
+    var currentShopPhotoUrl_ = "";
 
     function isSupRole_(role) {
       var r = String(role || "").trim().toUpperCase();
       if (!r) return false;
-      var list = (portalConfig && Array.isArray(portalConfig.supRoles) && portalConfig.supRoles.length) ? portalConfig.supRoles : ["SUP", "CAC"];
+      var list = (portalConfig && Array.isArray(portalConfig.supRoles) && portalConfig.supRoles.length) ? portalConfig.supRoles : ["SUP", "TSO", "CAC", "ASM"];
       return list.indexOf(r) >= 0;
     }
 
     function isFieldRole_(role) {
       var r = String(role || "").trim().toUpperCase();
       if (!r || r === "ADMIN" || r === "ADMIN AREA" || isSupRole_(r)) return false;
-      var list = (portalConfig && Array.isArray(portalConfig.fieldRoles) && portalConfig.fieldRoles.length) ? portalConfig.fieldRoles : ["BA"];
-      return list.indexOf(r) >= 0 || r === "BA";
+      var list = (portalConfig && Array.isArray(portalConfig.fieldRoles) && portalConfig.fieldRoles.length) ? portalConfig.fieldRoles : ["SR", "BA"];
+      return list.indexOf(r) >= 0 || r === "SR" || r === "BA";
     }
 
     function renderCustomFormFields_() {
@@ -1695,9 +1882,10 @@
       var select = document.getElementById("fShopCode");
       var meta = document.getElementById("fShopMeta");
       if (!box || !select) return;
-      var enabled = !!(portalConfig && portalConfig.shopMode);
-      box.classList.toggle("hidden", !enabled);
-      if (!enabled) return;
+      var isSup = isSupRole_(currentDesignation);
+      var showBox = !isSup || (globalShopList && globalShopList.length > 0);
+      box.classList.toggle("hidden", !showBox);
+      if (!showBox) return;
 
       var sp = String((document.getElementById("fSalesPoint") || {}).value || "").trim().toLowerCase();
       var loginLower = String(currentUserID || "").trim().toLowerCase();
@@ -1710,7 +1898,7 @@
       var hasAssignedForUser = loginLower && pool.some(function(s) {
         return String(s.assignedUserId || "").trim().toLowerCase() === loginLower;
       });
-      if (hasAssignedForUser) {
+      if (hasAssignedForUser && !isSup) {
         pool = pool.filter(function(s) {
           var assigned = String(s.assignedUserId || "").trim().toLowerCase();
           return !assigned || assigned === loginLower;
@@ -1718,10 +1906,16 @@
       }
       var filtered = pool.filter(function(s) {
         if (!query) return true;
-        return (String(s.shopCode || "") + " " + String(s.shopName || "") + " " + String(s.address || "")).toLowerCase().indexOf(query) >= 0;
+        return (String(s.shopCode || "") + " " + String(s.shopName || "") + " " + String(s.address || "") + " " + String(s.ownerMobile || "")).toLowerCase().indexOf(query) >= 0;
       });
 
       select.innerHTML = '<option value="">দোকান নির্বাচন করুন</option>';
+      if (!isSup) {
+        var newOpt = document.createElement("option");
+        newOpt.value = "__NEW__";
+        newOpt.textContent = "➕ নতুন দোকান যোগ করুন (Add New Shop)";
+        select.appendChild(newOpt);
+      }
       var visitedCount = 0;
       filtered.forEach(function(s) {
         var code = String(s.shopCode || "").trim();
@@ -1732,7 +1926,8 @@
         opt.setAttribute("data-shop-name", s.shopName || "");
         opt.setAttribute("data-shop-address", s.address || "");
         opt.setAttribute("data-shop-mobile", s.ownerMobile || "");
-        opt.textContent = code + " — " + (s.shopName || code) + (isVisited ? " (Visited ✓)" : " (Pending)");
+        opt.setAttribute("data-shop-photo", s.photoUrl || "");
+        opt.textContent = code + " — " + (s.shopName || code) + (isVisited ? " (Order Done ✓)" : " (Pending)");
         select.appendChild(opt);
       });
       if (prevVal && Array.from(select.options).some(function(o) { return o.value === prevVal; })) {
@@ -1740,27 +1935,340 @@
       }
       if (meta) {
         meta.textContent = pool.length
-          ? ("মোট দোকান: " + pool.length + " · আজ ভিজিট হয়েছে: " + visitedCount)
-          : "ShopList শিটে এখনো কোনো দোকান যোগ করা হয়নি।";
+          ? ("মোট দোকান: " + pool.length + " · আজ অর্ডার হয়েছে: " + visitedCount + " · বাকি: " + Math.max(0, pool.length - visitedCount))
+          : "ShopList শিটে এখনো দোকান নেই — 'নতুন দোকান যোগ করুন' সিলেক্ট করে প্রথম দোকান এন্ট্রি করুন।";
+      }
+      onShopSelectChange_();
+    }
+
+    function setShopFieldLock_(inputEl, noteEl, value, isNewShop, forceEditableIfBlank) {
+      if (!inputEl) return;
+      var clean = String(value || "").trim();
+      if (!isNewShop && clean) {
+        inputEl.value = clean;
+        inputEl.readOnly = true;
+        if (noteEl) noteEl.innerHTML = ' <span class="sr-locked-badge">🔒 Admin Locked</span>';
+      } else {
+        inputEl.value = isNewShop ? "" : clean;
+        inputEl.readOnly = false;
+        if (noteEl) {
+          noteEl.innerHTML = forceEditableIfBlank
+            ? ' <span class="sr-editable-badge">✏️ নেই — এখন দিন (পরে লক হবে)</span>'
+            : '';
+        }
+      }
+    }
+
+    function updatePhotoRequirementUI_(photoUrl) {
+      var savedBox = document.getElementById("savedShopPhotoBox");
+      var savedImg = document.getElementById("savedShopPhotoImg");
+      var captureWrap = document.getElementById("photoCaptureWrap");
+      var isSup = isSupRole_(currentDesignation);
+      var cleanUrl = String(photoUrl || "").trim();
+      currentShopPhotoUrl_ = (!isSup && cleanUrl) ? cleanUrl : "";
+      if (currentShopPhotoUrl_) {
+        if (savedImg) savedImg.src = getDirectImageUrl(currentShopPhotoUrl_);
+        if (savedBox) savedBox.classList.remove("hidden");
+        if (captureWrap) captureWrap.classList.add("hidden");
+      } else {
+        if (savedImg) savedImg.removeAttribute("src");
+        if (savedBox) savedBox.classList.add("hidden");
+        if (captureWrap) captureWrap.classList.remove("hidden");
       }
     }
 
     function onShopSelectChange_() {
       var select = document.getElementById("fShopCode");
-      var meta = document.getElementById("fShopMeta");
       if (!select) return;
-      var opt = select.options[select.selectedIndex];
       var code = select.value;
-      if (isSupRole_(currentDesignation)) {
+      var isSup = isSupRole_(currentDesignation);
+      if (isSup) {
         var outletEl = document.getElementById("fOutletCode");
-        if (outletEl && code) outletEl.value = code;
+        if (outletEl && code && code !== "__NEW__") outletEl.value = code;
+        updatePhotoRequirementUI_("");
+        return;
       }
-      if (meta && opt && code) {
-        var addr = opt.getAttribute("data-shop-address") || "";
-        var mob = opt.getAttribute("data-shop-mobile") || "";
-        var details = [addr, mob].filter(Boolean).join(" · ");
-        if (details) meta.textContent = details;
+      var codeInput = document.getElementById("fShopCodeInput");
+      var nameInput = document.getElementById("fShopNameInput");
+      var mobInput = document.getElementById("fOwnerMobileInput");
+      var addrInput = document.getElementById("fShopAddressInput");
+      var mobNote = document.getElementById("fOwnerMobileLockNote");
+      var addrNote = document.getElementById("fShopAddressLockNote");
+
+      if (code === "__NEW__") {
+        if (codeInput) codeInput.value = "AUTO (SHP-###)";
+        if (nameInput) { nameInput.value = ""; nameInput.readOnly = false; }
+        setShopFieldLock_(mobInput, mobNote, "", true, true);
+        setShopFieldLock_(addrInput, addrNote, "", true, true);
+        updatePhotoRequirementUI_("");
+        return;
       }
+      if (!code) {
+        if (codeInput) codeInput.value = "";
+        if (nameInput) { nameInput.value = ""; nameInput.readOnly = false; }
+        setShopFieldLock_(mobInput, mobNote, "", true, false);
+        setShopFieldLock_(addrInput, addrNote, "", true, false);
+        updatePhotoRequirementUI_("");
+        return;
+      }
+      var shop = (globalShopList || []).find(function(s) {
+        return String(s.shopCode || "").trim().toLowerCase() === code.toLowerCase();
+      }) || {};
+      if (codeInput) codeInput.value = shop.shopCode || code;
+      if (nameInput) {
+        nameInput.value = shop.shopName || "";
+        nameInput.readOnly = !!String(shop.shopName || "").trim();
+      }
+      setShopFieldLock_(mobInput, mobNote, shop.ownerMobile, false, true);
+      setShopFieldLock_(addrInput, addrNote, shop.address, false, true);
+      updatePhotoRequirementUI_(shop.photoUrl || "");
+    }
+
+    function getUniqueBrands_() {
+      var seen = {};
+      var list = [];
+      (globalProducts || []).forEach(function(p) {
+        var b = String(p.brand || "").trim();
+        var k = b.toLowerCase();
+        if (b && !seen[k]) { seen[k] = true; list.push(b); }
+      });
+      return list;
+    }
+
+    function getSkusForBrand_(brand) {
+      var bk = String(brand || "").trim().toLowerCase();
+      return (globalProducts || []).filter(function(p) {
+        return !bk || String(p.brand || "").trim().toLowerCase() === bk;
+      });
+    }
+
+    function findProductSku_(brand, sku) {
+      var bk = String(brand || "").trim().toLowerCase();
+      var sk = String(sku || "").trim().toLowerCase();
+      return (globalProducts || []).find(function(p) {
+        return (!bk || String(p.brand || "").trim().toLowerCase() === bk) &&
+          String(p.sku || "").trim().toLowerCase() === sk;
+      }) || null;
+    }
+
+    function ensureDefaultOrderRow_() {
+      var container = document.getElementById("orderItemsContainer");
+      if (!container) return;
+      if (!container.querySelector(".sr-cart-row")) addOrderRow_();
+      else refreshOrderRowDropdowns_();
+    }
+
+    function refreshOrderRowDropdowns_() {
+      var brands = getUniqueBrands_();
+      document.querySelectorAll("#orderItemsContainer .sr-cart-row").forEach(function(row) {
+        var brandSel = row.querySelector(".sr-brand-select");
+        var skuSel = row.querySelector(".sr-sku-select");
+        if (!brandSel || !skuSel) return;
+        var prevBrand = brandSel.value;
+        var prevSku = skuSel.value;
+        brandSel.innerHTML = '<option value="">Brand নির্বাচন</option>';
+        brands.forEach(function(b) {
+          var o = document.createElement("option");
+          o.value = b; o.textContent = b;
+          brandSel.appendChild(o);
+        });
+        if (prevBrand && brands.indexOf(prevBrand) >= 0) brandSel.value = prevBrand;
+        populateRowSkuOptions_(row, prevSku);
+      });
+      recalcOrderTotals_();
+    }
+
+    function populateRowSkuOptions_(row, desiredSku) {
+      var brandSel = row.querySelector(".sr-brand-select");
+      var skuSel = row.querySelector(".sr-sku-select");
+      if (!brandSel || !skuSel) return;
+      var skus = getSkusForBrand_(brandSel.value);
+      skuSel.innerHTML = '<option value="">SKU নির্বাচন</option>';
+      skus.forEach(function(p) {
+        var o = document.createElement("option");
+        o.value = p.sku;
+        o.textContent = p.sku + " (৳" + Number(p.pcsPrice || 0) + "/pc)";
+        skuSel.appendChild(o);
+      });
+      if (desiredSku && skus.some(function(p) { return p.sku === desiredSku; })) {
+        skuSel.value = desiredSku;
+      }
+    }
+
+    function addOrderRow_() {
+      var container = document.getElementById("orderItemsContainer");
+      if (!container) return;
+      var row = document.createElement("div");
+      row.className = "sr-cart-row";
+      row.innerHTML =
+        '<div class="sr-cart-row-grid">' +
+          '<div><label>Brand</label><select class="sr-brand-select" onchange="onOrderBrandChange_(this)"><option value="">Brand নির্বাচন</option></select></div>' +
+          '<div><label>SKU / Product</label><select class="sr-sku-select" onchange="recalcOrderTotals_()"><option value="">SKU নির্বাচন</option></select></div>' +
+          '<div><label>Carton</label><input type="number" class="sr-ctn-input" min="0" step="1" value="0" oninput="recalcOrderTotals_()"></div>' +
+          '<div><label>Loose Pcs</label><input type="number" class="sr-loose-input" min="0" step="1" value="0" oninput="recalcOrderTotals_()"></div>' +
+          '<div><button type="button" class="sr-cart-remove-btn" onclick="removeOrderRow_(this)" title="Remove SKU">✕</button></div>' +
+        '</div>' +
+        '<div class="sr-cart-line-meta"><span class="sr-rate-hint">Product সিলেক্ট করলে Carton/Pcs দর দেখাবে</span><span class="sr-line-total">0 Pcs · <b>৳0</b></span></div>';
+      container.appendChild(row);
+      var brands = getUniqueBrands_();
+      var brandSel = row.querySelector(".sr-brand-select");
+      brands.forEach(function(b) {
+        var o = document.createElement("option");
+        o.value = b; o.textContent = b;
+        brandSel.appendChild(o);
+      });
+      populateRowSkuOptions_(row, "");
+      recalcOrderTotals_();
+    }
+
+    function removeOrderRow_(btn) {
+      var container = document.getElementById("orderItemsContainer");
+      if (!container) return;
+      var rows = container.querySelectorAll(".sr-cart-row");
+      var row = btn && btn.closest(".sr-cart-row");
+      if (rows.length <= 1 && row) {
+        row.querySelector(".sr-brand-select").value = "";
+        populateRowSkuOptions_(row, "");
+        row.querySelector(".sr-ctn-input").value = "0";
+        row.querySelector(".sr-loose-input").value = "0";
+        recalcOrderTotals_();
+        return;
+      }
+      if (row) row.remove();
+      recalcOrderTotals_();
+    }
+
+    function onOrderBrandChange_(selectEl) {
+      var row = selectEl && selectEl.closest(".sr-cart-row");
+      if (!row) return;
+      populateRowSkuOptions_(row, "");
+      recalcOrderTotals_();
+    }
+
+    function formatTaka_(val) {
+      var num = Number(val) || 0;
+      return "৳" + num.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+
+    function recalcOrderTotals_() {
+      var totalCarton = 0;
+      var totalLoose = 0;
+      var totalPcs = 0;
+      var grandTotal = 0;
+      document.querySelectorAll("#orderItemsContainer .sr-cart-row").forEach(function(row) {
+        var brand = String((row.querySelector(".sr-brand-select") || {}).value || "").trim();
+        var sku = String((row.querySelector(".sr-sku-select") || {}).value || "").trim();
+        var ctn = Math.max(0, Math.floor(Number((row.querySelector(".sr-ctn-input") || {}).value) || 0));
+        var loose = Math.max(0, Math.floor(Number((row.querySelector(".sr-loose-input") || {}).value) || 0));
+        var prod = sku ? findProductSku_(brand, sku) : null;
+        var hintEl = row.querySelector(".sr-rate-hint");
+        var totalEl = row.querySelector(".sr-line-total");
+        if (!prod) {
+          if (hintEl) hintEl.textContent = (globalProducts && globalProducts.length) ? "Brand ও SKU নির্বাচন করুন" : "Products শিটে এখনো কোনো SKU যোগ করা হয়নি";
+          if (totalEl) totalEl.innerHTML = "0 Pcs · <b>৳0</b>";
+          return;
+        }
+        var ppc = Math.max(1, Number(prod.pcsPerCarton) || 1);
+        var pcsPrice = Math.max(0, Number(prod.pcsPrice) || 0);
+        var ctnPrice = (Number(prod.cartonPrice) > 0) ? Number(prod.cartonPrice) : (ppc * pcsPrice);
+        var rowPcs = (ctn * ppc) + loose;
+        var rowAmt = Math.round(((ctn * ctnPrice) + (loose * pcsPrice)) * 100) / 100;
+        totalCarton += ctn;
+        totalLoose += loose;
+        totalPcs += rowPcs;
+        grandTotal = Math.round((grandTotal + rowAmt) * 100) / 100;
+        if (hintEl) hintEl.textContent = "1 Ctn = " + ppc + " Pcs · Pcs " + formatTaka_(pcsPrice) + " · Ctn " + formatTaka_(ctnPrice);
+        if (totalEl) totalEl.innerHTML = rowPcs + " Pcs · <b>" + formatTaka_(rowAmt) + "</b>";
+      });
+      var ctnNode = document.getElementById("orderTotalCarton");
+      var looseNode = document.getElementById("orderTotalLoose");
+      var pcsNode = document.getElementById("orderTotalPcs");
+      var grandNode = document.getElementById("orderGrandTotal");
+      if (ctnNode) ctnNode.textContent = totalCarton;
+      if (looseNode) looseNode.textContent = totalLoose;
+      if (pcsNode) pcsNode.textContent = totalPcs;
+      if (grandNode) grandNode.textContent = formatTaka_(grandTotal);
+    }
+
+    function collectOrderItems_() {
+      var items = [];
+      var partialError = "";
+      document.querySelectorAll("#orderItemsContainer .sr-cart-row").forEach(function(row, idx) {
+        var brand = String((row.querySelector(".sr-brand-select") || {}).value || "").trim();
+        var sku = String((row.querySelector(".sr-sku-select") || {}).value || "").trim();
+        var ctn = Math.max(0, Math.floor(Number((row.querySelector(".sr-ctn-input") || {}).value) || 0));
+        var loose = Math.max(0, Math.floor(Number((row.querySelector(".sr-loose-input") || {}).value) || 0));
+        if (!sku && ctn === 0 && loose === 0) return;
+        if (!sku && (ctn > 0 || loose > 0)) { partialError = (idx + 1) + " নম্বর লাইনে SKU সিলেক্ট করুন।"; return; }
+        if (sku && ctn === 0 && loose === 0) { partialError = "\"" + sku + "\" এর Carton বা Loose Pcs সংখ্যা দিন।"; return; }
+        var prod = findProductSku_(brand, sku);
+        items.push({
+          brand: (prod && prod.brand) || brand,
+          sku: sku,
+          pcsPerCarton: prod ? Number(prod.pcsPerCarton) || 1 : 1,
+          carton: ctn,
+          loosePcs: loose,
+          pcsPrice: prod ? Number(prod.pcsPrice) || 0 : 0,
+          cartonPrice: prod ? Number(prod.cartonPrice) || 0 : 0
+        });
+      });
+      return { items: items, error: partialError };
+    }
+
+    function openSrDailySummaryModal_() {
+      var modal = document.getElementById("srSummaryModal");
+      var dateInput = document.getElementById("srSummaryDateInput");
+      if (!modal) return;
+      if (dateInput && !dateInput.value) {
+        var now = new Date();
+        dateInput.value = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+      }
+      modal.classList.add("open");
+      loadSrDailySummary_();
+    }
+
+    function closeSrDailySummaryModal_() {
+      var modal = document.getElementById("srSummaryModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function loadSrDailySummary_() {
+      var content = document.getElementById("srSummaryContent");
+      var status = document.getElementById("srSummaryStatusText");
+      var dateVal = String((document.getElementById("srSummaryDateInput") || {}).value || "").trim();
+      if (!content) return;
+      if (status) status.textContent = "লোড হচ্ছে...";
+      content.innerHTML = "<p style='text-align:center;padding:20px;color:var(--theme-muted,#aaa);'>দৈনিক সামারি আনা হচ্ছে...</p>";
+      google.script.run.withSuccessHandler(function(data) {
+        if (status) status.textContent = "Date: " + ((data && data.date) || dateVal);
+        data = data || {};
+        var skuRows = (data.skuBreakdown || []).map(function(s) {
+          return "<tr><td>" + escapeHtml_(s.brand) + "</td><td><b>" + escapeHtml_(s.sku) + "</b></td><td>" + s.carton + "</td><td>" + s.loosePcs + "</td><td>" + s.totalPcs + "</td><td><b>" + formatTaka_(s.amount) + "</b></td></tr>";
+        }).join("");
+        var orderRows = (data.shopOrders || []).map(function(o) {
+          return "<tr><td>" + escapeHtml_(o.time) + "</td><td><b>" + escapeHtml_([o.shopCode, o.shopName].filter(Boolean).join(" - ")) + "</b></td><td style='white-space:normal;min-width:160px;'>" + escapeHtml_(o.orderSummary) + "</td><td>" + o.totalCarton + " Ctn / " + o.loosePcs + " Pcs (" + o.totalPcs + ")</td><td><b>" + formatTaka_(o.orderAmount) + "</b></td></tr>";
+        }).join("");
+        content.innerHTML =
+          '<div class="sr-summary-kpis">' +
+            '<div class="sr-summary-kpi"><small>Shops Visited / Assigned</small><strong>' + (data.visitedShopsCount || 0) + ' / ' + (data.assignedShopsCount || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Total Orders</small><strong>' + (data.totalOrders || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Remaining Shops</small><strong>' + (data.remainingShopsCount || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Total Carton</small><strong>' + (data.totalCarton || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Total Pcs (Loose: ' + (data.totalLoosePcs || 0) + ')</small><strong>' + (data.totalPcs || 0) + '</strong></div>' +
+            '<div class="sr-summary-kpi"><small>Total Order Amount</small><strong>' + formatTaka_(data.totalAmount || 0) + '</strong></div>' +
+          '</div>' +
+          '<h4 style="margin:10px 0 6px;color:var(--theme-accent,#e5c158);">🏷️ SKU-wise Totals</h4>' +
+          '<div style="overflow-x:auto;margin-bottom:12px;"><table><thead><tr><th>Brand</th><th>SKU</th><th>Ctn</th><th>Loose</th><th>Total Pcs</th><th>Amount</th></tr></thead><tbody>' +
+            (skuRows || '<tr><td colspan="6" style="text-align:center;">এই তারিখে কোনো অর্ডার নেই।</td></tr>') +
+          '</tbody></table></div>' +
+          '<h4 style="margin:10px 0 6px;color:var(--theme-accent,#e5c158);">🏬 Shop-wise Orders (' + (data.shopOrders ? data.shopOrders.length : 0) + ')</h4>' +
+          '<div style="overflow-x:auto;"><table><thead><tr><th>Time</th><th>Shop</th><th>Items</th><th>Qty</th><th>Amount</th></tr></thead><tbody>' +
+            (orderRows || '<tr><td colspan="5" style="text-align:center;">কোনো দোকানে অর্ডার পাওয়া যায়নি।</td></tr>') +
+          '</tbody></table></div>';
+      }).withFailureHandler(function(err) {
+        if (status) status.textContent = "ব্যর্থ";
+        content.innerHTML = "<p class='error'>সামারি লোড ব্যর্থ: " + escapeHtml_(err && err.message ? err.message : err) + "</p>";
+      }).getSrDailySummary(currentUserID, currentSessionToken, dateVal);
     }
 
     function renderPhotoInputs_(count, labels) {
@@ -1857,7 +2365,7 @@
     function loadPortalAppearance() {
       // Apply last saved appearance & portal Settings immediately (0ms) before the server responds.
       try {
-        var cachedRaw = localStorage.getItem("portal_appearance_cache_v1");
+        var cachedRaw = localStorage.getItem("portal_appearance_cache_sr_v1");
         if (cachedRaw) {
           var cached = JSON.parse(cachedRaw);
           if (cached) {
@@ -1870,7 +2378,7 @@
       } catch (ignored) {}
       google.script.run.withSuccessHandler(function(settings) {
         settings = settings || {};
-        try { localStorage.setItem("portal_appearance_cache_v1", JSON.stringify(settings)); } catch (ignored) {}
+        try { localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify(settings)); } catch (ignored) {}
         applyPortalTheme(settings.theme || "current");
         applyPortalFont(settings.font || "arial");
         applyPortalFontColor(settings.fontColor || "auto");
@@ -1886,7 +2394,7 @@
       var font = document.body.dataset.portalFont || "roboto";
       var fontColor = document.getElementById("fontColorSelect").value;
       try {
-        localStorage.setItem("portal_appearance_cache_v1", JSON.stringify({ theme: theme, font: font, fontColor: fontColor, config: portalConfig }));
+        localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify({ theme: theme, font: font, fontColor: fontColor, config: portalConfig }));
       } catch (ignored) {}
       status.textContent = "Saving…";
       google.script.run.withSuccessHandler(function() {
@@ -1915,6 +2423,68 @@
       savePortalAppearance();
     }
 
+    function openPortalSettingsModal_() {
+      var modal = document.getElementById("adminSettingsModal");
+      if (!modal) return;
+      document.getElementById("cfgPortalTitle").value = portalConfig.portalTitle || "SR Sales & Order Portal";
+      document.getElementById("cfgBrandBadge").value = portalConfig.brandBadge || "DEVELOPED BY ZILHAZUR";
+      document.getElementById("cfgLoginHeader").value = portalConfig.loginHeader || "SR Login Portal";
+      document.getElementById("cfgFormHeader").value = portalConfig.formHeader || "SR Order & Shop Visit";
+      document.getElementById("cfgAdminHeader").value = portalConfig.adminHeader || "SR Order & Sales Admin Dashboard";
+      document.getElementById("cfgPhotoCount").value = String(portalConfig.photoCount || 1);
+      document.getElementById("cfgPhotoLabels").value = (Array.isArray(portalConfig.photoLabels) ? portalConfig.photoLabels : []).join(", ");
+      document.getElementById("cfgFieldRoles").value = (Array.isArray(portalConfig.fieldRoles) ? portalConfig.fieldRoles : ["SR", "BA"]).join(", ");
+      document.getElementById("cfgSupRoles").value = (Array.isArray(portalConfig.supRoles) ? portalConfig.supRoles : ["SUP", "TSO", "CAC", "ASM"]).join(", ");
+      document.getElementById("cfgCollageFolderId").value = portalConfig.collageFolderId || "";
+      document.getElementById("cfgProfileFolderId").value = portalConfig.profileFolderId || "";
+      document.getElementById("cfgSaveStatus").textContent = "";
+      modal.classList.add("open");
+    }
+
+    function closePortalSettingsModal_() {
+      var modal = document.getElementById("adminSettingsModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function savePortalSettingsModal_() {
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
+      var statusEl = document.getElementById("cfgSaveStatus");
+      var saveBtn = document.getElementById("cfgSaveBtn");
+      var updates = {
+        "Portal Title": document.getElementById("cfgPortalTitle").value.trim(),
+        "Brand Badge": document.getElementById("cfgBrandBadge").value.trim(),
+        "Login Header": document.getElementById("cfgLoginHeader").value.trim(),
+        "Form Header": document.getElementById("cfgFormHeader").value.trim(),
+        "Admin Header": document.getElementById("cfgAdminHeader").value.trim(),
+        "Photo Count": document.getElementById("cfgPhotoCount").value.trim(),
+        "Photo Labels": document.getElementById("cfgPhotoLabels").value.trim(),
+        "Field Roles": document.getElementById("cfgFieldRoles").value.trim(),
+        "Supervisor Roles": document.getElementById("cfgSupRoles").value.trim(),
+        "Collage Folder ID": document.getElementById("cfgCollageFolderId").value.trim(),
+        "Profile Folder ID": document.getElementById("cfgProfileFolderId").value.trim()
+      };
+      if (statusEl) statusEl.textContent = "Settings সেভ হচ্ছে...";
+      if (saveBtn) saveBtn.disabled = true;
+      google.script.run.withSuccessHandler(function(res) {
+        if (saveBtn) saveBtn.disabled = false;
+        if (res && res.config) {
+          applyPortalConfig_(res.config);
+          try {
+            var raw = localStorage.getItem("portal_appearance_cache_sr_v1");
+            var obj = raw ? JSON.parse(raw) : {};
+            obj.config = res.config;
+            localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify(obj));
+          } catch (ignored) {}
+        }
+        if (statusEl) statusEl.textContent = "✓ Settings সফলভাবে Google Sheet-এ সেভ হয়েছে।";
+        setTimeout(closePortalSettingsModal_, 900);
+      }).withFailureHandler(function(err) {
+        if (saveBtn) saveBtn.disabled = false;
+        if (statusEl) statusEl.textContent = "Save ব্যর্থ: " + (err && err.message ? err.message : err);
+      }).savePortalConfig(adminID, adminToken, updates);
+    }
+
     function togglePassword() {
       var passInput = document.getElementById("userPass");
       var showPassCheckbox = document.getElementById("showPass");
@@ -1924,7 +2494,7 @@
     function clearAdminSessionForReLogin_(message) {
       var oldAdminID = sessionStorage.getItem("adminUserID") || "";
       var oldAdminToken = sessionStorage.getItem("adminSessionToken") || "";
-      try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
+      try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_sr_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
       if (oldAdminID && oldAdminToken) google.script.run.revokeAdminSession(oldAdminID, oldAdminToken);
       ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea"].forEach(function(key) { sessionStorage.removeItem(key); });
       document.getElementById("adminSection").classList.add("hidden");
@@ -1934,7 +2504,7 @@
     function logoutPortal() {
       var oldAdminID = sessionStorage.getItem("adminUserID") || "";
       var oldAdminToken = sessionStorage.getItem("adminSessionToken") || "";
-      try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
+      try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_sr_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
       if (oldAdminID && oldAdminToken) google.script.run.revokeAdminSession(oldAdminID, oldAdminToken);
       ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea"].forEach(function(key) {
         sessionStorage.removeItem(key);
@@ -2147,6 +2717,7 @@
       google.script.run.withSuccessHandler(function(data) {
         if(data.baMapping) globalBaMapping = data.baMapping;
         if(Array.isArray(data.shopList)) globalShopList = data.shopList;
+        if(Array.isArray(data.products)) globalProducts = data.products;
         if(data.visitedShopsToday) globalVisitedShopsToday = data.visitedShopsToday;
         if(data.portalConfig) applyPortalConfig_(data.portalConfig);
 
@@ -2209,6 +2780,7 @@
           vaoTypeSelect.appendChild(opt);
         });
         applyAssignedMasterDefaults();
+        ensureDefaultOrderRow_();
         formDropdownsLoaded = true;
         if (typeof onLoaded === "function") onLoaded();
       }).getDropdownData();
@@ -2256,20 +2828,28 @@
       currentDesignation = designation || "";
       applyAssignedMasterDefaults();
       var formTitleEl = document.getElementById("formTitle");
+      var srSummaryBtn = document.getElementById("srSummaryButton");
+      var srFields = document.getElementById("srOrderFields");
+      var supFields = document.getElementById("supCacFields");
+      var stdFields = document.getElementById("standardFields");
+      if (stdFields) stdFields.classList.add("hidden");
       if (isSupRole_(currentDesignation)) {
         if (formTitleEl) {
           formTitleEl.dataset.customRoleTitle = "1";
-          formTitleEl.innerText = "BA Visit Form (" + currentDesignation.toUpperCase() + " Portal)";
+          formTitleEl.innerText = "Market Visit Form (" + currentDesignation.toUpperCase() + " Portal)";
         }
-        document.getElementById("standardFields").classList.add("hidden");
-        document.getElementById("supCacFields").classList.remove("hidden");
+        if (srFields) srFields.classList.add("hidden");
+        if (supFields) supFields.classList.remove("hidden");
+        if (srSummaryBtn) srSummaryBtn.classList.add("hidden");
       } else {
         if (formTitleEl) {
           delete formTitleEl.dataset.customRoleTitle;
-          formTitleEl.innerText = (portalConfig && portalConfig.formHeader) || "Field Activities & Collage Photo";
+          formTitleEl.innerText = (portalConfig && portalConfig.formHeader) || "SR Order & Shop Visit";
         }
-        document.getElementById("standardFields").classList.remove("hidden");
-        document.getElementById("supCacFields").classList.add("hidden");
+        if (srFields) srFields.classList.remove("hidden");
+        if (supFields) supFields.classList.add("hidden");
+        if (srSummaryBtn) srSummaryBtn.classList.remove("hidden");
+        ensureDefaultOrderRow_();
       }
       renderCustomFormFields_();
       renderShopSelector_();
@@ -2430,7 +3010,7 @@
       openAnnouncementCacheDB_(function(db) {
         if (!db) {
           try {
-            var value = localStorage.getItem("portalAnnouncementCache_v1");
+            var value = localStorage.getItem("portalAnnouncementCache_sr_v1");
             var localData = value ? JSON.parse(value) : null;
             callback(localData && localData.base64 && localData.mimeType && localData.fileName ? localData : null);
           } catch (error) { callback(null); }
@@ -2444,7 +3024,7 @@
             if (data) callback(data);
             else {
               try {
-                var value = localStorage.getItem("portalAnnouncementCache_v1");
+                var value = localStorage.getItem("portalAnnouncementCache_sr_v1");
                 var localData = value ? JSON.parse(value) : null;
                 callback(localData && localData.base64 && localData.mimeType && localData.fileName ? localData : null);
               } catch (error) { callback(null); }
@@ -2458,7 +3038,7 @@
       var cacheData = { fileId: data.fileId || "", fileName: data.fileName || "Announcement", mimeType: data.mimeType || "", base64: data.base64 || "" };
       openAnnouncementCacheDB_(function(db) {
         if (!db) {
-          try { localStorage.setItem("portalAnnouncementCache_v1", JSON.stringify(cacheData)); } catch (error) {}
+          try { localStorage.setItem("portalAnnouncementCache_sr_v1", JSON.stringify(cacheData)); } catch (error) {}
           return;
         }
         try {
@@ -2497,7 +3077,7 @@
       }).getPortalAnnouncement(currentUserID, currentSessionToken);
     }
     function clearPortalAnnouncementCache_() {
-      try { localStorage.removeItem("portalAnnouncementCache_v1"); } catch (error) {}
+      try { localStorage.removeItem("portalAnnouncementCache_sr_v1"); } catch (error) {}
       openAnnouncementCacheDB_(function(db) {
         if (!db) return;
         try {
@@ -2691,7 +3271,7 @@
         document.getElementById("adminLoadError").innerText = "Admin session is missing. Please log in again.";
         return;
       }
-      var cacheKey = "portal_admin_summary_v1_" + String(adminUserID || "").toLowerCase();
+      var cacheKey = "portal_admin_summary_sr_v1_" + String(adminUserID || "").toLowerCase();
       // Show last cached snapshot immediately while fresh data loads in the background.
       try {
         var cachedRaw = localStorage.getItem(cacheKey);
@@ -2709,10 +3289,10 @@
         try {
           localStorage.setItem(cacheKey, JSON.stringify(res));
           if (res.portalConfig) {
-            var appRaw = localStorage.getItem("portal_appearance_cache_v1");
+            var appRaw = localStorage.getItem("portal_appearance_cache_sr_v1");
             var appObj = appRaw ? JSON.parse(appRaw) : {};
             appObj.config = res.portalConfig;
-            localStorage.setItem("portal_appearance_cache_v1", JSON.stringify(appObj));
+            localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify(appObj));
           }
         } catch (ignored) {}
       }).withFailureHandler(function(error) {
@@ -2976,39 +3556,31 @@
 
     function renderVaoSummaryCards(vaoTypes) {
       var root = document.getElementById("dynamicVaoCards");
+      if (!root) return;
       root.innerHTML = "";
-      vaoTypes.forEach(function(type) {
-        var card = document.createElement("div");
-        card.className = "metric-card";
-        var label = document.createElement("small");
-        label.textContent = type;
-        var value = document.createElement("h3");
-        value.className = "vao-summary-value";
-        value.setAttribute("data-vao-key", normalizeVaoTypeKey(type));
-        value.textContent = "0";
-        card.appendChild(label);
-        card.appendChild(value);
-        root.appendChild(card);
-      });
     }
 
-    function onReportTypeChange() {
-      try {
-        document.getElementById("adminLoadError").innerText = "";
-        filterAdminTableData();
-      } catch (error) {
-        document.getElementById("adminLoadError").innerText = "Report display failed: " + (error && error.message ? error.message : error);
-      }
-    }
-
-    function switchAdminDashboard_(reportType) {
-      var report = document.getElementById("adminReportFilter");
-      if (!report) return;
-      report.value = reportType;
-      document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) {
-        button.classList.toggle("active", button.getAttribute("data-report") === reportType);
+    function getFilteredOrderDetails_() {
+      var selectedDate = String((document.getElementById("adminDateFilter") || {}).value || "").trim();
+      var selectedSP = String((document.getElementById("adminSalesPointFilter") || {}).value || "").trim().toLowerCase();
+      var selectedCampaign = String((document.getElementById("adminCampaignFilter") || {}).value || "").trim().toLowerCase();
+      var searchKeyword = String((document.getElementById("searchInput") || {}).value || "").trim().toLowerCase();
+      var campaignByKey = {};
+      (adminDataCache.srOrders || adminDataCache.baList || []).forEach(function(o) {
+        var k = [o.dateOnly, String(o.loginID || "").toLowerCase(), String(o.shopCode || "").toLowerCase()].join("|");
+        if (!campaignByKey[k]) campaignByKey[k] = String(o.campaignName || "").trim().toLowerCase();
       });
-      onReportTypeChange();
+      return (adminDataCache.orderDetails || []).filter(function(d) {
+        var matchDate = !selectedDate || d.dateOnly === selectedDate;
+        var matchSP = !selectedSP || String(d.salesPoint || "").trim().toLowerCase() === selectedSP;
+        var campKey = [d.dateOnly, String(d.loginID || "").toLowerCase(), String(d.shopCode || "").toLowerCase()].join("|");
+        var campVal = campaignByKey[campKey] || "";
+        var matchCampaign = !selectedCampaign || campVal === selectedCampaign;
+        var matchSearch = !searchKeyword || Object.values(d).some(function(val) {
+          return String(val == null ? "" : val).toLowerCase().indexOf(searchKeyword) >= 0;
+        });
+        return matchDate && matchSP && matchCampaign && matchSearch;
+      });
     }
 
     function updateDailyDashboardCards_(filteredList, counts) {
@@ -3021,97 +3593,90 @@
           (!salesPointKey || String(person.salesPoint || "").trim().toLowerCase() === salesPointKey);
       });
       var allocatedIds = new Set();
-      allocated.forEach(function(person) { var id=String(person.loginID || "").trim().toLowerCase(); if (id) allocatedIds.add(id); });
+      allocated.forEach(function(person) { var id = String(person.loginID || "").trim().toLowerCase(); if (id) allocatedIds.add(id); });
       var submittedIds = new Set();
+      var visitedShopCodes = new Set();
+      var sumCarton = 0, sumLoose = 0, sumPcs = 0, sumAmount = 0;
+
       filteredList.forEach(function(row) {
-        if (!isFieldRole_(row.designation)) return;
-        var id=String(row.loginID || row.uniqueID || "").trim().toLowerCase(); if (id) submittedIds.add(id);
+        if (isFieldRole_(row.designation)) {
+          var id = String(row.loginID || row.uniqueID || "").trim().toLowerCase();
+          if (id) submittedIds.add(id);
+        }
+        var sc = String(row.shopCode || row.shopName || "").trim().toLowerCase();
+        if (sc) visitedShopCodes.add(sc);
+        sumCarton += Number(row.totalCarton || 0);
+        sumLoose += Number(row.loosePcs || 0);
+        sumPcs += Number(row.totalPcs || 0);
+        sumAmount += Number(row.orderAmount || 0);
       });
-      var total = roster.length ? allocatedIds.size : Number((adminDataCache.designationTotals || {}).BA || adminDataCache.totalRegisteredBA || 0);
-      var submitted = submittedIds.size;
-      document.getElementById("dailyTotalBA").textContent = total;
-      document.getElementById("dailySubmittedBA").textContent = submitted;
-      document.getElementById("dailyRemainingBA").textContent = Math.max(0,total-submitted);
-      document.getElementById("baSubmissionDonut").style.setProperty("--submitted-angle", (total ? Math.min(1,submitted/total)*360 : 0) + "deg");
-      document.getElementById("dailyPicSubmissions").textContent = Number(counts.total || 0);
-      // Show distinct submitted and remaining BA counts for each type/category.
-      var submittedCounts = { prime:new Set(),campaign:new Set(),urban:new Set(),rural:new Set(),metro:new Set() };
-      var allocatedCounts = { prime:new Set(),campaign:new Set(),urban:new Set(),rural:new Set(),metro:new Set() };
-      allocated.forEach(function(person) {
-        var id=String(person.loginID || person.uniqueID || person.uniqueCode || "").trim().toLowerCase();
-        if (!id) return;
-        var type=String(person.baType || "").trim().toLowerCase();
-        var category=String(person.baCategory || "").trim().toLowerCase();
-        if (type === "prime") allocatedCounts.prime.add(id);
-        if (type === "campaign") allocatedCounts.campaign.add(id);
-        if (category === "urban") allocatedCounts.urban.add(id);
-        if (category === "rural" || category === "rular") allocatedCounts.rural.add(id);
-        if (category === "metro") allocatedCounts.metro.add(id);
+
+      var shopsPool = (adminDataCache.shopList || []).filter(function(s) {
+        return !salesPointKey || !s.salesPoint || String(s.salesPoint).trim().toLowerCase() === salesPointKey;
       });
-      filteredList.forEach(function(row) {
-        if (!isFieldRole_(row.designation)) return;
-        var id=String(row.loginID || row.uniqueID || "").trim().toLowerCase();
-        if (!id) return;
-        var type=String(row.baType || "").trim().toLowerCase();
-        var category=String(row.baCategory || "").trim().toLowerCase();
-        if (type === "prime") submittedCounts.prime.add(id);
-        if (type === "campaign") submittedCounts.campaign.add(id);
-        if (category === "urban") submittedCounts.urban.add(id);
-        if (category === "rural" || category === "rular") submittedCounts.rural.add(id);
-        if (category === "metro") submittedCounts.metro.add(id);
-      });
-      function renderBaSubmittedRemaining_(elementId, key) {
-        var submittedCount=submittedCounts[key].size;
-        var remainingCount=Math.max(0,allocatedCounts[key].size-submittedCount);
-        document.getElementById(elementId).innerHTML=
-          '<span style="color:var(--submitted-main,var(--theme-accent,#127b68))">'+submittedCount+'</span>'+
-          '<span style="color:var(--theme-muted,#64748b)"> - </span>'+
-          '<span style="color:var(--remaining-main,var(--theme-muted,#64748b))">'+remainingCount+'</span>';
+      var donutTitleEl = document.querySelector('#dailySummarySections [aria-label="BA Submission Summary"] h3');
+      var donutSubEl = document.querySelector('#dailySummarySections [aria-label="BA Submission Summary"] .summary-subtitle');
+      var donutCenterEl = document.querySelector('#dailySummarySections .submission-donut-center');
+      var splitLabels = document.querySelectorAll('#dailySummarySections .submission-split small');
+
+      var totalForDonut = 0, doneForDonut = 0;
+      if (shopsPool.length > 0) {
+        var shopCodeSet = new Set();
+        shopsPool.forEach(function(s) {
+          var c = String(s.shopCode || s.shopName || "").trim().toLowerCase();
+          if (c) shopCodeSet.add(c);
+        });
+        totalForDonut = shopCodeSet.size;
+        shopCodeSet.forEach(function(c) { if (visitedShopCodes.has(c)) doneForDonut++; });
+        if (donutTitleEl) donutTitleEl.textContent = "Shop Coverage Summary";
+        if (donutSubEl) donutSubEl.textContent = "Visited shops vs remaining assigned shops";
+        if (splitLabels[0]) splitLabels[0].textContent = "VISITED SHOPS";
+        if (splitLabels[1]) splitLabels[1].textContent = "REMAINING SHOPS";
+      } else {
+        totalForDonut = roster.length ? allocatedIds.size : Number((adminDataCache.designationTotals || {}).SR || (adminDataCache.designationTotals || {}).BA || adminDataCache.totalRegisteredBA || 0);
+        doneForDonut = submittedIds.size;
+        if (donutTitleEl) donutTitleEl.textContent = "SR Activity Summary";
+        if (donutSubEl) donutSubEl.textContent = "Submitted SRs vs remaining SRs";
+        if (splitLabels[0]) splitLabels[0].textContent = "ACTIVE SRs";
+        if (splitLabels[1]) splitLabels[1].textContent = "REMAINING SRs";
       }
-      renderBaSubmittedRemaining_("dailyPrimeBA","prime");
-      renderBaSubmittedRemaining_("dailyCampaignBA","campaign");
-      renderBaSubmittedRemaining_("dailyUrbanBA","urban");
-      renderBaSubmittedRemaining_("dailyRuralBA","rural");
-      renderBaSubmittedRemaining_("dailyMetroBA","metro");
-      var vaoRoot=document.getElementById("dailyVaoCards");
-      vaoRoot.innerHTML="";
-      (adminDataCache.vaoTypes || []).forEach(function(type) {
-        var card=document.createElement("div"); card.className="metric-card";
-        var label=document.createElement("small"); label.textContent=type;
-        var value=document.createElement("h3"); value.textContent=counts.vaoByType[normalizeVaoTypeKey(type)] || 0;
-        card.appendChild(label); card.appendChild(value); vaoRoot.appendChild(card);
+
+      document.getElementById("dailyTotalBA").textContent = totalForDonut;
+      document.getElementById("dailySubmittedBA").textContent = doneForDonut;
+      document.getElementById("dailyRemainingBA").textContent = Math.max(0, totalForDonut - doneForDonut);
+      document.getElementById("baSubmissionDonut").style.setProperty("--submitted-angle", (totalForDonut ? Math.min(1, doneForDonut / totalForDonut) * 360 : 0) + "deg");
+
+      document.getElementById("dailyPicSubmissions").textContent = Number(counts.total || 0);
+      document.getElementById("dailyPrimeBA").textContent = submittedIds.size + " / " + (allocatedIds.size || submittedIds.size);
+      document.getElementById("dailyCampaignBA").textContent = sumCarton;
+      document.getElementById("dailyUrbanBA").textContent = sumLoose;
+      document.getElementById("dailyRuralBA").textContent = sumPcs;
+      document.getElementById("dailyMetroBA").textContent = formatTaka_(sumAmount);
+
+      var brandMap = {};
+      getFilteredOrderDetails_().forEach(function(d) {
+        var b = String(d.brand || "Other").trim() || "Other";
+        if (!brandMap[b]) brandMap[b] = { totalPcs: 0, amount: 0, carton: 0 };
+        brandMap[b].totalPcs += Number(d.totalPcs || 0);
+        brandMap[b].carton += Number(d.carton || 0);
+        brandMap[b].amount += Number(d.lineTotal || 0);
       });
-      var shopBanner = document.getElementById("shopSummaryBanner");
-      if (shopBanner) {
-        var shopModeOn = !!(portalConfig && portalConfig.shopMode);
-        shopBanner.classList.toggle("hidden", !shopModeOn);
-        if (shopModeOn) {
-          var allShops = (adminDataCache.shopList || []).filter(function(s) {
-            return !salesPointKey || !s.salesPoint || String(s.salesPoint).trim().toLowerCase() === salesPointKey;
+      var brandRoot = document.getElementById("dailyVaoCards");
+      if (brandRoot) {
+        brandRoot.innerHTML = "";
+        var brandKeys = Object.keys(brandMap).sort();
+        if (!brandKeys.length) {
+          brandRoot.innerHTML = '<div class="metric-card" style="grid-column:1/-1;"><small>Brand Orders</small><h3 style="font-size:14px;">No SKU lines</h3></div>';
+        } else {
+          brandKeys.forEach(function(b) {
+            var item = brandMap[b];
+            var card = document.createElement("div"); card.className = "metric-card";
+            var label = document.createElement("small"); label.textContent = b;
+            var value = document.createElement("h3");
+            value.style.fontSize = "14px";
+            value.innerHTML = item.totalPcs + ' Pcs <small style="display:block;font-size:11px;opacity:.85;">' + formatTaka_(item.amount) + '</small>';
+            card.appendChild(label); card.appendChild(value); brandRoot.appendChild(card);
           });
-          var targetCodes = new Set();
-          allShops.forEach(function(s) {
-            var c = String(s.shopCode || s.shopName || "").trim().toLowerCase();
-            if (c) targetCodes.add(c);
-          });
-          var visitedCodes = new Set();
-          filteredList.forEach(function(row) {
-            var c = String(row.shopCode || "").trim().toLowerCase();
-            if (c) visitedCodes.add(c);
-          });
-          var totalShops = targetCodes.size;
-          var visitedCount = 0;
-          if (totalShops > 0) {
-            targetCodes.forEach(function(c) { if (visitedCodes.has(c)) visitedCount++; });
-          } else {
-            visitedCount = visitedCodes.size;
-          }
-          var remainingShops = Math.max(0, totalShops - visitedCount);
-          var pct = totalShops ? Math.round((visitedCount / totalShops) * 100) : 0;
-          document.getElementById("shopTotalCount").textContent = totalShops;
-          document.getElementById("shopVisitedCount").textContent = visitedCount;
-          document.getElementById("shopRemainingCount").textContent = remainingShops;
-          document.getElementById("shopVisitRate").textContent = pct + "%";
         }
       }
     }
@@ -3173,8 +3738,13 @@
       normalizeSupSummaryCards_();
       var isDailyActivityReport = selectedType === "daily_activities";
       var isActiveEmployeeReport = selectedType === "active_employees";
+      var isSkuReport = selectedType === "sku_report";
+      var spSection = document.getElementById("salesPointSection");
+      var skuSection = document.getElementById("skuReportSection");
+      var detailedSection = document.getElementById("detailedSection");
+
       document.getElementById("supCacDashboardLayout").classList.toggle("sup-cac-mode", selectedType === "SUP_CAC");
-      document.getElementById("supCacDashboardLayout").classList.toggle("sales-point-mode", selectedType === "sales_point_wise");
+      document.getElementById("supCacDashboardLayout").classList.toggle("sales-point-mode", selectedType === "sales_point_wise" || isSkuReport);
       document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) { button.classList.toggle("active", button.getAttribute("data-report") === selectedType); });
       document.getElementById("adminFilterPanel").classList.toggle("hidden", isDailyActivityReport || isActiveEmployeeReport);
       document.getElementById("dailySummarySections").classList.toggle("hidden", !isDailyActivityReport);
@@ -3195,52 +3765,46 @@
       document.getElementById("appearanceTools").classList.toggle("hidden", !!adminDataCache.isAreaAdmin);
       document.getElementById("activeEmployeeSection").classList.toggle("hidden", !isActiveEmployeeReport);
       if (isActiveEmployeeReport) {
-        document.getElementById("salesPointSection").classList.add("hidden");
-        document.getElementById("detailedSection").classList.add("hidden");
+        if (spSection) spSection.classList.add("hidden");
+        if (skuSection) skuSection.classList.add("hidden");
+        if (detailedSection) detailedSection.classList.add("hidden");
         document.getElementById("activeEmployeeSection").classList.remove("hidden");
         renderActiveEmployeeTable();
         return;
       }
-      document.getElementById("detailedSection").classList.remove("hidden");
       var selectedDate = document.getElementById("adminDateFilter").value;
       var selectedSP = document.getElementById("adminSalesPointFilter").value;
       var selectedCampaign = document.getElementById("adminCampaignFilter").value.toLowerCase();
       var searchKeyword = document.getElementById("searchInput").value.toLowerCase();
 
-      var rawList = (selectedType === "SUP_CAC") ? adminDataCache.supCacList : adminDataCache.baList;
+      var rawList = (selectedType === "SUP_CAC") ? (adminDataCache.supCacList || []) : (adminDataCache.srOrders || adminDataCache.baList || []);
 
       var filteredList = rawList.filter(function(row) {
         var matchDate = !selectedDate || row.dateOnly === selectedDate;
         var matchSP = !selectedSP || row.salesPoint === selectedSP;
         var matchCampaign = !selectedCampaign || String(row.campaignName || "").trim().toLowerCase() === selectedCampaign;
-        
         var matchSearch = !searchKeyword || Object.values(row).some(function(val) {
-          return String(val).toLowerCase().indexOf(searchKeyword) > -1;
+          return String(val == null ? "" : val).toLowerCase().indexOf(searchKeyword) > -1;
         });
-
         return matchDate && matchSP && matchCampaign && matchSearch;
       });
 
-      var counts = { total: filteredList.length, lighter: 0, moneyBag: 0, keyRing: 0, perfume: 0, flipCass: 0, primeCampaign: 0, urbanRural: 0, supPrimeCampaign: 0, supPrimeSubmitted: 0, supCampaignSubmitted: 0, vaoByType: {} };
-      (adminDataCache.vaoTypes || []).forEach(function(type) {
-        var key = normalizeVaoTypeKey(type);
-        if (key) counts.vaoByType[key] = 0;
-      });
-      
+      var counts = {
+        total: filteredList.length, totalCarton: 0, loosePcs: 0, totalPcs: 0, totalAmount: 0,
+        lighter: 0, moneyBag: 0, keyRing: 0, perfume: 0, flipCass: 0,
+        primeCampaign: 0, urbanRural: 0, supPrimeCampaign: 0, supPrimeSubmitted: 0, supCampaignSubmitted: 0, vaoByType: {}
+      };
+
       filteredList.forEach(function(row) {
-        var vao = String(row.vaoType || "").toLowerCase();
-        var vaoKey = normalizeVaoTypeKey(row.vaoType);
-        if (Object.prototype.hasOwnProperty.call(counts.vaoByType, vaoKey)) counts.vaoByType[vaoKey]++;
-        if(vao.includes("lighter")) counts.lighter++;
-        if(vao.includes("money bag") || vao.includes("money")) counts.moneyBag++;
-        if(vao.includes("key ring") || vao.includes("ring")) counts.keyRing++;
-        if(vao.includes("perfume")) counts.perfume++;
-        if(vao.includes("flip") || vao.includes("cass")) counts.flipCass++;
+        counts.totalCarton += Number(row.totalCarton || 0);
+        counts.loosePcs += Number(row.loosePcs || 0);
+        counts.totalPcs += Number(row.totalPcs || 0);
+        counts.totalAmount += Number(row.orderAmount || 0);
         var baTypeKey = String(row.baType || "").trim().toLowerCase();
         var baCategoryKey = String(row.baCategory || "").trim().toLowerCase();
         if (baTypeKey === "prime" || baTypeKey === "campaign") counts.primeCampaign++;
         if (baCategoryKey === "urban" || baCategoryKey === "rural" || baCategoryKey === "rular") counts.urbanRural++;
-        if (String(row.designation || "").trim().toUpperCase() === "SUP") {
+        if (isSupRole_(row.designation)) {
           if (baTypeKey === "prime") { counts.supPrimeSubmitted++; counts.supPrimeCampaign++; }
           if (baTypeKey === "campaign") { counts.supCampaignSubmitted++; counts.supPrimeCampaign++; }
         }
@@ -3250,8 +3814,8 @@
       var designationTotals = adminDataCache.designationTotals || {};
       var isSupCacForRemaining = selectedType === "SUP_CAC";
       var expectedPeople = isSupCacForRemaining
-        ? Number(designationTotals.SUP || 0) + Number(designationTotals.CAC || 0)
-        : Number(designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
+        ? Number(designationTotals.SUP || 0) + Number(designationTotals.TSO || 0) + Number(designationTotals.CAC || 0) + Number(designationTotals.ASM || 0)
+        : Number(designationTotals.SR || designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
       var submittedPeople = new Set();
       filteredList.forEach(function(row) {
         var role = String(row.designation || "").trim().toUpperCase();
@@ -3260,50 +3824,42 @@
         if (eligible && identity) submittedPeople.add(identity);
       });
       document.getElementById("statRemaining").textContent = Math.max(0, expectedPeople - submittedPeople.size);
-      document.querySelectorAll(".vao-summary-value").forEach(function(valueNode) {
-        var key = valueNode.getAttribute("data-vao-key");
-        valueNode.textContent = counts.vaoByType[key] || 0;
-      });
       var isSupCacReport = selectedType === "SUP_CAC";
       document.getElementById("statsSummary").classList.toggle("sup-cac-view", isSupCacReport);
-      document.getElementById("statsSummary").classList.toggle("sales-point-only-vao", selectedType === "sales_point_wise");
+      document.getElementById("statsSummary").classList.toggle("sales-point-only-vao", selectedType === "sales_point_wise" || isSkuReport);
       document.getElementById("categoryStats").style.display = isSupCacReport ? "none" : "contents";
       document.getElementById("supPrimeCard").classList.toggle("hidden", !isSupCacReport);
       document.getElementById("supCampaignCard").classList.toggle("hidden", !isSupCacReport);
       document.getElementById("supPrimeCount").textContent = counts.supPrimeSubmitted;
       document.getElementById("supCampaignCount").textContent = counts.supCampaignSubmitted;
-      document.getElementById("primeCampaignSubmittedCount").textContent = counts.primeCampaign;
-      document.getElementById("urbanRuralSubmittedCount").textContent = counts.urbanRural;
+      document.getElementById("primeCampaignSubmittedCount").textContent = counts.totalCarton + " Ctn / " + counts.totalPcs + " Pcs";
+      document.getElementById("urbanRuralSubmittedCount").textContent = formatTaka_(counts.totalAmount);
       updateDailyDashboardCards_(filteredList, counts);
       document.getElementById("statTotalBox").classList.toggle("hidden", isSupCacReport);
       ["supSummaryGroup", "cacSummaryGroup"].forEach(function(id) {
         document.getElementById(id).classList.toggle("hidden", !isSupCacReport);
       });
-      var designationTotals = adminDataCache.designationTotals || {};
-      var supVisitQty = 0;
-      var cacVisitQty = 0;
-      var supUniqueBaIDs = new Set();
-      var cacUniqueBaIDs = new Set();
-      var supVisitCountByUser = {};
+
+      var supVisitQty = 0, cacVisitQty = 0, supUniqueBaIDs = new Set(), cacUniqueBaIDs = new Set(), supVisitCountByUser = {};
       filteredList.forEach(function(row) {
         var designation = String(row.designation || "").trim().toUpperCase();
-        var baID = String(row.vaoType || "").trim().toLowerCase();
-        if (designation === "SUP") {
+        var staffId = String(row.vaoType || "").trim().toLowerCase();
+        if (designation === "SUP" || designation === "TSO" || designation === "ASM") {
           supVisitQty++;
-          if (baID) {
-            supUniqueBaIDs.add(baID);
+          if (staffId) {
+            supUniqueBaIDs.add(staffId);
             var supIdentity = String(row.loginID || row.uniqueID || row.userName || "").trim().toLowerCase();
             if (supIdentity) supVisitCountByUser[supIdentity] = (supVisitCountByUser[supIdentity] || 0) + 1;
           }
         }
         if (designation === "CAC") {
           cacVisitQty++;
-          if (baID) cacUniqueBaIDs.add(baID);
+          if (staffId) cacUniqueBaIDs.add(staffId);
         }
       });
       var supQualifiedCount = Object.keys(supVisitCountByUser).filter(function(identity) { return supVisitCountByUser[identity] >= 3; }).length;
-      var supMetroVisitQty = filteredList.reduce(function(total,row) {
-        return total + (String(row.designation || "").trim().toUpperCase() === "SUP" && String(row.baCategory || "").trim().toLowerCase() === "metro" ? 1 : 0);
+      var supMetroVisitQty = filteredList.reduce(function(total, row) {
+        return total + ((String(row.designation || "").trim().toUpperCase() === "SUP") && String(row.baCategory || "").trim().toLowerCase() === "metro" ? 1 : 0);
       }, 0);
       document.getElementById("supQualifiedCount").innerText = supQualifiedCount;
       document.getElementById("supVisitQty").innerText = supVisitQty;
@@ -3311,22 +3867,45 @@
       document.getElementById("supMetroVisitQty").innerText = supMetroVisitQty;
       document.getElementById("cacVisitQty").innerText = cacVisitQty;
       document.getElementById("cacUniqueBaVisit").innerText = cacUniqueBaIDs.size;
-      // Update KPI Cards & Visual Charts (Submitted vs Total BA Pie & Bar)
+
       updateExcelDashboardCards(counts);
       updateVisualCharts(counts, filteredList);
 
-      var spSection = document.getElementById("salesPointSection");
-      var detailedSection = document.getElementById("detailedSection");
-
       if (selectedType === "sales_point_wise") {
-        spSection.classList.remove("hidden");
-        detailedSection.classList.add("hidden");
+        if (spSection) spSection.classList.remove("hidden");
+        if (skuSection) skuSection.classList.add("hidden");
+        if (detailedSection) detailedSection.classList.add("hidden");
         renderSalesPointWiseTable(filteredList);
+      } else if (isSkuReport) {
+        if (spSection) spSection.classList.add("hidden");
+        if (skuSection) skuSection.classList.remove("hidden");
+        if (detailedSection) detailedSection.classList.add("hidden");
+        renderSkuReportTable_();
       } else {
-        spSection.classList.add("hidden");
-        detailedSection.classList.remove("hidden");
+        if (spSection) spSection.classList.add("hidden");
+        if (skuSection) skuSection.classList.add("hidden");
+        if (detailedSection) detailedSection.classList.remove("hidden");
         renderTableUI(filteredList, selectedType);
       }
+    }
+
+    function onReportTypeChange() {
+      try {
+        document.getElementById("adminLoadError").innerText = "";
+        filterAdminTableData();
+      } catch (error) {
+        document.getElementById("adminLoadError").innerText = "Report display failed: " + (error && error.message ? error.message : error);
+      }
+    }
+
+    function switchAdminDashboard_(reportType) {
+      var report = document.getElementById("adminReportFilter");
+      if (!report) return;
+      report.value = reportType;
+      document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-report") === reportType);
+      });
+      onReportTypeChange();
     }
 
     function setReportControlHidden(elementID, shouldHide) {
@@ -3394,7 +3973,8 @@
       var categoryCounts = { urban: 0, rural: 0, metro: 0 };
       rows.forEach(function(row) {
         var designation = String(row.designation || "").toUpperCase();
-        if (Object.prototype.hasOwnProperty.call(designationCounts, designation)) designationCounts[designation]++;
+        var mappedRole = isFieldRole_(designation) ? "BA" : (isSupRole_(designation) ? (designation === "CAC" ? "CAC" : "SUP") : designation);
+        if (Object.prototype.hasOwnProperty.call(designationCounts, mappedRole)) designationCounts[mappedRole]++;
         var category = String(row.baCategory || "").trim().toLowerCase();
         if (category === "urban") categoryCounts.urban++;
         else if (category === "rural" || category === "rular") categoryCounts.rural++;
@@ -3706,32 +4286,36 @@
       var selectedType = document.getElementById("adminReportFilter").value;
       var isSupCacReport = selectedType === "SUP_CAC";
       var designationTotals = adminDataCache.designationTotals || {};
-      var designationKeys = isSupCacReport ? ["SUP", "CAC"] : ["BA"];
-      var designationLabel = isSupCacReport ? "SUP / CAC" : "BA";
+      var designationKeys = isSupCacReport ? ["SUP", "CAC"] : ["SR"];
       var designationWrap = document.getElementById("designationBarWrap");
       var pieWrap = document.getElementById("pieChartWrap");
       document.getElementById("designationChartTitle").innerText = isSupCacReport
-        ? "SUP / CAC Submitted / Total"
-        : "BA Submitted / Total BA";
+        ? "SUP / TSO Submitted / Total"
+        : "Active SRs / Total SRs";
       document.getElementById("salesChartTitle").innerText = isSupCacReport
-        ? "Sales Point-wise SUP/CAC Unique Logins (Submitted / Total)"
-        : "Sales Point-wise BA Submissions";
+        ? "Sales Point-wise SUP/TSO Logins (Submitted / Total)"
+        : "Sales Point-wise SR Submissions";
       var barLegend = document.getElementById("salesPointBarLegend");
       if (barLegend) {
         barLegend.innerHTML = isSupCacReport
-          ? '<span><i class="sp-bar-swatch submitted"></i>Unique SUP/CAC submitted</span><span><i class="sp-bar-swatch remaining"></i>Unique SUP/CAC remaining</span>'
-          : '<span><i class="sp-bar-swatch submitted"></i>Submitted BA</span><span><i class="sp-bar-swatch remaining"></i>Remaining BA</span>';
+          ? '<span><i class="sp-bar-swatch submitted"></i>Unique SUP/TSO submitted</span><span><i class="sp-bar-swatch remaining"></i>Unique SUP/TSO remaining</span>'
+          : '<span><i class="sp-bar-swatch submitted"></i>Active SRs</span><span><i class="sp-bar-swatch remaining"></i>Remaining SRs</span>';
       }
 
       var chartData = designationKeys.map(function(key) {
         var submittedIds = new Set();
         filteredList.forEach(function(row, index) {
-          if (String(row.designation || "").trim().toUpperCase() !== key) return;
+          var r = String(row.designation || "").trim().toUpperCase();
+          var match = isSupCacReport ? (r === key || (key === "SUP" && isSupRole_(r) && r !== "CAC")) : isFieldRole_(r);
+          if (!match) return;
           var identity = String(row.loginID || row.uniqueID || ("record-" + index)).trim().toLowerCase();
           if (identity) submittedIds.add(identity);
         });
         var submitted = submittedIds.size;
-        var total = Math.max(Number(designationTotals[key] || 0), submitted);
+        var rosterTotal = key === "SR"
+          ? (Number(designationTotals.SR || 0) + Number(designationTotals.BA || 0) || Number(adminDataCache.totalRegisteredBA || 0))
+          : (key === "SUP" ? (Number(designationTotals.SUP || 0) + Number(designationTotals.TSO || 0) + Number(designationTotals.ASM || 0)) : Number(designationTotals[key] || 0));
+        var total = Math.max(rosterTotal, submitted);
         return { designation: key, total: total, submitted: submitted, remaining: Math.max(0, total - submitted) };
       });
       designationWrap.style.display = isSupCacReport ? "block" : "none";
@@ -3740,7 +4324,6 @@
       if (isSupCacReport) drawDesignationStatusChart_(chartData, true);
       else drawBaSubmissionPie_(chartData[0].submitted, chartData[0].total);
 
-      // Compare distinct submitted staff against the active roster at each sales point.
       var campaignFilter = document.getElementById("adminCampaignFilter").value.trim().toLowerCase();
       var selectedSalesPoint = document.getElementById("adminSalesPointFilter").value.trim().toLowerCase();
       var roster = adminDataCache.staffRosterBySalesPoint || [];
@@ -3753,7 +4336,7 @@
       }
       roster.forEach(function(person) {
         var role = String(person.designation || "").trim().toUpperCase();
-        var eligible = isSupCacReport ? (role === "SUP" || role === "CAC") : role === "BA";
+        var eligible = isSupCacReport ? isSupRole_(role) : isFieldRole_(role);
         var campaign = String(person.campaignName || "").trim().toLowerCase();
         var salesPoint = String(person.salesPoint || "Unknown");
         if (!eligible || (campaignFilter && campaign !== campaignFilter) || (selectedSalesPoint && pointKey_(salesPoint) !== selectedSalesPoint)) return;
@@ -3762,7 +4345,7 @@
       });
       filteredList.forEach(function(row, index) {
         var role = String(row.designation || "").trim().toUpperCase();
-        var eligible = isSupCacReport ? (role === "SUP" || role === "CAC") : role === "BA";
+        var eligible = isSupCacReport ? isSupRole_(role) : isFieldRole_(role);
         if (!eligible) return;
         var salesPoint = String(row.salesPoint || "Unknown");
         var point = ensurePoint_(salesPoint);
@@ -3780,13 +4363,13 @@
         return { name: point.name, submitted: submitted, total: total, remaining: Math.max(0, total - submitted) };
       }).sort(function(a, b) { return a.name.localeCompare(b.name); });
       if (!pointRows.length) {
-        var empty = document.createElement("div"); empty.textContent = isSupCacReport ? "No SUP/CAC roster found for this filter." : "No BA roster found for this filter.";
+        var empty = document.createElement("div"); empty.textContent = isSupCacReport ? "No SUP/TSO roster found for this filter." : "No SR roster found for this filter.";
         empty.style.cssText = "text-align:center;color:#94a3b8;padding:20px;width:100%;"; barContainer.appendChild(empty); return;
       }
       var maxTotal = Math.max.apply(null, pointRows.map(function(row) { return row.total; })) || 1;
       pointRows.forEach(function(row) {
         var barItem = document.createElement("div"); barItem.className = "bar-item";
-        barItem.title = isSupCacReport ? row.name + ": " + row.submitted + " / " + row.total + " unique SUP/CAC Login IDs" : row.name + ": " + row.submitted + " submitted, " + row.remaining + " remaining, " + row.total + " total";
+        barItem.title = row.name + ": " + row.submitted + " active, " + row.remaining + " remaining, " + row.total + " total";
         var value = document.createElement("div"); value.className = "bar-value"; value.textContent = row.submitted + " / " + row.total;
         var column = document.createElement("div"); column.className = "bar-column";
         column.style.cssText = "height:145px;width:42px;align-items:flex-end;";
@@ -3902,66 +4485,181 @@
       document.getElementById("pieRemainingLegend").textContent = pending;
     }
 
-    function renderSalesPointWiseTable(dataList) {
-      var table = document.getElementById("spSummaryTable");
-      var thead = table ? table.querySelector("thead") : null;
-      var tbody = document.getElementById("spSummaryBody");
-      var summaryMap = {};
-      var vaoSet = [];
-      var vaoSeen = {};
-      var addVao = function(v) {
-        var clean = String(v || "").trim();
-        var key = clean.toLowerCase();
-        if (clean && !vaoSeen[key]) { vaoSeen[key] = true; vaoSet.push(clean); }
+    var latestSrSummaryExportRows_ = [];
+    var latestSkuReportExportRows_ = [];
+    var latestDailyOrdersExportRows_ = [];
+
+    function exportHtmlTableExcel_(columns, rowsData, filePrefix) {
+      var escapeCell = function(value) {
+        return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;");
       };
-      if (portalConfig && Array.isArray(portalConfig.vaoItems) && portalConfig.vaoItems.length) {
-        portalConfig.vaoItems.forEach(addVao);
-      } else if (adminDataCache && Array.isArray(adminDataCache.vaoTypes) && adminDataCache.vaoTypes.length) {
-        adminDataCache.vaoTypes.forEach(addVao);
-      }
-      dataList.forEach(function(row) { addVao(row.vaoType); });
-      if (!vaoSet.length) vaoSet = ["Lighter", "Money Bag", "Key Ring", "Perfume", "Flip Cass"];
+      var tableRows = "<tr>" + columns.map(function(c) { return "<th>" + escapeCell(c) + "</th>"; }).join("") + "</tr>";
+      rowsData.forEach(function(vals) {
+        tableRows += "<tr>" + vals.map(function(v) {
+          var isNum = typeof v === "number" && isFinite(v);
+          return "<td" + (isNum ? "" : " style='mso-number-format:\\@'") + ">" + escapeCell(v) + "</td>";
+        }).join("") + "</tr>";
+      });
+      var workbook = "\uFEFF<html><head><meta charset='UTF-8'></head><body><table><tbody>" + tableRows + "</tbody></table></body></html>";
+      var blob = new Blob([workbook], { type: "application/vnd.ms-excel;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      var dt = String((document.getElementById("adminDateFilter") || {}).value || "All_Dates");
+      link.href = url;
+      link.download = filePrefix + "_" + dt + ".xls";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
 
-      if (thead) {
-        thead.innerHTML = "<tr><th>Area</th><th>Territory</th><th>Sales Point</th><th>BA Code</th><th>Pic Submitted</th>" +
-          vaoSet.map(function(v) { return "<th>" + escapeHtml_(v) + "</th>"; }).join("") + "</tr>";
-      }
+    function downloadSrSummaryExcel_() {
+      var cols = ["Area", "Territory", "Sales Point", "SR ID", "SR Name", "Shops Visited", "Orders", "Carton", "Loose Pcs", "Total Pcs", "Order Amount (BDT)"];
+      var rows = (latestSrSummaryExportRows_ || []).map(function(r) {
+        return [r.area, r.territory, r.salesPoint, r.loginID, r.userName, r.shopsVisited, r.orders, r.totalCarton, r.loosePcs, r.totalPcs, r.orderAmount];
+      });
+      exportHtmlTableExcel_(cols, rows, "SR_Order_Summary");
+    }
 
-      dataList.forEach(function(row) {
+    function downloadSkuReportExcel_() {
+      var cols = ["Brand", "SKU Name", "Pcs / Carton", "Orders", "Total Carton", "Loose Pcs", "Total Pcs", "Total Amount (BDT)"];
+      var rows = (latestSkuReportExportRows_ || []).map(function(r) {
+        return [r.brand, r.sku, r.pcsPerCarton, r.orders, r.carton, r.loosePcs, r.totalPcs, r.amount];
+      });
+      exportHtmlTableExcel_(cols, rows, "Brand_SKU_Order_Report");
+    }
+
+    function downloadDailyOrdersExcel_() {
+      var cols = ["Date", "Time", "Area", "Territory", "Sales Point", "SR ID", "SR Name", "Shop Code", "Shop Name", "Owner Mobile", "Address", "Order Items", "Carton", "Loose Pcs", "Total Pcs", "Amount (BDT)", "Remarks", "Shop Photo URL"];
+      var rows = (latestDailyOrdersExportRows_ || []).map(function(r) {
+        return [r.dateOnly, r.timeStr, r.area, r.territory, r.salesPoint, r.loginID, r.userName, r.shopCode, r.shopName, r.ownerMobile, r.address, r.orderSummary || r.vaoType, Number(r.totalCarton || 0), Number(r.loosePcs || 0), Number(r.totalPcs || 0), Number(r.orderAmount || 0), r.remarks, r.collageUrl];
+      });
+      exportHtmlTableExcel_(cols, rows, "Daily_SR_Orders");
+    }
+
+    function renderSalesPointWiseTable(dataList) {
+      var tbody = document.getElementById("spSummaryBody");
+      if (!tbody) return;
+      var summaryMap = {};
+      (dataList || []).forEach(function(row) {
         var sp = row.salesPoint || "Unknown";
-        var ba = row.loginID || row.uniqueID || row.vaoType || "N/A";
-        var area = row.area || "";
-        var territory = row.territory || "";
-        var key = sp + "_" + ba;
+        var srId = row.loginID || row.uniqueID || "N/A";
+        var key = sp + "|" + srId;
         if (!summaryMap[key]) {
-          summaryMap[key] = { area: area, territory: territory, salesPoint: sp, baCode: ba, picSubmitted: 0, vaoCounts: {} };
+          summaryMap[key] = {
+            area: row.area || "",
+            territory: row.territory || "",
+            salesPoint: sp,
+            loginID: srId,
+            userName: row.userName || "",
+            shopSet: new Set(),
+            orders: 0,
+            totalCarton: 0,
+            loosePcs: 0,
+            totalPcs: 0,
+            orderAmount: 0
+          };
         }
-        summaryMap[key].picSubmitted++;
-        var vaoKey = String(row.vaoType || "").trim().toLowerCase();
-        if (vaoKey) summaryMap[key].vaoCounts[vaoKey] = (summaryMap[key].vaoCounts[vaoKey] || 0) + 1;
+        var item = summaryMap[key];
+        var sc = String(row.shopCode || row.shopName || "").trim().toLowerCase();
+        if (sc) item.shopSet.add(sc);
+        item.orders++;
+        item.totalCarton += Number(row.totalCarton || 0);
+        item.loosePcs += Number(row.loosePcs || 0);
+        item.totalPcs += Number(row.totalPcs || 0);
+        item.orderAmount += Number(row.orderAmount || 0);
       });
 
+      var rows = Object.keys(summaryMap).map(function(k) {
+        var it = summaryMap[k];
+        return {
+          area: it.area,
+          territory: it.territory,
+          salesPoint: it.salesPoint,
+          loginID: it.loginID,
+          userName: it.userName,
+          shopsVisited: it.shopSet.size,
+          orders: it.orders,
+          totalCarton: it.totalCarton,
+          loosePcs: it.loosePcs,
+          totalPcs: it.totalPcs,
+          orderAmount: Math.round(it.orderAmount * 100) / 100
+        };
+      }).sort(function(a, b) { return b.orderAmount - a.orderAmount; });
+      latestSrSummaryExportRows_ = rows;
+
       tbody.innerHTML = "";
-      var keys = Object.keys(summaryMap);
-      if (keys.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='" + (5 + vaoSet.length) + "' style='text-align:center; padding: 20px;'>No data found.</td></tr>";
+      if (!rows.length) {
+        tbody.innerHTML = "<tr><td colspan='11' style='text-align:center; padding: 20px;'>No SR orders found.</td></tr>";
         return;
       }
-
-      keys.forEach(function(k) {
-        var item = summaryMap[k];
+      rows.forEach(function(item) {
         var tr = document.createElement("tr");
-        var vaoCells = vaoSet.map(function(v) {
-          var count = item.vaoCounts[v.toLowerCase()] || 0;
-          return '<td style="text-align: center;">' + escapeHtml_(count) + '</td>';
-        }).join("");
         tr.innerHTML =
           "<td>" + escapeHtml_(item.area) + "</td>" +
           "<td>" + escapeHtml_(item.territory) + "</td>" +
           "<td><b>" + escapeHtml_(item.salesPoint) + "</b></td>" +
-          "<td><b>" + escapeHtml_(item.baCode) + "</b></td>" +
-          '<td style="color: #e5c158; font-weight: bold; text-align: center;">' + escapeHtml_(item.picSubmitted) + "</td>" +
-          vaoCells;
+          "<td><b>" + escapeHtml_(item.loginID) + "</b></td>" +
+          "<td>" + escapeHtml_(item.userName) + "</td>" +
+          "<td style='text-align:center;'>" + item.shopsVisited + "</td>" +
+          "<td style='text-align:center;'>" + item.orders + "</td>" +
+          "<td style='text-align:center;'>" + item.totalCarton + "</td>" +
+          "<td style='text-align:center;'>" + item.loosePcs + "</td>" +
+          "<td style='text-align:center;font-weight:bold;'>" + item.totalPcs + "</td>" +
+          "<td style='text-align:right;color:#e5c158;font-weight:bold;'>" + formatTaka_(item.orderAmount) + "</td>";
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSkuReportTable_() {
+      var tbody = document.getElementById("skuReportBody");
+      if (!tbody) return;
+      var skuMap = {};
+      getFilteredOrderDetails_().forEach(function(d) {
+        var brand = String(d.brand || "Other").trim() || "Other";
+        var sku = String(d.sku || "").trim();
+        if (!sku) return;
+        var key = brand.toLowerCase() + "|" + sku.toLowerCase();
+        if (!skuMap[key]) {
+          skuMap[key] = {
+            brand: brand,
+            sku: sku,
+            pcsPerCarton: Number(d.pcsPerCarton || 1),
+            orders: 0,
+            carton: 0,
+            loosePcs: 0,
+            totalPcs: 0,
+            amount: 0
+          };
+        }
+        skuMap[key].orders++;
+        skuMap[key].carton += Number(d.carton || 0);
+        skuMap[key].loosePcs += Number(d.loosePcs || 0);
+        skuMap[key].totalPcs += Number(d.totalPcs || 0);
+        skuMap[key].amount += Number(d.lineTotal || 0);
+      });
+      var rows = Object.keys(skuMap).map(function(k) {
+        var it = skuMap[k];
+        it.amount = Math.round(it.amount * 100) / 100;
+        return it;
+      }).sort(function(a, b) { return b.amount - a.amount; });
+      latestSkuReportExportRows_ = rows;
+      tbody.innerHTML = "";
+      if (!rows.length) {
+        tbody.innerHTML = "<tr><td colspan='8' style='text-align:center; padding: 20px;'>No SKU order lines found for this filter.</td></tr>";
+        return;
+      }
+      rows.forEach(function(it) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" + escapeHtml_(it.brand) + "</td>" +
+          "<td><b>" + escapeHtml_(it.sku) + "</b></td>" +
+          "<td style='text-align:center;'>" + it.pcsPerCarton + "</td>" +
+          "<td style='text-align:center;'>" + it.orders + "</td>" +
+          "<td style='text-align:center;'>" + it.carton + "</td>" +
+          "<td style='text-align:center;'>" + it.loosePcs + "</td>" +
+          "<td style='text-align:center;font-weight:bold;'>" + it.totalPcs + "</td>" +
+          "<td style='text-align:right;color:#e5c158;font-weight:bold;'>" + formatTaka_(it.amount) + "</td>";
         tbody.appendChild(tr);
       });
     }
@@ -3983,9 +4681,10 @@
       var headerElem = document.getElementById("summaryTableHeader");
       var tbody = document.getElementById("summaryTableBody");
       var isSupTable = selectedType === "SUP_CAC";
-      var hasShopData = !!(portalConfig && portalConfig.shopMode) || (dataList || []).some(function(r) { return !!(r.shopCode || r.shopName); });
+      var dlBtn = document.getElementById("downloadDailyOrdersBtn");
+      if (dlBtn) dlBtn.classList.toggle("hidden", isSupTable);
+      latestDailyOrdersExportRows_ = isSupTable ? [] : (dataList || []);
 
-      // Collect any extra custom field column headers (configured in FormFields or present in rows).
       var extraCols = [];
       var extraSeen = {};
       var addExtraCol = function(lbl) {
@@ -4002,27 +4701,22 @@
         }
       });
 
-      var shopHeader = hasShopData ? "<th>Shop / Outlet</th>" : "";
       var extraHeadersHtml = extraCols.map(function(c) { return "<th>" + escapeHtml_(c) + "</th>"; }).join("");
 
       if (isSupTable) {
-        document.getElementById("tableHeadingTitle").innerText = "📋 SUP / CAC Visit Records List";
+        document.getElementById("tableHeadingTitle").innerText = "📋 SUP / TSO Visit Records List";
         headerElem.innerHTML =
-          "<tr><th>Image With GEO Tagging</th><th>SUP/CAC Login ID</th><th>Unique ID</th><th>Name</th><th>Area</th><th>Sales Point</th>" +
-          shopHeader + "<th>BA ID</th><th>Outlet Code</th><th>Tab Work Status</th><th>Remarks</th><th>Date</th>" + extraHeadersHtml + "</tr>";
+          "<tr><th>Image With GEO Tagging</th><th>SUP/TSO Login ID</th><th>Unique ID</th><th>Name</th><th>Area</th><th>Sales Point</th>" +
+          "<th>Shop / Outlet</th><th>SR / Staff ID</th><th>Outlet Code</th><th>Work Status</th><th>Remarks</th><th>Date</th>" + extraHeadersHtml + "</tr>";
       } else {
-        document.getElementById("tableHeadingTitle").innerText = "📋 Daily Activities with Pic";
-        var itemCol = escapeHtml_((portalConfig && portalConfig.vaoLabel) || "VAO");
-        var trackingCol = escapeHtml_((portalConfig && portalConfig.trackingLabel) || "Tracking Number");
-        var consumerCol = escapeHtml_((portalConfig && portalConfig.consumerLabel) || "Consumer Number");
+        document.getElementById("tableHeadingTitle").innerText = "📋 Daily SR Orders & Shop Visits";
         headerElem.innerHTML =
-          "<tr><th>Image With GEO Tagging</th><th>Area</th><th>Sales Point</th>" +
-          shopHeader + "<th>Staff ID</th><th>" + itemCol + "</th><th>" + trackingCol + "</th><th>Date</th><th>" + consumerCol + "</th>" + extraHeadersHtml + "</tr>";
+          "<tr><th>Shop Photo</th><th>Area</th><th>Sales Point</th><th>SR ID & Name</th><th>Shop</th><th>Owner Mobile & Address</th><th>Order Items</th><th>Carton</th><th>Loose</th><th>Total Pcs</th><th>Amount (৳)</th><th>Date</th>" + extraHeadersHtml + "</tr>";
       }
 
-      var totalColCount = (isSupTable ? 11 : 8) + (hasShopData ? 1 : 0) + extraCols.length;
+      var totalColCount = (isSupTable ? 12 : 12) + extraCols.length;
       tbody.innerHTML = "";
-      if(!dataList || dataList.length === 0) {
+      if (!dataList || dataList.length === 0) {
         var emptyRow = document.createElement("tr");
         var emptyCell = document.createElement("td");
         emptyCell.colSpan = totalColCount;
@@ -4030,72 +4724,81 @@
         emptyCell.textContent = "No data found.";
         emptyRow.appendChild(emptyCell);
         tbody.appendChild(emptyRow);
-      } else {
-        dataList.forEach(function(row) {
-          var tr = document.createElement("tr");
-          var directImg = getDirectImageUrl(row.collageUrl);
-          var imageCell = document.createElement("td");
-          if (row.collageUrl) {
-            var imageLink = document.createElement("a");
-            imageLink.href = String(row.collageUrl);
-            imageLink.target = "_blank";
-            imageLink.rel = "noopener noreferrer";
-            var image = document.createElement("img");
-            image.className = "report-thumb";
-            image.src = directImg;
-            image.alt = "Activity photo";
-            image.style.cssText = "width:70px;height:70px;object-fit:cover;border-radius:4px;border:1px solid #d4af37;";
-            image.onmouseenter = function() { showImageZoom(image); };
-            image.onmouseleave = hideImageZoom;
-            imageLink.appendChild(image);
-            imageCell.appendChild(imageLink);
-          }
-          tr.appendChild(imageCell);
-          function appendTextCell(value) {
-            var cell = document.createElement("td");
-            cell.textContent = value == null ? "" : String(value);
-            tr.appendChild(cell);
-            return cell;
-          }
-          var shopText = [row.shopCode, row.shopName].filter(Boolean).join(" - ");
-          if (isSupTable) {
-            appendTextCell(row.loginID);
-            appendTextCell(row.uniqueID);
-            appendTextCell(row.userName);
-            appendTextCell(row.area);
-            appendTextCell(row.salesPoint);
-            if (hasShopData) appendTextCell(shopText);
-            appendTextCell(row.vaoType);
-            appendTextCell(row.consumerNo);
-            appendTextCell(row.trackingNo);
-            appendTextCell(row.remarks);
-            appendTextCell(row.dateOnly);
-          } else {
-            appendTextCell(row.area);
-            appendTextCell(row.salesPoint);
-            if (hasShopData) appendTextCell(shopText);
-            appendTextCell(row.uniqueID || "");
-            appendTextCell(row.vaoType);
-            var trackingCell = document.createElement("td");
-            if (row.geoLoc && row.trackingNo) {
-              var mapLink = document.createElement("a");
-              mapLink.href = "https://maps.google.com/?q=" + encodeURIComponent(String(row.geoLoc));
-              mapLink.target = "_blank";
-              mapLink.rel = "noopener noreferrer";
-              mapLink.textContent = String(row.trackingNo);
-              trackingCell.appendChild(mapLink);
-            } else trackingCell.textContent = row.trackingNo == null ? "" : String(row.trackingNo);
-            tr.appendChild(trackingCell);
-            appendTextCell(row.dateOnly);
-            appendTextCell(row.consumerNo);
-          }
-          extraCols.forEach(function(cName) {
-            var val = (row.customFields && Object.prototype.hasOwnProperty.call(row.customFields, cName)) ? row.customFields[cName] : "";
-            appendTextCell(val);
-          });
-          tbody.appendChild(tr);
-        });
+        return;
       }
+
+      dataList.forEach(function(row) {
+        var tr = document.createElement("tr");
+        var directImg = getDirectImageUrl(row.collageUrl);
+        var imageCell = document.createElement("td");
+        if (row.collageUrl) {
+          var imageLink = document.createElement("a");
+          imageLink.href = String(row.collageUrl);
+          imageLink.target = "_blank";
+          imageLink.rel = "noopener noreferrer";
+          var image = document.createElement("img");
+          image.className = "report-thumb";
+          image.src = directImg;
+          image.alt = "Shop photo";
+          image.style.cssText = "width:65px;height:65px;object-fit:cover;border-radius:4px;border:1px solid #d4af37;";
+          image.onmouseenter = function() { showImageZoom(image); };
+          image.onmouseleave = hideImageZoom;
+          imageLink.appendChild(image);
+          imageCell.appendChild(imageLink);
+        } else {
+          imageCell.textContent = "No Photo";
+        }
+        tr.appendChild(imageCell);
+        function appendTextCell(value, styleStr) {
+          var cell = document.createElement("td");
+          cell.textContent = value == null ? "" : String(value);
+          if (styleStr) cell.style.cssText = styleStr;
+          tr.appendChild(cell);
+          return cell;
+        }
+        var shopText = [row.shopCode, row.shopName].filter(Boolean).join(" - ");
+        if (isSupTable) {
+          appendTextCell(row.loginID);
+          appendTextCell(row.uniqueID);
+          appendTextCell(row.userName);
+          appendTextCell(row.area);
+          appendTextCell(row.salesPoint);
+          appendTextCell(shopText);
+          appendTextCell(row.vaoType);
+          appendTextCell(row.consumerNo);
+          appendTextCell(row.trackingNo);
+          appendTextCell(row.remarks);
+          appendTextCell(row.dateOnly);
+        } else {
+          appendTextCell(row.area);
+          appendTextCell(row.salesPoint);
+          appendTextCell([row.loginID, row.userName].filter(Boolean).join(" · "));
+          var shopCell = document.createElement("td");
+          if (row.geoLoc && shopText) {
+            var mapLink = document.createElement("a");
+            mapLink.href = "https://maps.google.com/?q=" + encodeURIComponent(String(row.geoLoc));
+            mapLink.target = "_blank";
+            mapLink.rel = "noopener noreferrer";
+            mapLink.textContent = shopText;
+            shopCell.appendChild(mapLink);
+          } else {
+            shopCell.textContent = shopText;
+          }
+          tr.appendChild(shopCell);
+          appendTextCell([row.ownerMobile, row.address].filter(Boolean).join(" · "), "white-space:normal;min-width:150px;");
+          appendTextCell(row.orderSummary || row.vaoType || "", "white-space:normal;min-width:190px;");
+          appendTextCell(Number(row.totalCarton || 0), "text-align:center;");
+          appendTextCell(Number(row.loosePcs || 0), "text-align:center;");
+          appendTextCell(Number(row.totalPcs || 0), "text-align:center;font-weight:bold;");
+          appendTextCell(formatTaka_(row.orderAmount || 0), "text-align:right;color:#e5c158;font-weight:bold;");
+          appendTextCell(row.dateOnly);
+        }
+        extraCols.forEach(function(cName) {
+          var val = (row.customFields && Object.prototype.hasOwnProperty.call(row.customFields, cName)) ? row.customFields[cName] : "";
+          appendTextCell(val);
+        });
+        tbody.appendChild(tr);
+      });
     }
 
     function getGeoLocation() {
@@ -4180,10 +4883,8 @@
     function submitData() {
       var isSupCac = isSupRole_(currentDesignation);
       var shopSel = document.getElementById("fShopCode");
-      var selectedShopCode = (portalConfig && portalConfig.shopMode && shopSel) ? String(shopSel.value || "").trim() : "";
-      var selectedShopName = (selectedShopCode && shopSel && shopSel.selectedIndex >= 0)
-        ? String(shopSel.options[shopSel.selectedIndex].getAttribute("data-shop-name") || "")
-        : "";
+      var rawShopCode = shopSel ? String(shopSel.value || "").trim() : "";
+      var isNewShop = !isSupCac && rawShopCode === "__NEW__";
 
       var customFieldsData = {};
       var missingCustomLabel = "";
@@ -4202,53 +4903,101 @@
         area: document.getElementById("fArea").value,
         territory: document.getElementById("fTerritory").value,
         salesPoint: document.getElementById("fSalesPoint").value,
-        formType: isSupCac ? "SUP_CAC" : "Standard",
-        vaoType: isSupCac ? document.getElementById("fBaID").value : document.getElementById("fVaoType").value,
-        consumerNo: isSupCac ? document.getElementById("fOutletCode").value : document.getElementById("fConsumerNo").value,
-        trackingNo: isSupCac ? document.getElementById("fTabWorkStatus").value : document.getElementById("fTrackingNo").value,
-        remarks: isSupCac ? document.getElementById("fRemarks").value : "",
-        shopCode: selectedShopCode,
-        shopName: selectedShopName,
+        formType: isSupCac ? "SUP_CAC" : "SR_Order",
         customFields: customFieldsData
       };
 
-      if (portalConfig && portalConfig.shopMode && shopSel && shopSel.options.length > 1 && !selectedShopCode) {
-        alert("দয়া করে তালিকা থেকে একটি দোকান / আউটলেট নির্বাচন করুন!");
-        shopSel.focus();
-        return;
+      if (isSupCac) {
+        var supShopName = (rawShopCode && rawShopCode !== "__NEW__" && shopSel && shopSel.selectedIndex >= 0)
+          ? String(shopSel.options[shopSel.selectedIndex].getAttribute("data-shop-name") || "") : "";
+        formData.vaoType = document.getElementById("fBaID").value;
+        formData.consumerNo = document.getElementById("fOutletCode").value;
+        formData.trackingNo = document.getElementById("fTabWorkStatus").value;
+        formData.remarks = document.getElementById("fRemarks").value;
+        formData.shopCode = rawShopCode === "__NEW__" ? "" : rawShopCode;
+        formData.shopName = supShopName;
+        if (!formData.campaignName || !formData.area || !formData.territory || !formData.salesPoint || !formData.vaoType || !formData.consumerNo || !formData.trackingNo) {
+          alert("দয়া করে ফর্মে উল্লিখিত সবগুলো ফিল্ড পূরণ করুন!");
+          return;
+        }
+      } else {
+        if (!rawShopCode) {
+          alert("দয়া করে তালিকা থেকে একটি দোকান সিলেক্ট করুন অথবা 'নতুন দোকান যোগ করুন' নির্বাচন করুন!");
+          if (shopSel) shopSel.focus();
+          return;
+        }
+        var sName = String((document.getElementById("fShopNameInput") || {}).value || "").trim();
+        var sMobile = String((document.getElementById("fOwnerMobileInput") || {}).value || "").replace(/\D/g, "");
+        var sAddr = String((document.getElementById("fShopAddressInput") || {}).value || "").trim();
+        var sRemarks = String((document.getElementById("fSrRemarks") || {}).value || "").trim();
+
+        if (!formData.campaignName || !formData.area || !formData.territory || !formData.salesPoint) {
+          alert("দয়া করে Campaign, Area, Territory ও Sales Point নিশ্চিত করুন!");
+          return;
+        }
+        if (!sName) {
+          alert("দোকানের নাম (Shop Name) লিখুন!");
+          document.getElementById("fShopNameInput").focus();
+          return;
+        }
+        if (!/^01[3-9][0-9]{8}$/.test(sMobile)) {
+          alert("Owner Mobile অবশ্যই 01 দিয়ে শুরু হওয়া ১১ অঙ্কের সঠিক মোবাইল নম্বর হতে হবে!");
+          document.getElementById("fOwnerMobileInput").focus();
+          return;
+        }
+        if (!sAddr) {
+          alert("দোকানের ঠিকানা (Address) লিখুন!");
+          document.getElementById("fShopAddressInput").focus();
+          return;
+        }
+        var cartResult = collectOrderItems_();
+        if (cartResult.error) {
+          alert(cartResult.error);
+          return;
+        }
+        if (!cartResult.items.length) {
+          alert("কমপক্ষে একটি প্রোডাক্ট (SKU) ও Carton/Loose Pcs সংখ্যা দিন!");
+          return;
+        }
+        formData.isNewShop = isNewShop;
+        formData.shopCode = rawShopCode;
+        formData.shopName = sName;
+        formData.ownerMobile = sMobile;
+        formData.address = sAddr;
+        formData.orderItems = cartResult.items;
+        formData.remarks = sRemarks;
       }
-      if(!formData.campaignName || !formData.area || !formData.territory || !formData.salesPoint || !formData.vaoType || !formData.consumerNo || !formData.trackingNo) {
-        alert("দয়া করে ফর্মে উল্লিখিত সবগুলো ফিল্ড পূরণ করুন!");
-        return;
-      }
+
       if (missingCustomLabel) {
         alert("দয়া করে \"" + missingCustomLabel + "\" ফিল্ডটি পূরণ করুন!");
         return;
       }
-      if (!isSupCac && portalConfig.validateMobile !== false && !/^01[3-9][0-9]{8}$/.test(String(formData.consumerNo).trim())) {
-        alert("Consumer Number অবশ্যই 0 দিয়ে শুরু হওয়া ১১ অঙ্কের বৈধ মোবাইল নম্বর হতে হবে।");
-        document.getElementById("fConsumerNo").focus();
-        return;
-      }
 
-      var photoTotal = Math.max(1, Math.min(6, currentPhotoCount || 3));
-      for(var i=0; i<photoTotal; i++) {
-        if(!loadedImages[i]) {
-          alert("দয়া করে ক্যামেরা দিয়ে বাধ্যতামূলকভাবে " + photoTotal + "টি ছবিই তুলুন!");
-          return;
+      var hasSavedShopPhoto = !isSupCac && !!currentShopPhotoUrl_;
+      var photoTotal = Math.max(1, Math.min(6, currentPhotoCount || 1));
+      var collageBase64 = "";
+      var fileStamp = hasSavedShopPhoto ? ("SAVED:" + currentShopPhotoUrl_) : "";
+
+      if (!hasSavedShopPhoto) {
+        for (var i = 0; i < photoTotal; i++) {
+          if (!loadedImages[i]) {
+            alert("এই দোকানের প্রোফাইল ছবি সেভ নেই — তাই ক্যামেরা দিয়ে বাধ্যতামূলকভাবে " + photoTotal + "টি ছবি তুলুন!");
+            return;
+          }
         }
+        document.getElementById("submitMsg").innerText = "দোকানের ছবি ও অর্ডার আপলোড হচ্ছে...";
+        collageBase64 = generateCollageCanvas();
+        var stampParts = [];
+        for (var sIdx = 1; sIdx <= photoTotal; sIdx++) {
+          var camEl = document.getElementById("cam" + sIdx);
+          var file = camEl && camEl.files ? camEl.files[0] : null;
+          stampParts.push(file ? [file.name, file.size, file.lastModified].join(":") : "");
+        }
+        fileStamp = stampParts.join("|");
+      } else {
+        document.getElementById("submitMsg").innerText = "সংরক্ষিত দোকানের ছবি ব্যবহার করে অর্ডার সাবমিট হচ্ছে...";
       }
 
-      document.getElementById("submitMsg").innerText = photoTotal + "টি ছবির কোলাজ ফ্রেম তৈরি করে ড্রাইভে আপলোড হচ্ছে...";
-
-      var collageBase64 = generateCollageCanvas();
-      var stampParts = [];
-      for (var sIdx = 1; sIdx <= photoTotal; sIdx++) {
-        var camEl = document.getElementById("cam" + sIdx);
-        var file = camEl && camEl.files ? camEl.files[0] : null;
-        stampParts.push(file ? [file.name, file.size, file.lastModified].join(":") : "");
-      }
-      var fileStamp = stampParts.join("|");
       var payloadKey = JSON.stringify(formData) + "|" + fileStamp + "|" + currentLatLong;
       if (!currentSubmissionRequestId || payloadKey !== currentSubmissionPayloadKey) {
         currentSubmissionRequestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + "_" + Math.random().toString(36).slice(2));
@@ -4261,8 +5010,8 @@
       google.script.run.withSuccessHandler(function(res) {
         document.getElementById("submitMsg").innerText = res;
         submitBtn.disabled = false;
-        submitBtn.innerText = "কোলাজ ফ্রেম ও ডেটা সাবমিট করুন";
-        if(res.includes("সফলভাবে")) {
+        submitBtn.innerText = "অর্ডার ও তথ্য সাবমিট করুন";
+        if (res && res.includes("সফলভাবে")) {
           currentSubmissionRequestId = "";
           currentSubmissionPayloadKey = "";
           document.getElementById("fCampaignName").value = "";
@@ -4270,23 +5019,28 @@
           document.getElementById("fTerritory").value = "";
           document.getElementById("fSalesPoint").value = "";
           applyAssignedMasterDefaults();
-          document.getElementById("fVaoType").value = "";
-          document.getElementById("fConsumerNo").value = "";
-          document.getElementById("fTrackingNo").value = "";
-          document.getElementById("fBaID").value = "";
-          document.getElementById("fOutletCode").value = "";
-          document.getElementById("fTabWorkStatus").value = "";
-          document.getElementById("fRemarks").value = "";
-          if (selectedShopCode) {
-            globalVisitedShopsToday[selectedShopCode.toLowerCase()] = true;
+          if (document.getElementById("fBaID")) document.getElementById("fBaID").value = "";
+          if (document.getElementById("fOutletCode")) document.getElementById("fOutletCode").value = "";
+          if (document.getElementById("fTabWorkStatus")) document.getElementById("fTabWorkStatus").value = "";
+          if (document.getElementById("fRemarks")) document.getElementById("fRemarks").value = "";
+          if (document.getElementById("fSrRemarks")) document.getElementById("fSrRemarks").value = "";
+
+          if (!isSupCac) {
             if (shopSel) shopSel.value = "";
             var shopSearchEl = document.getElementById("fShopSearch");
             if (shopSearchEl) shopSearchEl.value = "";
+            var cartBox = document.getElementById("orderItemsContainer");
+            if (cartBox) cartBox.innerHTML = "";
+            ensureDefaultOrderRow_();
+            recalcOrderTotals_();
+            // Refresh dropdowns so new SHP-### code, saved mobile/address, and 1-time shop photo URL update immediately.
+            formDropdownsLoaded = false;
+            loadDropdowns(function() { renderShopSelector_(); });
+          } else {
             renderShopSelector_();
           }
           document.querySelectorAll("#customFormFields .custom-form-input").forEach(function(el) { el.value = ""; });
-          
-          for(var j=1; j<=photoTotal; j++) {
+          for (var j = 1; j <= photoTotal; j++) {
             var cEl = document.getElementById("cam" + j);
             var pEl = document.getElementById("prev" + j);
             if (cEl) cEl.value = "";

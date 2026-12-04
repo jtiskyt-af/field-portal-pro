@@ -1,6 +1,6 @@
 {
-  "name": "Field Activity Portal",
-  "short_name": "Field Portal",
+  "name": "SR Sales & Order Portal",
+  "short_name": "SR Portal",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
