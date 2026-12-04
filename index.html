@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e5c158">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json?v=zur1">
+  <link rel="icon" href="icon-192.png?v=zur1">
+  <link rel="apple-touch-icon" href="icon-192.png?v=zur1">
   <script src="config.js?v=sr3"></script>
   <script>
     // PWA bridge: provides google.script.run on top of fetch() so the existing code keeps working outside Apps Script.
@@ -655,21 +655,143 @@
     body[data-theme="white"] #adminSection .active-role-attrition { border-color:var(--submitted-main) !important; }
     /* Remove text glow/shadow from every dashboard heading and label in every theme. */
     #adminSection * { text-shadow:none !important; }
-    /* Compact two-row dashboard header matching the reference layout. */
-    #adminSection > .admin-titlebar { display:flex; flex-wrap:nowrap; align-items:center; gap:12px; margin:4px 0 7px; padding-bottom:5px; border-bottom:1px solid var(--theme-border); }
-    #adminSection > .admin-titlebar h2 { flex:0 0 auto; font-size:18px; }
-    #adminSection .dashboard-sidebar { flex:1 1 auto; min-width:0; gap:3px; }
-    #adminSection #appearanceTools { margin-left:auto; padding:0; border:0; }
-    #adminSection .admin-header-line { display:flex; flex-wrap:nowrap; gap:7px; align-items:center; margin:0 0 7px; min-width:0; }
-    #adminSection .admin-header-line > span:first-child { flex:0 0 auto; font-size:11px; gap:6px; }
-    #adminSection .admin-header-line .admin-filter-controls { flex:1 1 auto; min-width:0; width:0; gap:7px; padding:4px 6px; overflow-x:auto; scrollbar-width:thin; }
-    #adminSection #adminQuickControls { flex:0 0 auto; width:max-content; max-width:none; min-width:max-content; gap:7px !important; overflow:visible !important; margin:0 !important; padding:0 !important; border:0 !important; background:transparent !important; }
-    #adminSection #adminQuickControls input[type="file"] { width:112px !important; max-width:112px !important; font-size:10px; }
-    #adminSection #adminQuickControls #adminEmployeeAccessControl input { width:112px !important; }
-    #adminSection #adminQuickControls .glass-filter-btn { min-height:27px; padding:4px 7px !important; font-size:11px !important; }
-    #adminSection .admin-filter-controls #activityDateControls input[type="date"] { width:122px !important; min-width:122px; height:27px; }
-    #adminSection .admin-filter-controls > div:not(#activityDateControls):not(#activeEmployeeFilters):not(#reportActionControls) > select { height:27px; }
-    @media(max-width:900px) { #adminSection .admin-header-line { flex-wrap:wrap; } #adminSection .admin-header-line .admin-filter-controls { flex:1 1 100%; width:100%; } #adminSection #adminQuickControls { flex:1 0 max-content; overflow-x:auto !important; } }
+    /* Compact two-row dashboard header with uniform controls and clean spacing. */
+    #adminSection > .developer-badge {
+      position:static !important;
+      display:block;
+      text-align:right;
+      font-size:9.5px;
+      letter-spacing:.9px;
+      opacity:.82;
+      margin:-4px 0 5px;
+      pointer-events:none;
+    }
+    #adminSection > .admin-titlebar {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px 12px;
+      margin:0 0 8px;
+      padding-bottom:8px;
+      border-bottom:1px solid var(--theme-border);
+    }
+    #adminSection .admin-brand-wrap { display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; }
+    #adminSection .zrs-badge {
+      width:28px;
+      height:28px;
+      flex:none;
+      border-radius:7px;
+      display:inline-grid;
+      place-items:center;
+      font-weight:800;
+      font-size:11px;
+      letter-spacing:.6px;
+      background:color-mix(in srgb,var(--theme-accent,#e5c158) 14%,rgba(15,23,42,.72));
+      color:var(--theme-accent,#e5c158);
+      border:1.5px solid var(--theme-border,rgba(229,193,88,.45));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    #adminSection > .admin-titlebar h2 { flex:0 0 auto; font-size:14.5px !important; font-weight:700; margin:0; line-height:1.2; }
+    #adminSection .dashboard-sidebar { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:4px; overflow-x:auto; }
+    #adminSection .dashboard-sidebar button { padding:6px 10px; font-size:12px; font-weight:700; }
+    #adminSection .admin-title-actions { display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; white-space:nowrap; margin-left:auto; }
+    #adminSection .admin-welcome-pill { font-size:11.5px; color:var(--portal-muted-color,var(--theme-muted,#cbd5e1)); }
+    #adminSection .admin-welcome-pill b { color:var(--portal-font-color,var(--theme-text,#fff)); }
+    #adminSection #appearanceTools { display:inline-flex; align-items:center; gap:5px; margin:0; padding:0; border:0; }
+    #adminSection #appearanceTools label { font-size:11px !important; font-weight:600; margin:0; }
+    #adminSection #themeSelect {
+      width:auto !important;
+      min-width:118px !important;
+      max-width:155px;
+      height:28px !important;
+      padding:2px 6px !important;
+      font-size:11.5px !important;
+      border:1px solid var(--theme-border) !important;
+      border-radius:6px !important;
+      background:rgba(255,255,255,.06) !important;
+    }
+    #adminSection .logout-link {
+      display:inline-flex; align-items:center; gap:6px; height:28px; box-sizing:border-box;
+      padding:4px 10px; border:1px solid var(--theme-border,rgba(212,175,55,.45)); border-radius:7px;
+      background:rgba(255,255,255,.06); color:var(--portal-font-color,var(--theme-text,#edf4fb));
+      font-size:11.5px; font-weight:700; line-height:1; text-decoration:none;
+    }
+    #adminSection .logout-link svg { width:14px; height:14px; flex:none; }
+    #adminSection .admin-header-line {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin:0 0 10px;
+      padding:6px 10px;
+      border:1px solid var(--theme-border);
+      border-radius:9px;
+      background:color-mix(in srgb,var(--theme-panel,rgba(20,24,30,.88)) 94%,transparent);
+      min-width:0;
+    }
+    #adminSection .admin-header-line .admin-filter-controls {
+      flex:1 1 auto;
+      min-width:0;
+      width:auto;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:7px;
+      padding:0 !important;
+      margin:0 !important;
+      border:0 !important;
+      background:transparent !important;
+      overflow:visible;
+    }
+    #adminSection .admin-filter-controls > div:not(#activeEmployeeFilters) {
+      display:inline-flex !important;
+      align-items:center;
+      gap:5px;
+      flex:0 0 auto;
+    }
+    #adminSection .admin-filter-controls > div:not(#activeEmployeeFilters) > label {
+      display:inline-block !important;
+      margin:0 !important;
+      white-space:nowrap;
+    }
+    #adminSection .admin-filter-controls #activityDateControls input[type="date"] {
+      width:124px !important; min-width:124px !important; height:28px !important; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px;
+    }
+    #adminSection .admin-filter-controls #adminSalesPointFilter { width:136px !important; min-width:120px !important; height:28px !important; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px; }
+    #adminSection .admin-filter-controls #adminMonthFilter { width:128px !important; min-width:112px !important; height:28px !important; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px; }
+    #adminSection #activeEmployeeFilters { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:0 0 0 8px; border-left:1px solid var(--theme-border); }
+    #adminSection #activeEmployeeFilters > div { display:inline-flex; align-items:center; gap:5px; }
+    #adminSection #activeEmployeeFilters select { height:28px !important; min-width:96px; margin:0 !important; padding:2px 6px !important; font-size:12px !important; border-radius:6px; }
+    #adminSection #reportActionControls > br { display:none !important; }
+    #adminSection #adminQuickControls {
+      flex:0 0 auto;
+      width:auto;
+      max-width:100%;
+      min-width:0;
+      display:flex !important;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:6px !important;
+      overflow:visible !important;
+      margin:0 !important;
+      padding:0 0 0 8px !important;
+      border:0 !important;
+      border-left:1px solid var(--theme-border) !important;
+      background:transparent !important;
+      white-space:nowrap;
+    }
+    #adminSection #adminQuickControls input[type="file"] { width:140px !important; max-width:140px !important; height:28px !important; font-size:11px; padding:3px 5px !important; margin:0 !important; border-radius:6px; }
+    #adminSection #adminQuickControls #adminEmployeeAccessControl input { width:126px !important; height:28px !important; margin:0 !important; padding:2px 7px !important; font-size:12px !important; border-radius:6px; }
+    #adminSection .glass-filter-btn,
+    #adminSection .period-action-btn,
+    #adminSection #adminQuickControls .glass-filter-btn {
+      height:28px !important; min-height:28px !important; padding:4px 9px !important; margin:0 !important; font-size:11.5px !important; border-radius:6px !important;
+    }
+    @media(max-width:960px) {
+      #adminSection #adminQuickControls { flex:1 1 100%; padding:6px 0 0 !important; border-left:0 !important; border-top:1px solid var(--theme-border) !important; }
+    }
     #adminSection .metric-card { border-color:var(--theme-border) !important; }
     body[data-theme="white"] #adminSection .metric-card { background:var(--theme-tile) !important; color:var(--portal-font-color,var(--theme-text)) !important; box-shadow:0 2px 8px rgba(15,23,42,.08) !important; }
     body[data-theme="white"] #adminSection .metric-card small { color:var(--portal-muted-color,var(--theme-muted)) !important; text-shadow:none !important; }
@@ -695,7 +817,7 @@
     #pieCenterText .submitted-value { color:var(--submitted-main,#34d399); font-size:20px; }
     #pieCenterText .ratio-divider { color:var(--portal-muted-color,#cbd5e1); font-size:15px; }
     #pieCenterText .total-value { color:var(--portal-font-color,var(--theme-text,#fff)); font-size:18px; }
-    /* Shared heading and label type scale/color for every dashboard section. */
+    /* Shared heading, label, value, and table type scale across all dashboard tabs. */
     #adminSection :is(.chart-title,#executiveDashboardTitle,#activeEmployeeHeading,#tableHeadingTitle,.summary-panel > h3,.active-role-head strong,.active-role-attrition > strong) {
       font-family:var(--portal-font,Arial,sans-serif) !important;
       font-size:13px !important;
@@ -712,6 +834,18 @@
       color:var(--portal-muted-color,var(--theme-muted,var(--theme-text))) !important;
       text-shadow:none !important;
     }
+    #adminSection :is(#statsSummary .metric-card h3,#activeEmployeeSummary .metric-card h3,.submission-split h3,.active-role-head b) {
+      font-family:var(--portal-font,Arial,sans-serif) !important;
+      font-size:20px !important;
+      font-weight:800 !important;
+      line-height:1.1 !important;
+    }
+    #adminSection th, #adminSection td {
+      font-family:var(--portal-font,Arial,sans-serif) !important;
+      font-size:12px !important;
+      padding:6px 8px;
+      line-height:1.35 !important;
+    }
     #adminSection .bar-value { font-family:var(--portal-font,Arial,sans-serif) !important; font-size:11px !important; color:var(--portal-heading-color,var(--theme-accent,var(--theme-text))) !important; text-shadow:none !important; }
     #adminSection table th { color:var(--portal-heading-color,var(--theme-accent,var(--theme-text))) !important; }
     #adminSection .submission-donut-center { color:var(--portal-muted-color,var(--theme-muted,var(--theme-text))) !important; font-size:11px !important; line-height:1.2 !important; }
@@ -724,9 +858,9 @@
       #supCacDashboardLayout.sup-cac-mode .primary-chart-box .chart-title { display:none !important; }
      #supCacDashboardLayout.sup-cac-mode .sales-chart-box { grid-column:1 / -1; grid-row:2; min-width:0; min-height:220px; }
      #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card { min-height:54px !important; padding:6px 9px !important; }
-     #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card small { font-size:13px !important; font-weight:600 !important; line-height:1.25 !important; color:var(--portal-muted-color,var(--theme-muted,var(--theme-text))) !important; text-shadow:none !important; }
-     #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card h3 { font-size:21px !important; font-weight:700 !important; color:var(--portal-font-color,var(--theme-accent,var(--theme-text))) !important; text-shadow:none !important; }
-     #adminSection #statsSummary.sup-cac-view .metric-group-title { font-size:15px !important; font-weight:700 !important; }
+     #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card small { font-size:11px !important; font-weight:600 !important; line-height:1.25 !important; color:var(--portal-muted-color,var(--theme-muted,var(--theme-text))) !important; text-shadow:none !important; }
+     #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card h3 { font-size:20px !important; font-weight:800 !important; color:var(--portal-font-color,var(--theme-accent,var(--theme-text))) !important; text-shadow:none !important; }
+     #adminSection #statsSummary.sup-cac-view .metric-group-title { font-size:13px !important; font-weight:700 !important; }
      @media(max-width:900px) { #supCacDashboardLayout.sup-cac-mode { grid-template-columns:minmax(0,1fr); } #supCacDashboardLayout.sup-cac-mode #executiveDashboardSection { grid-column:1; grid-row:1; } #supCacDashboardLayout.sup-cac-mode .primary-chart-box { grid-column:1; grid-row:2; } #supCacDashboardLayout.sup-cac-mode .sales-chart-box { grid-column:1; grid-row:3; } }
      @media(max-width:700px) { .admin-filter-controls { flex-wrap:wrap !important; } #pieCanvas,.submission-donut { width:132px; height:132px; } #statsSummary.sup-cac-view #supSummaryGroup { grid-template-columns:repeat(2,minmax(0,1fr)); } }
       /* SUP/CAC: keep the executive cards and ratio chart; omit the sales-point bar chart. */
@@ -734,12 +868,6 @@
       #supCacDashboardLayout.sup-cac-mode .sales-chart-box { display:none !important; }
       #supCacDashboardLayout.sup-cac-mode #executiveDashboardSection { grid-column:1; grid-row:1; }
       #supCacDashboardLayout.sup-cac-mode .primary-chart-box { grid-column:2; grid-row:1; }
-      /* On wide screens, show filter and utility controls on one horizontal toolbar. */
-      #adminSection .admin-header-line { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:thin; }
-      #adminSection .admin-header-line > span:first-child { flex:0 0 auto; }
-      #adminSection .admin-header-line .admin-filter-controls { flex:0 0 auto; width:auto; min-width:max-content; overflow:visible; gap:6px; padding:4px 6px; }
-      #adminSection #adminQuickControls.admin-quick-inline { flex:0 0 auto; width:max-content; max-width:none; margin:0 !important; padding:4px 6px !important; gap:6px !important; }
-      @media(max-width:900px) { #adminSection .admin-header-line { flex-wrap:wrap; overflow:visible; } #adminSection .admin-header-line .admin-filter-controls { flex:1 1 100%; width:100%; min-width:0; overflow-x:auto; } #adminSection #adminQuickControls.admin-quick-inline { flex:1 1 100%; width:100%; overflow-x:auto !important; } }
     /* SUP/TSO layout: compact summary left, large TSO/SUP Target vs Achievement bar chart right. */
     #adminSection #supCacDashboardLayout.sup-cac-mode {
       display:grid !important;
@@ -856,30 +984,27 @@
     #adminSection #supCacDashboardLayout.sales-point-mode #pieChartWrap { flex:1 1 auto; min-height:190px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieCanvas { width:160px !important; height:160px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieSubmissionSummary { display:none !important; }
-    /* Daily Orders 2 Compact Donuts (Shop Coverage + Target vs Ach) + Larger Order Summary grid. */
+    /* Daily Orders: Preserve Target vs Ach Donut size + Full-width Brand/SKU Pair Cards with auto height. */
     #adminSection #dailySummarySections.daily-summary-grid {
       display:grid;
-      grid-template-columns:minmax(196px,0.52fr) minmax(196px,0.52fr) minmax(0,1.96fr);
-      gap:8px;
+      grid-template-columns:minmax(225px,275px) minmax(0,1fr);
+      gap:10px;
+      align-items:start;
     }
-    @media(max-width:1150px) {
-      #adminSection #dailySummarySections.daily-summary-grid { grid-template-columns:1fr 1fr; }
-      #adminSection #dailySummarySections > .summary-panel[aria-label="Dashboard Summary"] { grid-column:1 / -1; }
-    }
-    @media(max-width:768px) {
+    @media(max-width:900px) {
       #adminSection #dailySummarySections.daily-summary-grid { grid-template-columns:1fr !important; }
     }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) {
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] {
       display:grid !important;
-      padding:8px 9px !important;
+      padding:10px !important;
       grid-template-columns:minmax(0,1fr) minmax(88px,106px) !important;
       grid-template-rows:auto auto minmax(122px,1fr) !important;
       align-items:center !important;
       column-gap:7px !important;
     }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > h3,
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .summary-subtitle { grid-column:1 / -1 !important; margin-bottom:2px !important; }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut {
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > h3,
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .summary-subtitle { grid-column:1 / -1 !important; margin-bottom:2px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut {
       grid-column:1 !important;
       grid-row:3 !important;
       width:114px !important;
@@ -887,9 +1012,9 @@
       margin:2px auto !important;
       justify-self:center !important;
     }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut:before { inset:11px !important; }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut strong { font-size:19px !important; margin-top:1px !important; }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split {
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut:before { inset:11px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut strong { font-size:19px !important; margin-top:1px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split {
       grid-column:2 !important;
       grid-row:3 !important;
       display:grid !important;
@@ -899,105 +1024,159 @@
       border-top:0 !important;
       padding-top:0 !important;
     }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card {
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card {
       box-sizing:border-box !important;
       min-height:42px !important;
       padding:4px 6px !important;
     }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card small { font-size:9.5px !important; }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card h3 { font-size:13.5px !important; margin-top:2px !important; }
-    @media(max-width:550px) {
-      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) { grid-template-columns:1fr !important; }
-      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut { width:126px !important; height:126px !important; }
-      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split { grid-column:1 !important; grid-row:4 !important; grid-template-columns:1fr 1fr !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card small { font-size:9.5px !important; }
+    #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split > .metric-card h3 { font-size:13.5px !important; margin-top:2px !important; }
+    /* Expanded SR Order Summary (BRAND TOTALS only, paired brands with soft shadow partition & SKU list) */
+    #adminSection .sr-order-summary-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:8px;
+      padding-bottom:6px;
+      border-bottom:1px solid color-mix(in srgb,var(--theme-border,#e5c158) 45%,transparent);
     }
-    /* Auto-adjusting responsive layout: PC (>1100px), Tablet (769-1100px), Mobile (<=768px) */
+    #adminSection .sr-order-total-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:3px 10px;
+      border-radius:999px;
+      font-size:11.5px;
+      font-weight:700;
+      color:var(--portal-heading-color,var(--theme-accent,#e5c158));
+      background:color-mix(in srgb,var(--theme-accent,#e5c158) 12%,transparent);
+      border:1px solid color-mix(in srgb,var(--theme-border,#e5c158) 60%,transparent);
+    }
+    #adminSection #dailyVaoCards.brand-pairs-list {
+      display:flex !important;
+      flex-direction:column !important;
+      gap:9px !important;
+      height:auto !important;
+      overflow:visible !important;
+    }
+    #adminSection .brand-pair-group {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      border:1px solid var(--theme-border,#3a3f4a);
+      border-radius:10px;
+      background:color-mix(in srgb,var(--theme-panel,rgba(18,22,28,.9)) 96%,transparent);
+      box-shadow:0 3px 10px rgba(0,0,0,.22);
+      overflow:visible;
+      height:auto;
+    }
+    #adminSection .brand-pair-group.is-single {
+      grid-template-columns:minmax(0,1fr);
+    }
+    #adminSection .brand-col {
+      padding:9px 11px;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    #adminSection .brand-col:first-child:not(:last-child) {
+      border-right:1px dashed color-mix(in srgb,var(--theme-border,#e5c158) 55%,transparent);
+      box-shadow:inset -12px 0 16px -12px rgba(0,0,0,.62), 6px 0 12px -10px rgba(0,0,0,.45);
+    }
+    body[data-theme="white"] #adminSection .brand-col:first-child:not(:last-child) {
+      box-shadow:inset -10px 0 12px -12px rgba(15,23,42,.22), 6px 0 10px -10px rgba(15,23,42,.15);
+    }
+    #adminSection .brand-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:8px;
+      flex-wrap:wrap;
+      padding-bottom:5px;
+      border-bottom:1px dashed color-mix(in srgb,var(--theme-border,#e5c158) 45%,transparent);
+    }
+    #adminSection .brand-name {
+      font-size:13px;
+      font-weight:800;
+      color:var(--portal-heading-color,var(--theme-accent,#e5c158));
+    }
+    #adminSection .brand-summary {
+      font-size:12px;
+      font-weight:800;
+      color:var(--submitted-main,#34d399);
+      white-space:nowrap;
+    }
+    #adminSection .brand-sku-list {
+      display:flex;
+      flex-direction:column;
+      gap:3.5px;
+    }
+    #adminSection .brand-sku-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:8px;
+      font-size:11.5px;
+      line-height:1.35;
+      color:var(--portal-font-color,var(--theme-text,#e2e8f0));
+    }
+    #adminSection .brand-sku-name {
+      min-width:0;
+      word-break:break-word;
+      font-weight:600;
+    }
+    #adminSection .brand-sku-qty {
+      flex:0 0 auto;
+      white-space:nowrap;
+      color:var(--portal-muted-color,var(--theme-muted,#cbd5e1));
+      font-weight:700;
+    }
+    @media(max-width:680px) {
+      #adminSection .brand-pair-group { grid-template-columns:1fr !important; }
+      #adminSection .brand-col:first-child:not(:last-child) {
+        border-right:0 !important;
+        border-bottom:1px dashed color-mix(in srgb,var(--theme-border,#e5c158) 55%,transparent) !important;
+        box-shadow:0 4px 10px -8px rgba(0,0,0,.5) !important;
+      }
+    }
+    @media(max-width:550px) {
+      #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] { grid-template-columns:1fr !important; }
+      #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-donut { width:126px !important; height:126px !important; }
+      #adminSection #dailySummarySections > .summary-panel[aria-label="Target Achievement Summary"] > .submission-split { grid-column:1 !important; grid-row:4 !important; grid-template-columns:1fr 1fr !important; }
+    }
     @media (min-width: 1101px) {
       body { margin: 10px 14px; }
       .admin-card { max-width: 98%; padding: 12px 16px; }
       #adminSection { font-size: 13px; }
-      #adminSection > .admin-titlebar { flex-wrap: nowrap !important; gap: 6px; margin: 2px 0 6px; padding-bottom: 4px; }
-      #adminSection > .admin-titlebar h2 { font-size: 16px !important; }
-      #adminSection .dashboard-sidebar { flex: 0 0 auto; overflow-x: visible; gap: 2px; }
-      #adminSection .dashboard-sidebar button { padding: 6px 8px; font-size: 12px; }
-      #adminSection .admin-titlebar > .admin-filter-controls { flex: 1 1 auto; flex-wrap: nowrap; overflow-x: visible; gap: 5px; padding: 2px 4px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls { grid-template-columns: 106px auto; gap: 2px 4px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls input[type="date"] { width: 108px !important; min-width: 108px !important; font-size: 12px !important; height: 25px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #adminSalesPointFilter { width: 120px !important; min-width: 100px !important; font-size: 12px !important; height: 25px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #adminMonthFilter { width: 110px !important; min-width: 96px !important; font-size: 12px !important; height: 25px; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters select { font-size: 12px !important; height: 25px; padding: 2px 5px !important; }
-      #adminSection #themeSelect { width: 96px !important; min-width: 86px !important; font-size: 11px !important; padding: 3px 4px; }
-      #adminSection #fontColorSelect { width: 106px !important; min-width: 94px !important; font-size: 11px !important; padding: 3px 4px; }
-      #adminSection #appearanceTools { gap: 4px; }
-      #adminSection #appearanceTools label { font-size: 11px; }
-      #adminSection .glass-filter-btn { min-height: 25px; padding: 4px 7px !important; font-size: 11px !important; }
-      #adminSection th, #adminSection td { padding: 6px 8px; font-size: 12.5px; }
-    }
-    @media (max-width: 900px) and (min-width: 769px) {
-      #adminSection #dailySummarySections,
-      #adminSection #dailySummarySections .daily-summary-grid { grid-template-columns: 1fr !important; }
     }
     @media (max-width: 768px) {
       html, body { max-width: 100vw !important; overflow-x: hidden !important; margin: 0 !important; padding: 0 !important; }
       body { padding: 6px !important; box-sizing: border-box !important; }
       .admin-card, .card { max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; padding: 10px 8px !important; margin: 0 auto !important; overflow-x: hidden !important; }
-      .developer-badge { top: 6px; right: 10px; font-size: 9px; }
-      #adminSection { font-size: 13px; }
-      #adminSection > .admin-titlebar { flex-wrap: wrap !important; padding-top: 18px; margin: 2px 0 8px !important; gap: 6px !important; }
-      #adminSection .admin-titlebar h2 { font-size: 17px; white-space: normal !important; line-height: 1.25; }
-      #adminSection .dashboard-sidebar { width: 100% !important; flex-wrap: wrap !important; overflow-x: visible !important; gap: 4px !important; }
+      #adminSection > .admin-titlebar { flex-wrap: wrap !important; gap: 6px !important; }
+      #adminSection .dashboard-sidebar { width: 100% !important; flex-wrap: wrap !important; gap: 4px !important; }
       #adminSection .dashboard-sidebar button { padding: 6px 9px !important; font-size: 12px !important; flex: 1 1 auto; text-align: center; }
-      #adminSection .admin-header-line { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 6px !important; overflow: visible !important; width: 100% !important; }
-      #adminSection .admin-header-line > span:first-child { width: 100% !important; justify-content: space-between; flex-wrap: wrap; }
-      #adminSection .admin-header-line .admin-filter-controls,
-      #adminSection .admin-titlebar > .admin-filter-controls { flex-wrap: wrap !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; overflow: visible !important; gap: 8px !important; padding: 6px !important; }
-      #adminSection .admin-filter-controls > div,
-      #adminSection .admin-titlebar > .admin-filter-controls > div,
-      #adminSection #activityDateControls,
-      #adminSection #activitySalesPointControl,
-      #adminSection #campaignFilterControl,
-      #adminSection #reportActionControls,
-      #adminSection #appearanceTools { flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls,
-      #adminSection #activityDateControls { grid-template-columns: minmax(0, 1fr) auto !important; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activityDateControls input[type="date"],
+      #adminSection .admin-title-actions { width: 100%; justify-content: space-between; margin-left: 0; }
+      #adminSection .admin-header-line { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; padding: 8px !important; }
+      #adminSection .admin-filter-controls { flex-wrap: wrap !important; width: 100% !important; gap: 7px !important; }
+      #adminSection .admin-filter-controls > div:not(#activeEmployeeFilters) { flex: 1 1 46% !important; }
       #adminSection #activityDateControls input[type="date"],
-      #adminSection .admin-titlebar > .admin-filter-controls #adminSalesPointFilter,
       #adminSection #adminSalesPointFilter,
-      #adminSection #adminReportFilter,
-      #adminSection .admin-titlebar > .admin-filter-controls #adminCampaignFilter,
-      #adminSection #adminCampaignFilter,
-      #adminSection #themeSelect,
-      #adminSection #fontColorSelect,
+      #adminSection #adminMonthFilter,
       #adminSection #activeEmployeeFilters select,
       #searchInput,
       #activeEmployeeSearch { width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters,
       #adminSection #activeEmployeeFilters { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; border-left: 0 !important; border-top: 1px solid var(--theme-border, #555); padding: 8px 0 0 !important; width: 100% !important; }
-      #adminSection .admin-titlebar > .admin-filter-controls #activeEmployeeFilters > div { width: 100% !important; }
-      #adminSection #activeEmployeeFilters > div:last-child { grid-column: 1 / -1; }
-      #adminSection #reportActionControls { flex-wrap: wrap; }
-      #adminSection #reportActionControls button { flex: 1 1 auto; }
-      #adminSection #appearanceTools { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; gap: 6px 8px !important; align-items: center; margin-left: 0 !important; }
-      #appearanceSaveStatus { grid-column: 1 / -1; }
-      /* Fix quick controls bar (Daily Excel / Announcement / Employee Login ID) so it never overflows mobile */
-      #adminSection #adminQuickControls,
-      #adminSection #adminQuickControls.admin-quick-inline { display: flex !important; flex-direction: column !important; align-items: stretch !important; flex-wrap: wrap !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; white-space: normal !important; overflow-x: hidden !important; gap: 8px !important; padding: 8px !important; }
-      #adminSection #adminQuickControls > div { flex-wrap: wrap !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; gap: 6px !important; }
+      #adminSection #adminQuickControls { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; border-left: 0 !important; border-top: 1px solid var(--theme-border) !important; padding: 8px 0 0 !important; white-space: normal !important; gap: 7px !important; }
+      #adminSection #adminQuickControls > div { flex-wrap: wrap !important; width: 100% !important; gap: 6px !important; }
       #adminSection #adminQuickControls input[type="file"],
       #adminSection #adminQuickControls #adminEmployeeAccessControl input { flex: 1 1 130px !important; width: auto !important; min-width: 0 !important; max-width: 100% !important; }
-      /* Stack BA INFO and ALL VAO vertically on mobile so cards never clip */
-      #adminSection #dailySummarySections,
-      #adminSection #dailySummarySections .daily-summary-grid { display: grid !important; grid-template-columns: 1fr !important; width: 100% !important; min-width: 0 !important; gap: 10px !important; }
-      #adminSection .daily-info-grid,
-      #adminSection #dailyVaoCards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
-      #adminSection .daily-info-grid .metric-card h3,
-      #adminSection #dailyVaoCards .metric-card h3 { font-size: 16px !important; white-space: normal !important; word-break: break-word; }
       #adminSection .admin-filter-panel { grid-template-columns: 1fr !important; padding: 8px !important; }
       #adminSection #statsSummary { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; overflow-x: visible !important; }
       #adminSection #statsSummary.sup-cac-view { grid-template-columns: 1fr !important; }
       #adminSection #statsSummary.sup-cac-view #supSummaryGroup { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      #adminSection table { font-size: 12px !important; }
       #adminSection th, #adminSection td { padding: 6px 8px !important; white-space: nowrap; }
       #activeEmployeeSection button[onclick*="downloadActiveEmployeeExcel"] { width: 100% !important; margin: 6px 0 0 !important; }
     }
@@ -1106,7 +1285,10 @@
   <!-- 1. Login Section -->
   <div id="loginSection" class="card">
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
-    <h2>Login Portal</h2>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <img src="icon-192.png?v=zur1" alt="App Logo" style="width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--theme-accent,#e5c158);flex-shrink:0;">
+      <h2 style="margin:0;">Login Portal</h2>
+    </div>
     <div id="loginError" class="error"></div>
     <label>User ID:</label>
     <input type="text" id="userID" placeholder="ID লিখুন">
@@ -1419,7 +1601,10 @@
   <div id="adminSection" class="admin-card hidden">
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
     <div class="admin-titlebar">
-      <h2>SR Order & Sales Admin Dashboard</h2>
+      <div class="admin-brand-wrap">
+        <span class="zrs-badge" aria-hidden="true">ZRS</span>
+        <h2>SR Order & Sales Admin Dashboard</h2>
+      </div>
       <nav class="dashboard-sidebar" aria-label="Dashboard navigation">
         <button type="button" class="active" data-report="daily_activities" onclick="switchAdminDashboard_('daily_activities')">Daily Orders</button>
         <button type="button" data-report="sales_point_wise" onclick="switchAdminDashboard_('sales_point_wise')">SR Summary</button>
@@ -1428,24 +1613,44 @@
         <button type="button" data-report="active_employees" onclick="switchAdminDashboard_('active_employees')">Active Staff</button>
         <button type="button" id="adminInventoryNavBtn" class="hidden" onclick="openInventoryFromAdmin_()">📦 Inventory</button>
       </nav>
+      <div class="admin-title-actions">
+        <span class="admin-welcome-pill">Welcome, <b class="admin-welcome-name">Admin</b></span>
+        <span id="appearanceTools" class="appearance-tools hidden">
+          <label for="themeSelect">Theme:</label>
+          <select id="themeSelect" onchange="setPortalTheme(this.value)">
+            <option value="current">Current Dark / Gold</option>
+            <option value="ocean">Ocean Gradient</option>
+            <option value="purple">Purple Gradient</option>
+            <option value="emerald">Emerald Gradient</option>
+            <option value="sunset">Sunset Gradient</option>
+            <option value="rose">Rose Gradient</option>
+            <option value="sapphire">Sapphire Gradient</option>
+            <option value="quantum">Quantum Teal</option>
+            <option value="carbon">Carbon Mint</option>
+            <option value="quantum-grid">Quantum Grid</option>
+            <option value="white">White</option>
+          </select>
+          <small id="appearanceSaveStatus" aria-live="polite"></small>
+        </span>
+        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a>
+      </div>
     </div>
     <div class="admin-header-line">
-      <span>Welcome, <b>Admin</b><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
       <div class="admin-filter-controls">
         <div id="activityDateControls">
-          <label>Select Date:</label>
-          <input type="date" id="adminDateFilter" onfocus="if(this.showPicker){this.showPicker()}" onchange="filterAdminTableData()" style="padding: 6px;">
-          <button type="button" class="glass-filter-btn" onclick="showAllDates()">All Dates / Month</button>
+          <label for="adminDateFilter">Date:</label>
+          <input type="date" id="adminDateFilter" onfocus="if(this.showPicker){this.showPicker()}" onchange="filterAdminTableData()">
+          <button type="button" class="glass-filter-btn" onclick="showAllDates()">All Dates</button>
         </div>
         <div id="activitySalesPointControl">
-          <label>Sales Point:</label>
-          <select id="adminSalesPointFilter" onchange="filterAdminTableData()" style="padding: 6px; min-width: 140px;">
+          <label for="adminSalesPointFilter">Sales Point:</label>
+          <select id="adminSalesPointFilter" onchange="filterAdminTableData()">
             <option value="">All Sales Points</option>
           </select>
         </div>
         <div id="activityMonthControl">
           <label for="adminMonthFilter">Month:</label>
-          <select id="adminMonthFilter" onchange="onAdminMonthFilterChange_()" style="padding: 6px; min-width: 115px;">
+          <select id="adminMonthFilter" onchange="onAdminMonthFilterChange_()">
             <option value="">Full / Selected Date</option>
             <option value="0">January</option>
             <option value="1">February</option>
@@ -1463,7 +1668,7 @@
         </div>
         <div id="reportTypeControl">
           <label>Report Type:</label>
-          <select id="adminReportFilter" onchange="onReportTypeChange()" style="padding: 6px; min-width: 220px;">
+          <select id="adminReportFilter" onchange="onReportTypeChange()">
             <option value="daily_activities">Daily Orders & Shop Visits</option>
             <option value="sales_point_wise">SR-wise Order Summary</option>
             <option value="sku_report">Brand & SKU Order Report</option>
@@ -1507,57 +1712,30 @@
           </div>
         </div>
         <div id="reportActionControls">
-          <label>&nbsp;</label><br>
           <button id="dataRefreshButton" type="button" class="glass-filter-btn" onclick="refreshAdminData()">Data Refresh</button>
           <button id="allEmployeePeriodsButton" class="period-action-btn hidden" type="button" onclick="showAllEmployeePeriods()">Full Month</button>
         </div>
-        <span id="appearanceTools" class="appearance-tools hidden">
-          <label for="themeSelect">Theme</label>
-          <select id="themeSelect" onchange="setPortalTheme(this.value)">
-            <option value="current">Current Dark / Gold</option>
-            <option value="ocean">Ocean Gradient</option>
-            <option value="purple">Purple Gradient</option>
-            <option value="emerald">Emerald Gradient</option>
-            <option value="sunset">Sunset Gradient</option>
-            <option value="rose">Rose Gradient</option>
-            <option value="sapphire">Sapphire Gradient</option>
-            <option value="quantum">Quantum Teal</option>
-            <option value="carbon">Carbon Mint</option>
-            <option value="quantum-grid">Quantum Grid</option>
-            <option value="white">White</option>
-          </select>
-          <label for="fontColorSelect">Font Color</label>
-          <select id="fontColorSelect" onchange="setPortalFontColor(this.value)">
-            <option value="auto">Theme Matched</option>
-            <option value="white">White</option>
-            <option value="silver">Soft Gray</option>
-            <option value="mint">Mint</option>
-            <option value="cyan">Sky Blue</option>
-            <option value="amber">Soft Gold</option>
-            <option value="black">Black</option>
-          </select>
-          <small id="appearanceSaveStatus" aria-live="polite"></small>
-        </span>
-    </div>
+      </div>
+      <div id="adminQuickControls">
+        <div id="adminAnnouncementControl" class="hidden" style="display:none;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
+          <strong style="color:var(--theme-accent);white-space:nowrap;">📢 Notice:</strong>
+          <input id="portalAnnouncementFile" type="file" accept="application/pdf,image/*">
+          <button id="portalAnnouncementUploadButton" type="button" class="glass-filter-btn" onclick="uploadPortalAnnouncement_()">Upload</button>
+          <span id="portalAnnouncementStatus" aria-live="polite"></span>
+        </div>
+        <div id="adminEmployeeAccessControl" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:0;flex:0 0 auto;">
+          <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Staff ID:</label>
+          <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="SR / TSO ID" onkeydown="if(event.key==='Enter'){event.preventDefault();openStaffTargetModal_();}">
+          <button type="button" class="glass-filter-btn" onclick="openStaffTargetModal_()">🎯 Target vs Ach</button>
+          <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()">7-Day Report</button>
+          <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()">Active Submit</button>
+          <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
+        </div>
+        <button id="portalSettingsBtn" type="button" class="glass-filter-btn hidden" onclick="openPortalSettingsModal_()">⚙ Portal Settings</button>
+      </div>
     </div>
     <div id="adminLoadError" class="error"></div>
-    <div id="adminQuickControls" style="display:flex;align-items:center;gap:9px;flex-wrap:nowrap;overflow-x:auto;margin:8px 0 12px;padding:8px;border:1px solid var(--theme-border);border-radius:7px;white-space:nowrap;">
-      <div id="adminAnnouncementControl" class="hidden" style="display:none;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
-        <strong style="color:var(--theme-accent);white-space:nowrap;">📢 SR / SUP Announcement:</strong>
-        <input id="portalAnnouncementFile" type="file" accept="application/pdf,image/*" style="width:170px;max-width:170px;margin:0;padding:4px;">
-        <button id="portalAnnouncementUploadButton" type="button" class="glass-filter-btn" onclick="uploadPortalAnnouncement_()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Upload / Replace</button>
-        <span id="portalAnnouncementStatus" aria-live="polite"></span>
-      </div>
-      <div id="adminEmployeeAccessControl" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:0;flex:0 0 auto;">
-        <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Staff Login ID:</label>
-        <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="SR / SUP / TSO ID" onkeydown="if(event.key==='Enter'){event.preventDefault();openStaffTargetModal_();}" style="width:140px;margin:0;padding:5px;">
-        <button type="button" class="glass-filter-btn" onclick="openStaffTargetModal_()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">🎯 Target vs Ach</button>
-        <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">7-Day Report</button>
-        <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Active Submit</button>
-        <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
-      </div>
-      <button id="portalSettingsBtn" type="button" class="glass-filter-btn hidden" onclick="openPortalSettingsModal_()" style="width:auto;margin:0 0 0 auto;padding:6px 10px;white-space:nowrap;">⚙ Portal Settings</button>
-    </div>    <!-- Filters & Stats -->
+    <!-- Filters & Stats -->
     <div id="supCacDashboardLayout">
     <div id="adminFilterPanel" class="admin-filter-panel" style="background: rgba(25, 25, 25, 0.9); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(212, 175, 55, 0.3);">
       <div class="chart-box sales-chart-box">
@@ -1646,14 +1824,6 @@
 
       </div>
       <div id="dailySummarySections" class="daily-summary-grid">
-        <section class="summary-panel" aria-label="BA Submission Summary">
-          <h3>Shop Visit & SR Coverage</h3><div class="summary-subtitle">Visited vs remaining shops (or active SRs)</div>
-          <div id="baSubmissionDonut" class="submission-donut" style="--submitted-angle:0deg"><div class="submission-donut-center" style="color:var(--portal-muted-color,var(--theme-muted,var(--theme-text)));font-size:11px;line-height:1.2;">TOTAL SHOPS<strong id="dailyTotalBA" style="display:block;color:var(--portal-font-color,var(--theme-text));font-size:28px;font-weight:700;line-height:1.1;margin-top:3px;">0</strong></div></div>
-          <div class="submission-split">
-            <div class="metric-card"><small>VISITED SHOPS</small><h3 id="dailySubmittedBA">0</h3></div>
-            <div class="metric-card"><small>REMAINING SHOPS</small><h3 id="dailyRemainingBA">0</h3></div>
-          </div>
-        </section>
         <section class="summary-panel" aria-label="Target Achievement Summary">
           <h3>🎯 Target vs Achievement</h3><div class="summary-subtitle" id="dailyTargetModeLabel">Daily Target vs Order Achieved (৳)</div>
           <div id="targetAchDonut" class="submission-donut" style="--submitted-angle:0deg"><div class="submission-donut-center" style="color:var(--portal-muted-color,var(--theme-muted,var(--theme-text)));font-size:11px;line-height:1.2;">ACHIEVEMENT<strong id="dailyAchPct" style="display:block;color:var(--portal-font-color,var(--theme-text));font-size:24px;font-weight:700;line-height:1.1;margin-top:3px;">0%</strong></div></div>
@@ -1663,18 +1833,14 @@
           </div>
         </section>
         <section class="summary-panel" aria-label="Dashboard Summary">
-          <h3>SR Order Summary</h3><div class="summary-subtitle">Total orders, cartons, loose pieces, total pieces & brand totals</div>
-          <div class="daily-summary-grid" style="grid-template-columns:1fr 1fr;margin:0;gap:10px;">
-            <div class="summary-panel"><h3 style="font-size:16px;">📦 ORDER TOTALS</h3><div class="summary-subtitle">Order & quantity overview</div><div class="daily-info-grid">
-              <div class="metric-card"><small>Total Orders</small><h3 id="dailyPicSubmissions">0</h3></div>
-              <div class="metric-card"><small>Active SRs</small><h3 id="dailyPrimeBA">0</h3></div>
-              <div class="metric-card"><small>Total Carton</small><h3 id="dailyCampaignBA">0</h3></div>
-              <div class="metric-card"><small>Loose Pcs</small><h3 id="dailyUrbanBA">0</h3></div>
-              <div class="metric-card"><small>Total Pcs</small><h3 id="dailyRuralBA">0</h3></div>
-              <div class="metric-card"><small>Order Amount</small><h3 id="dailyMetroBA">৳0</h3></div>
-            </div></div>
-            <div class="summary-panel"><h3 style="font-size:16px;">🏷️ BRAND TOTALS</h3><div class="summary-subtitle">Order quantity & value by brand</div><div id="dailyVaoCards"></div></div>
+          <div class="sr-order-summary-head">
+            <div>
+              <h3>🏷️ BRAND TOTALS</h3>
+              <div class="summary-subtitle" style="margin-bottom:0;">Order quantity, SKUs &amp; value by brand (filtered selection)</div>
+            </div>
+            <div id="srOrderFilteredTotal" class="sr-order-total-pill">মোট: 0 Orders · 0 Ctn · 0 Pcs · ৳0</div>
           </div>
+          <div id="dailyVaoCards" class="brand-pairs-list"></div>
         </section>
       </div>
     </div>
@@ -2176,28 +2342,12 @@
       if (select) select.value = font;
     }
 
-    function applyPortalFontColor(color) {
-      var colors = {
-        auto: { text: "var(--theme-text,#e0e0e0)", heading: "var(--theme-accent,#e5c158)", muted: "var(--theme-muted,#aebcbc)" },
-        white: { text: "#f8fafc", heading: "#f8fafc", muted: "#e2e8f0" },
-        silver: { text: "#cbd5e1", heading: "#e2e8f0", muted: "#aebdcb" },
-        mint: { text: "#a7f3d0", heading: "#a7f3d0", muted: "#c6d7d3" },
-        cyan: { text: "#bae6fd", heading: "#bae6fd", muted: "#c2d5df" },
-        amber: { text: "#fde68a", heading: "#fde68a", muted: "#d8d0b3" },
-        black: { text: "#000000", heading: "#000000", muted: "#242424" }
-      };
-      color = Object.prototype.hasOwnProperty.call(colors, color) ? color : "auto";
-      if (color === "auto") {
-        document.body.removeAttribute("data-font-color");
-        ["--portal-font-color", "--portal-heading-color", "--portal-muted-color"].forEach(function(name) { document.body.style.removeProperty(name); });
-      } else {
-        document.body.setAttribute("data-font-color", color);
-        document.body.style.setProperty("--portal-font-color", colors[color].text);
-        document.body.style.setProperty("--portal-heading-color", colors[color].heading);
-        document.body.style.setProperty("--portal-muted-color", colors[color].muted);
-      }
-      var select = document.getElementById("fontColorSelect");
-      if (select) select.value = color;
+    function applyPortalFontColor() {
+      // Font color always matches the active theme ("auto").
+      document.body.removeAttribute("data-font-color");
+      ["--portal-font-color", "--portal-heading-color", "--portal-muted-color"].forEach(function(name) {
+        document.body.style.removeProperty(name);
+      });
     }
 
     var portalConfig = {
@@ -3017,7 +3167,7 @@
           if (cached) {
             applyPortalTheme(cached.theme || "current");
             applyPortalFont(cached.font || "arial");
-            applyPortalFontColor(cached.fontColor || "auto");
+            applyPortalFontColor("auto");
             if (cached.config) applyPortalConfig_(cached.config);
           }
         }
@@ -3027,7 +3177,7 @@
         try { localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify(settings)); } catch (ignored) {}
         applyPortalTheme(settings.theme || "current");
         applyPortalFont(settings.font || "arial");
-        applyPortalFontColor(settings.fontColor || "auto");
+        applyPortalFontColor("auto");
         if (settings.config) applyPortalConfig_(settings.config);
         if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
       }).getPortalAppearance();
@@ -3036,24 +3186,28 @@
     function savePortalAppearance() {
       var status = document.getElementById("appearanceSaveStatus");
       var adminID = sessionStorage.getItem("adminUserID") || "";
-      var theme = document.getElementById("themeSelect").value;
+      var themeEl = document.getElementById("themeSelect");
+      var theme = themeEl ? themeEl.value : (document.body.dataset.theme || "current");
       var font = document.body.dataset.portalFont || "roboto";
-      var fontColor = document.getElementById("fontColorSelect").value;
+      var fontColor = "auto";
       try {
         localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify({ theme: theme, font: font, fontColor: fontColor, config: portalConfig }));
       } catch (ignored) {}
-      status.textContent = "Saving…";
+      if (status) status.textContent = "Saving…";
       google.script.run.withSuccessHandler(function() {
-        status.textContent = "Saved";
-        setTimeout(function() { status.textContent = ""; }, 2200);
+        if (status) {
+          status.textContent = "Saved";
+          setTimeout(function() { status.textContent = ""; }, 2200);
+        }
       }).withFailureHandler(function(error) {
-        status.textContent = "Save failed";
+        if (status) status.textContent = "Save failed";
         document.getElementById("adminLoadError").innerText = "Appearance could not be saved: " + (error && error.message ? error.message : error);
       }).savePortalAppearance(adminID, sessionStorage.getItem("adminSessionToken") || currentSessionToken || "", theme, font, fontColor);
     }
 
     function setPortalTheme(theme) {
       applyPortalTheme(theme);
+      applyPortalFontColor("auto");
       if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
       savePortalAppearance();
     }
@@ -3063,9 +3217,8 @@
       savePortalAppearance();
     }
 
-    function setPortalFontColor(color) {
-      applyPortalFontColor(color);
-      if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
+    function setPortalFontColor() {
+      applyPortalFontColor("auto");
       savePortalAppearance();
     }
 
@@ -4615,75 +4768,32 @@
       });
     }
 
+    function formatBrandQty_(carton, loosePcs, totalPcs) {
+      var c = Number(carton || 0);
+      var lp = Number(loosePcs || 0);
+      var tp = Number(totalPcs || 0);
+      if (c > 0 && lp > 0) return c + " Ctn " + lp + " Pcs";
+      if (c > 0) return c + " Ctn";
+      if (lp > 0) return lp + " Pcs";
+      return tp + " Pcs";
+    }
+
     function updateDailyDashboardCards_(filteredList, counts) {
-      var campaignKey = String(document.getElementById("adminCampaignFilter").value || "").trim().toLowerCase();
-      var salesPointKey = String(document.getElementById("adminSalesPointFilter").value || "").trim().toLowerCase();
-      var roster = adminDataCache.staffRosterBySalesPoint || [];
-      var allocated = roster.filter(function(person) {
-        return isFieldRole_(person.designation) &&
-          (!campaignKey || String(person.campaignName || "").trim().toLowerCase() === campaignKey) &&
-          (!salesPointKey || String(person.salesPoint || "").trim().toLowerCase() === salesPointKey);
-      });
-      var allocatedIds = new Set();
-      allocated.forEach(function(person) { var id = String(person.loginID || "").trim().toLowerCase(); if (id) allocatedIds.add(id); });
-      var submittedIds = new Set();
-      var visitedShopCodes = new Set();
+      var salesPointKey = String((document.getElementById("adminSalesPointFilter") || {}).value || "").trim().toLowerCase();
       var sumCarton = 0, sumLoose = 0, sumPcs = 0, sumAmount = 0;
 
       filteredList.forEach(function(row) {
-        if (isFieldRole_(row.designation)) {
-          var id = String(row.loginID || row.uniqueID || "").trim().toLowerCase();
-          if (id) submittedIds.add(id);
-        }
-        var sc = String(row.shopCode || row.shopName || "").trim().toLowerCase();
-        if (sc) visitedShopCodes.add(sc);
         sumCarton += Number(row.totalCarton || 0);
         sumLoose += Number(row.loosePcs || 0);
         sumPcs += Number(row.totalPcs || 0);
         sumAmount += Number(row.orderAmount || 0);
       });
 
-      var shopsPool = (adminDataCache.shopList || []).filter(function(s) {
-        return !salesPointKey || !s.salesPoint || String(s.salesPoint).trim().toLowerCase() === salesPointKey;
-      });
-      var donutTitleEl = document.querySelector('#dailySummarySections [aria-label="BA Submission Summary"] h3');
-      var donutSubEl = document.querySelector('#dailySummarySections [aria-label="BA Submission Summary"] .summary-subtitle');
-      var donutCenterEl = document.querySelector('#dailySummarySections .submission-donut-center');
-      var splitLabels = document.querySelectorAll('#dailySummarySections .submission-split small');
-
-      var totalForDonut = 0, doneForDonut = 0;
-      if (shopsPool.length > 0) {
-        var shopCodeSet = new Set();
-        shopsPool.forEach(function(s) {
-          var c = String(s.shopCode || s.shopName || "").trim().toLowerCase();
-          if (c) shopCodeSet.add(c);
-        });
-        totalForDonut = shopCodeSet.size;
-        shopCodeSet.forEach(function(c) { if (visitedShopCodes.has(c)) doneForDonut++; });
-        if (donutTitleEl) donutTitleEl.textContent = "Shop Coverage Summary";
-        if (donutSubEl) donutSubEl.textContent = "Visited shops vs remaining assigned shops";
-        if (splitLabels[0]) splitLabels[0].textContent = "VISITED SHOPS";
-        if (splitLabels[1]) splitLabels[1].textContent = "REMAINING SHOPS";
-      } else {
-        totalForDonut = roster.length ? allocatedIds.size : Number((adminDataCache.designationTotals || {}).SR || (adminDataCache.designationTotals || {}).BA || adminDataCache.totalRegisteredBA || 0);
-        doneForDonut = submittedIds.size;
-        if (donutTitleEl) donutTitleEl.textContent = "SR Activity Summary";
-        if (donutSubEl) donutSubEl.textContent = "Submitted SRs vs remaining SRs";
-        if (splitLabels[0]) splitLabels[0].textContent = "ACTIVE SRs";
-        if (splitLabels[1]) splitLabels[1].textContent = "REMAINING SRs";
+      var totalPillEl = document.getElementById("srOrderFilteredTotal");
+      if (totalPillEl) {
+        totalPillEl.textContent = "মোট: " + Number((counts && counts.total) || filteredList.length || 0) +
+          " Orders · " + sumCarton + " Ctn · " + sumPcs + " Pcs · " + formatTaka_(sumAmount);
       }
-
-      document.getElementById("dailyTotalBA").textContent = totalForDonut;
-      document.getElementById("dailySubmittedBA").textContent = doneForDonut;
-      document.getElementById("dailyRemainingBA").textContent = Math.max(0, totalForDonut - doneForDonut);
-      document.getElementById("baSubmissionDonut").style.setProperty("--submitted-angle", (totalForDonut ? Math.min(1, doneForDonut / totalForDonut) * 360 : 0) + "deg");
-
-      document.getElementById("dailyPicSubmissions").textContent = Number(counts.total || 0);
-      document.getElementById("dailyPrimeBA").textContent = submittedIds.size + " / " + (allocatedIds.size || submittedIds.size);
-      document.getElementById("dailyCampaignBA").textContent = sumCarton;
-      document.getElementById("dailyUrbanBA").textContent = sumLoose;
-      document.getElementById("dailyRuralBA").textContent = sumPcs;
-      document.getElementById("dailyMetroBA").textContent = formatTaka_(sumAmount);
 
       var tgStats = getTargetStatsForFilter_(salesPointKey, filteredList);
       var tgDonut = document.getElementById("targetAchDonut");
@@ -4704,29 +4814,92 @@
 
       var brandMap = {};
       getFilteredOrderDetails_().forEach(function(d) {
-        var b = String(d.brand || "Other").trim() || "Other";
-        if (!brandMap[b]) brandMap[b] = { totalPcs: 0, amount: 0, carton: 0 };
-        brandMap[b].totalPcs += Number(d.totalPcs || 0);
-        brandMap[b].carton += Number(d.carton || 0);
-        brandMap[b].amount += Number(d.lineTotal || 0);
-      });
-      var brandRoot = document.getElementById("dailyVaoCards");
-      if (brandRoot) {
-        brandRoot.innerHTML = "";
-        var brandKeys = Object.keys(brandMap).sort();
-        if (!brandKeys.length) {
-          brandRoot.innerHTML = '<div class="metric-card" style="grid-column:1/-1;"><small>Brand Orders</small><h3 style="font-size:14px;">No SKU lines</h3></div>';
-        } else {
-          brandKeys.forEach(function(b) {
-            var item = brandMap[b];
-            var card = document.createElement("div"); card.className = "metric-card";
-            var label = document.createElement("small"); label.textContent = b;
-            var value = document.createElement("h3");
-            value.style.fontSize = "14px";
-            value.innerHTML = item.totalPcs + ' Pcs <small style="display:block;font-size:11px;opacity:.85;">' + formatTaka_(item.amount) + '</small>';
-            card.appendChild(label); card.appendChild(value); brandRoot.appendChild(card);
-          });
+        var bName = String(d.brand || "Other").trim() || "Other";
+        var bKey = bName.toLowerCase();
+        if (!brandMap[bKey]) {
+          brandMap[bKey] = { name: bName, carton: 0, loosePcs: 0, totalPcs: 0, amount: 0, skus: {} };
         }
+        var bm = brandMap[bKey];
+        var qtyCarton = Number(d.carton || 0);
+        var qtyLoose = Number(d.loosePcs || 0);
+        var qtyPcs = Number(d.totalPcs || 0);
+        var lineAmt = Number(d.lineTotal || 0);
+        bm.carton += qtyCarton;
+        bm.loosePcs += qtyLoose;
+        bm.totalPcs += qtyPcs;
+        bm.amount += lineAmt;
+
+        var sName = String(d.sku || "Order Item").trim() || "Order Item";
+        var sKey = sName.toLowerCase();
+        if (!bm.skus[sKey]) {
+          bm.skus[sKey] = { name: sName, carton: 0, loosePcs: 0, totalPcs: 0, amount: 0 };
+        }
+        bm.skus[sKey].carton += qtyCarton;
+        bm.skus[sKey].loosePcs += qtyLoose;
+        bm.skus[sKey].totalPcs += qtyPcs;
+        bm.skus[sKey].amount += lineAmt;
+      });
+
+      var brandRoot = document.getElementById("dailyVaoCards");
+      if (!brandRoot) return;
+      brandRoot.innerHTML = "";
+      var brandList = Object.keys(brandMap).map(function(k) { return brandMap[k]; }).sort(function(a, b) {
+        return (b.amount - a.amount) || a.name.localeCompare(b.name);
+      });
+
+      if (!brandList.length) {
+        var emptyDiv = document.createElement("div");
+        emptyDiv.className = "metric-card";
+        emptyDiv.style.padding = "14px";
+        emptyDiv.innerHTML = '<small>Brand Orders</small><h3 style="font-size:13px;margin-top:4px;">এই ফিল্টারে কোনো Brand / SKU অর্ডার নেই</h3>';
+        brandRoot.appendChild(emptyDiv);
+        return;
+      }
+
+      for (var i = 0; i < brandList.length; i += 2) {
+        var pair = brandList.slice(i, i + 2);
+        var pairBox = document.createElement("div");
+        pairBox.className = "brand-pair-group" + (pair.length === 1 ? " is-single" : "");
+
+        pair.forEach(function(item) {
+          var col = document.createElement("div");
+          col.className = "brand-col";
+
+          var head = document.createElement("div");
+          head.className = "brand-head";
+          var nameSpan = document.createElement("span");
+          nameSpan.className = "brand-name";
+          nameSpan.textContent = item.name;
+          var sumSpan = document.createElement("span");
+          sumSpan.className = "brand-summary";
+          sumSpan.textContent = formatTaka_(item.amount) + " · " + formatBrandQty_(item.carton, item.loosePcs, item.totalPcs);
+          head.appendChild(nameSpan);
+          head.appendChild(sumSpan);
+          col.appendChild(head);
+
+          var skuWrap = document.createElement("div");
+          skuWrap.className = "brand-sku-list";
+          var skuList = Object.keys(item.skus).map(function(sk) { return item.skus[sk]; }).sort(function(a, b) {
+            return (b.amount - a.amount) || a.name.localeCompare(b.name);
+          });
+          skuList.forEach(function(sItem) {
+            var row = document.createElement("div");
+            row.className = "brand-sku-row";
+            var sLeft = document.createElement("span");
+            sLeft.className = "brand-sku-name";
+            sLeft.textContent = "• " + sItem.name;
+            var sRight = document.createElement("span");
+            sRight.className = "brand-sku-qty";
+            sRight.textContent = formatBrandQty_(sItem.carton, sItem.loosePcs, sItem.totalPcs) + " · " + formatTaka_(sItem.amount);
+            row.appendChild(sLeft);
+            row.appendChild(sRight);
+            skuWrap.appendChild(row);
+          });
+          col.appendChild(skuWrap);
+          pairBox.appendChild(col);
+        });
+
+        brandRoot.appendChild(pairBox);
       }
     }
 
@@ -5837,9 +6010,9 @@
     function downloadDailyOrdersExcel_() {
       var selectedType = String((document.getElementById("adminReportFilter") || {}).value || "");
       if (selectedType === "SUP_CAC") {
-        var tCols = ["ID", "Name", "Role", "Area", "Territory", "Sales Point", "Target (BDT)", "Achieved (BDT)", "Ach %", "Remaining Target (BDT)", "Total SRs", "Active SRs", "Retails Ordered", "Total Orders"];
+        var tCols = ["ID", "Name", "Role", "Area", "Sales Point", "Target (BDT)", "Achieved (BDT)", "Ach %", "Remaining Target (BDT)", "Total SRs", "Active SRs", "Retails Ordered", "Total Orders"];
         var tRows = (latestTsoExportRows_ || []).map(function(r) {
-          return [r.loginID, r.userName, r.designation, r.area, r.territory, r.salesPoint, r.targetAmt, r.achievedAmt, r.achPct + "%", r.remainingAmt, r.srCount, r.activeSrCount, r.retailCount, r.orderCount];
+          return [r.loginID, r.userName, r.designation, r.area, r.salesPoint, r.targetAmt, r.achievedAmt, r.achPct + "%", r.remainingAmt, r.srCount, r.activeSrCount, r.retailCount, r.orderCount];
         });
         exportHtmlTableExcel_(tCols, tRows, "TSO_ASM_Target_Performance");
         return;
@@ -6060,12 +6233,12 @@
         if (printAllBtn) printAllBtn.classList.add("hidden");
         document.getElementById("tableHeadingTitle").innerText = "📊 " + supLabel + " Target vs Achievement & SR Summary";
         headerElem.innerHTML =
-          "<tr><th>" + escapeHtml_(supLabel) + " ID</th><th>Name</th><th>Role</th><th>Area / Sales Point</th>" +
+          "<tr><th>" + escapeHtml_(supLabel) + " ID</th><th>Name</th><th>Role</th><th>Area</th><th>Sales Point</th>" +
           "<th>Target (৳)</th><th>Achieved (৳)</th><th>Ach %</th><th>Remaining (৳)</th>" +
           "<th>Total SRs</th><th>Active SRs</th><th>Retails Ordered</th><th>Total Orders</th></tr>";
         tbody.innerHTML = "";
         if (!tsoRows.length) {
-          tbody.innerHTML = "<tr><td colspan='12' style='text-align:center;padding:20px;'>No " + escapeHtml_(supLabel) + " target/team data found for this filter.</td></tr>";
+          tbody.innerHTML = "<tr><td colspan='13' style='text-align:center;padding:20px;'>No " + escapeHtml_(supLabel) + " target/team data found for this filter.</td></tr>";
           return;
         }
         tsoRows.forEach(function(item) {
@@ -6073,12 +6246,14 @@
           tr.style.cursor = "pointer";
           tr.title = "Click to inspect " + item.loginID + " team SR details";
           tr.onclick = function() { openStaffTargetModal_(item.rawLogin); };
-          var scopeTxt = [item.area, item.territory, item.salesPoint].filter(function(x) { return x && x !== "Unknown"; }).join(" › ") || "-";
+          var areaTxt = (item.area && item.area !== "Unknown") ? item.area : "-";
+          var spTxt = (item.salesPoint && item.salesPoint !== "Unknown") ? item.salesPoint : "-";
           tr.innerHTML =
             "<td><b>" + escapeHtml_(item.loginID) + "</b></td>" +
             "<td>" + escapeHtml_(item.userName || "-") + "</td>" +
             "<td>" + escapeHtml_(item.designation || "") + "</td>" +
-            "<td>" + escapeHtml_(scopeTxt) + "</td>" +
+            "<td>" + escapeHtml_(areaTxt) + "</td>" +
+            "<td><b>" + escapeHtml_(spTxt) + "</b></td>" +
             "<td style='text-align:right;'>" + formatTaka_(item.targetAmt) + "</td>" +
             "<td style='text-align:right;color:#34d399;font-weight:bold;'>" + formatTaka_(item.achievedAmt) + "</td>" +
             "<td style='text-align:center;font-weight:bold;color:#e5c158;'>" + item.achPct + "%</td>" +
@@ -6228,7 +6403,7 @@
         isAreaAdmin: !!isArea,
         adminArea: String(res.adminArea || sessionStorage.getItem("adminArea") || "").trim()
       };
-      var welcomeBold = document.querySelector("#adminSection .admin-header-line b");
+      var welcomeBold = document.querySelector("#adminSection .admin-welcome-name, #adminSection .admin-header-line b");
       if (welcomeBold) welcomeBold.textContent = currentAdminPerms.role;
     }
 
@@ -7063,25 +7238,6 @@
       }).submitFieldDataWithCollage(currentUserID, currentSessionToken, currentUniqueID, formData, collageBase64, currentLatLong, currentSubmissionRequestId, currentAdminActingAs ? (sessionStorage.getItem("adminUserID") || "") : "", currentAdminActingAs ? (sessionStorage.getItem("adminSessionToken") || "") : "");
     }
   </script>
-  <script>
-    (function() {
-      var titlebar = document.querySelector("#adminSection > .admin-titlebar");
-      var nav = titlebar && titlebar.querySelector(".dashboard-sidebar");
-      var appearance = document.getElementById("appearanceTools");
-      var filters = document.querySelector("#adminSection .admin-filter-controls");
-      var quickControls = document.getElementById("adminQuickControls");
-      if (nav && filters) titlebar.insertBefore(filters, nav.nextSibling);
-      if (titlebar && appearance) titlebar.appendChild(appearance);
-      if (filters && quickControls) filters.appendChild(quickControls);
-    })();
-  </script>
-<script>
-(function(){
-  var header=document.querySelector('#adminSection .admin-header-line');
-  var tools=document.getElementById('adminQuickControls');
-  if(header&&tools){tools.classList.add('admin-quick-inline');header.appendChild(tools);}
-})();
-</script>
 </body>
 </html>
 
