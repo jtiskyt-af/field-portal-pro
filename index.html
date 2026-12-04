@@ -677,21 +677,22 @@
       border-bottom:1px solid var(--theme-border);
     }
     #adminSection .admin-brand-wrap { display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; }
-    #adminSection .zrs-badge {
-      width:28px;
-      height:28px;
+    #adminSection .zrs-badge, .zrs-badge {
+      width:30px;
+      height:30px;
       flex:none;
       border-radius:7px;
       display:inline-grid;
       place-items:center;
-      font-weight:800;
-      font-size:11px;
-      letter-spacing:.6px;
-      background:color-mix(in srgb,var(--theme-accent,#e5c158) 14%,rgba(15,23,42,.72));
-      color:var(--theme-accent,#e5c158);
-      border:1.5px solid var(--theme-border,rgba(229,193,88,.45));
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+      overflow:hidden;
+      padding:0;
+      background:#0d1117;
+      border:1.5px solid var(--theme-border,rgba(229,193,88,.55));
+      box-shadow:0 2px 8px rgba(0,0,0,.35);
     }
+    .zrs-badge img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ui-ico { width:13.5px; height:13.5px; flex:none; vertical-align:-2px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .glass-filter-btn, .dashboard-sidebar button { display:inline-flex; align-items:center; justify-content:center; gap:5px; }
     #adminSection > .admin-titlebar h2 { flex:0 0 auto; font-size:14.5px !important; font-weight:700; margin:0; line-height:1.2; }
     #adminSection .dashboard-sidebar { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:4px; overflow-x:auto; }
     #adminSection .dashboard-sidebar button { padding:6px 10px; font-size:12px; font-weight:700; }
@@ -711,13 +712,18 @@
       border-radius:6px !important;
       background:rgba(255,255,255,.06) !important;
     }
-    #adminSection .logout-link {
-      display:inline-flex; align-items:center; gap:6px; height:28px; box-sizing:border-box;
-      padding:4px 10px; border:1px solid var(--theme-border,rgba(212,175,55,.45)); border-radius:7px;
-      background:rgba(255,255,255,.06); color:var(--portal-font-color,var(--theme-text,#edf4fb));
-      font-size:11.5px; font-weight:700; line-height:1; text-decoration:none;
+    /* Unified Professional Logout Pill across Admin, Inventory, SUP/TSO, Form & Profile */
+    .logout-link {
+      display:inline-flex !important; align-items:center !important; gap:6px !important; height:28px !important; box-sizing:border-box !important;
+      padding:4px 10px !important; border:1px solid rgba(251,113,133,.45) !important; border-radius:7px !important;
+      background:rgba(251,113,133,.09) !important; color:#fecdd3 !important;
+      font-size:11.5px !important; font-weight:700 !important; line-height:1 !important; text-decoration:none !important; white-space:nowrap !important;
+      transition:all .16s ease;
     }
-    #adminSection .logout-link svg { width:14px; height:14px; flex:none; }
+    .logout-link:hover { background:rgba(251,113,133,.2) !important; border-color:#fb7185 !important; color:#fff !important; transform:translateY(-1px); text-decoration:none !important; }
+    .logout-link svg { width:14px !important; height:14px !important; flex:none !important; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    body[data-theme="white"] .logout-link { background:rgba(225,29,72,.08) !important; color:#be123c !important; border-color:rgba(225,29,72,.35) !important; }
+    body[data-theme="white"] .logout-link:hover { background:#e11d48 !important; color:#fff !important; }
     #adminSection .admin-header-line {
       display:flex;
       flex-wrap:nowrap;
@@ -816,12 +822,73 @@
     .submission-donut-center strong { font-size:23px; }
     #pieChartWrap { display:grid; place-items:center; min-height:170px; }
     body[data-theme] #executiveDashboardSection, body[data-theme] .metric-card-grid, body[data-theme] #statsSummary.sup-cac-view .metric-card-group { background:var(--theme-panel) !important; border-color:var(--theme-border) !important; }
-    #pieCanvas { width:142px; height:142px; max-width:none; display:block; margin:0 auto; }
+    #pieCanvas { width:154px; height:154px; max-width:none; display:block; margin:0 auto; cursor:pointer; transition:transform .16s ease; }
+    #pieCanvas:hover { transform:scale(1.03); }
     body[data-theme="white"] .submission-donut, body[data-theme="white"] .report-submission-donut { background:conic-gradient(var(--submitted-main,#127b68) var(--submitted-angle,0deg),color-mix(in srgb,var(--theme-border,#ccd6df) 78%,#fff) 0); }
-    #pieCenterText { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); flex-direction:row; gap:5px; font-size:17px; font-weight:900; }
-    #pieCenterText .submitted-value { color:var(--submitted-main,#34d399); font-size:20px; }
-    #pieCenterText .ratio-divider { color:var(--portal-muted-color,#cbd5e1); font-size:15px; }
-    #pieCenterText .total-value { color:var(--portal-font-color,var(--theme-text,#fff)); font-size:18px; }
+    #pieCenterText { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); flex-direction:column; gap:1px; font-size:12px; font-weight:800; pointer-events:none; text-align:center; max-width:116px; }
+    #pieCenterText .pie-avg-label { font-size:9.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--portal-muted-color,var(--theme-muted,#9aa7b8)); }
+    #pieCenterText .submitted-value { color:var(--submitted-main,#34d399); font-size:16.5px; line-height:1.1; }
+    #pieCenterText .ratio-divider { display:none; }
+    #pieCenterText .total-value { color:var(--portal-heading-color,var(--theme-accent,#e5c158)); font-size:10px; font-weight:700; line-height:1.1; }
+    /* Interactive Floating Tooltip across all charts */
+    #portalChartTooltip {
+      position:fixed;
+      z-index:99999;
+      pointer-events:none;
+      display:none;
+      min-width:195px;
+      max-width:280px;
+      padding:9px 11px;
+      border-radius:9px;
+      border:1px solid var(--theme-border,rgba(212,175,55,.65));
+      background:rgba(10,15,23,.96);
+      box-shadow:0 12px 28px rgba(0,0,0,.62);
+      backdrop-filter:blur(8px);
+      color:#eef2f7;
+      font-size:11.5px;
+    }
+    body[data-theme="white"] #portalChartTooltip { background:rgba(255,255,255,.97); color:#0f172a; box-shadow:0 10px 26px rgba(15,23,42,.2); }
+    #portalChartTooltip .tt-title { font-weight:800; color:var(--theme-accent,#e5c158); margin-bottom:5px; padding-bottom:4px; border-bottom:1px solid rgba(148,163,184,.25); font-size:12px; }
+    body[data-theme="white"] #portalChartTooltip .tt-title { color:#0f766e; }
+    #portalChartTooltip .tt-row { display:flex; justify-content:space-between; gap:14px; line-height:1.5; }
+    #portalChartTooltip .tt-row span { opacity:.78; }
+    #portalChartTooltip .tt-row b { font-weight:800; }
+    /* Active Staff: Single SR Card + Analytical Dropout Note Board */
+    #adminSection .sr-analytics-layout { display:grid; grid-template-columns:minmax(265px,330px) minmax(0,1fr); gap:10px; align-items:start; }
+    @media(max-width:960px) { #adminSection .sr-analytics-layout { grid-template-columns:1fr !important; } }
+    #adminSection .sr-note-board {
+      border:1px solid var(--theme-border); border-radius:9px; padding:11px 13px;
+      background:color-mix(in srgb,var(--theme-panel,rgba(18,24,33,.9)) 96%,transparent);
+      min-width:0;
+    }
+    #adminSection .sr-note-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:9px; padding-bottom:6px; border-bottom:1px solid color-mix(in srgb,var(--theme-border) 50%,transparent); }
+    #adminSection .sr-note-head h4 { margin:0; font-size:13px; font-weight:800; color:var(--portal-heading-color,var(--theme-accent,#e5c158)); display:inline-flex; align-items:center; gap:6px; }
+    #adminSection .sr-note-pills { display:inline-flex; gap:5px; flex-wrap:wrap; }
+    #adminSection .sr-note-pill {
+      padding:3px 9px; border-radius:999px; border:1px solid var(--theme-border); background:transparent;
+      color:var(--portal-muted-color,var(--theme-muted,#9aa7b8)); font-size:11px; font-weight:700; cursor:pointer;
+    }
+    #adminSection .sr-note-pill.active { background:color-mix(in srgb,var(--theme-accent,#e5c158) 18%,transparent); border-color:var(--theme-accent,#e5c158); color:var(--portal-heading-color,var(--theme-accent,#e5c158)); }
+    #adminSection .sr-insight-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:9px; }
+    @media(max-width:720px) { #adminSection .sr-insight-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    #adminSection .sr-insight-kpi { padding:7px 9px; border-radius:8px; border:1px solid color-mix(in srgb,var(--theme-border) 60%,transparent); background:rgba(255,255,255,.03); }
+    #adminSection .sr-insight-kpi small { display:block; font-size:10.5px; color:var(--portal-muted-color,var(--theme-muted,#9aa7b8)); font-weight:700; }
+    #adminSection .sr-insight-kpi strong { display:block; font-size:15px; color:var(--portal-heading-color,var(--theme-accent,#e5c158)); margin:2px 0; }
+    #adminSection .sr-insight-kpi span { font-size:10.5px; color:var(--submitted-main,#34d399); }
+    #adminSection .sr-insight-kpi.warn strong { color:var(--remaining-main,#f59e0b); }
+    #adminSection .sr-insight-kpi.warn span { color:#fb7185; }
+    #adminSection .sr-note-table-wrap { max-height:220px; overflow:auto; border:1px solid color-mix(in srgb,var(--theme-border) 50%,transparent); border-radius:8px; }
+    #adminSection .sr-note-table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    #adminSection .sr-note-table th { position:sticky; top:0; z-index:1; font-size:11px !important; padding:6px 8px !important; text-align:left; }
+    #adminSection .sr-note-table td { padding:5.5px 8px !important; font-size:11.5px !important; white-space:nowrap; }
+    #adminSection .sr-chip { display:inline-block; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:700; }
+    #adminSection .sr-chip-left { background:rgba(251,113,133,.14); color:#fda4af; border:1px solid rgba(251,113,133,.35); }
+    #adminSection .sr-chip-risk { background:rgba(245,158,11,.14); color:#fcd34d; border:1px solid rgba(245,158,11,.35); }
+    #adminSection .sr-chip-ok { background:rgba(52,211,153,.14); color:#6ee7b7; border:1px solid rgba(52,211,153,.35); }
+    body[data-theme="white"] #adminSection .sr-chip-left { color:#be123c; }
+    body[data-theme="white"] #adminSection .sr-chip-risk { color:#b45309; }
+    body[data-theme="white"] #adminSection .sr-chip-ok { color:#047857; }
+    #adminSection .sr-note-tip { margin-top:8px; padding:6px 10px; border-left:3px solid var(--theme-accent,#e5c158); background:color-mix(in srgb,var(--theme-accent,#e5c158) 8%,transparent); border-radius:0 7px 7px 0; font-size:11.5px; line-height:1.45; }
     /* Shared heading, label, value, and table type scale across all dashboard tabs. */
     #adminSection :is(.chart-title,#executiveDashboardTitle,#activeEmployeeHeading,#tableHeadingTitle,.summary-panel > h3,.active-role-head strong,.active-role-attrition > strong) {
       font-family:var(--portal-font,Arial,sans-serif) !important;
@@ -1396,8 +1463,8 @@
       <button type="button" class="glass-filter-btn" onclick="returnToAdminDashboard()" style="width:auto;margin:0 0 0 10px;">Return to Admin Dashboard</button>
     </div>
     <div id="formTitleRow">
-      <h2 id="formTitle">SR Order & Shop Visit</h2>
-      <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="zrs-badge"><img src="icon-192.png?v=zur1" alt="ZRS"></span><h2 id="formTitle" style="margin:0;">SR Order & Shop Visit</h2></div>
+      <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></a>
     </div>
     <p style="margin:4px 0 8px;">Logged in as: <b id="displayUser" style="color: #f0ad4e;"></b></p>
     <div id="submitMsg" class="success"></div>
@@ -1553,13 +1620,14 @@
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
     <div class="admin-titlebar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h2 id="supDashTitle" style="margin:0;">📊 Supervisor Team Target & SR Dashboard</h2>
+        <span class="zrs-badge"><img src="icon-192.png?v=zur1" alt="ZRS"></span>
+        <h2 id="supDashTitle" style="margin:0;">Supervisor Team Target & SR Dashboard</h2>
         <span id="supDashRoleBadge" class="inv-badge in">TSO / ASM</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <button id="supAnnouncementBtn" type="button" class="glass-filter-btn" onclick="openPortalAnnouncement_()" style="width:auto;margin:0;padding:6px 12px;">📢 Announcement</button>
-        <button type="button" class="glass-filter-btn" onclick="loadSupervisorDashboard_()" style="width:auto;margin:0;padding:6px 12px;">🔄 Refresh</button>
-        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a>
+        <button id="supAnnouncementBtn" type="button" class="glass-filter-btn" onclick="openPortalAnnouncement_()" style="width:auto;margin:0;padding:6px 12px;"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Announcement</button>
+        <button type="button" class="glass-filter-btn" onclick="loadSupervisorDashboard_()" style="width:auto;margin:0;padding:6px 12px;"><svg class="ui-ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Refresh</button>
+        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></a>
       </div>
     </div>
     <p id="supDashScopeInfo" style="margin:4px 0 10px;font-size:13px;color:var(--theme-muted,#cbd5e1);"></p>
@@ -1608,7 +1676,7 @@
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
     <div class="admin-titlebar">
       <div class="admin-brand-wrap">
-        <span class="zrs-badge" aria-hidden="true">ZRS</span>
+        <span class="zrs-badge"><img src="icon-192.png?v=zur1" alt="ZRS"></span>
         <h2>SR Order & Sales Admin Dashboard</h2>
       </div>
       <nav class="dashboard-sidebar" aria-label="Dashboard navigation">
@@ -1617,7 +1685,7 @@
         <button type="button" data-report="sku_report" onclick="switchAdminDashboard_('sku_report')">SKU / Brand</button>
         <button type="button" data-report="SUP_CAC" onclick="switchAdminDashboard_('SUP_CAC')">SUP / TSO</button>
         <button type="button" data-report="active_employees" onclick="switchAdminDashboard_('active_employees')">Active Staff</button>
-        <button type="button" id="adminInventoryNavBtn" class="hidden" onclick="openInventoryFromAdmin_()">📦 Inventory</button>
+        <button type="button" id="adminInventoryNavBtn" class="hidden" onclick="openInventoryFromAdmin_()"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Inventory</button>
       </nav>
       <div class="admin-title-actions">
         <span class="admin-welcome-pill">Welcome, <b class="admin-welcome-name">Admin</b></span>
@@ -1638,7 +1706,7 @@
           </select>
           <small id="appearanceSaveStatus" aria-live="polite"></small>
         </span>
-        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a>
+        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></a>
       </div>
     </div>
     <div class="admin-header-line">
@@ -1724,7 +1792,7 @@
       </div>
       <div id="adminQuickControls">
         <div id="adminAnnouncementControl" class="hidden" style="display:none;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
-          <strong style="color:var(--theme-accent);white-space:nowrap;">📢 Notice:</strong>
+          <strong style="color:var(--theme-accent);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Notice:</strong>
           <input id="portalAnnouncementFile" type="file" accept="application/pdf,image/*">
           <button id="portalAnnouncementUploadButton" type="button" class="glass-filter-btn" onclick="uploadPortalAnnouncement_()">Upload</button>
           <span id="portalAnnouncementStatus" aria-live="polite"></span>
@@ -1732,12 +1800,12 @@
         <div id="adminEmployeeAccessControl" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:0;flex:0 0 auto;">
           <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Staff ID:</label>
           <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="SR / TSO ID" onkeydown="if(event.key==='Enter'){event.preventDefault();openStaffTargetModal_();}">
-          <button type="button" class="glass-filter-btn" onclick="openStaffTargetModal_()">🎯 Target vs Ach</button>
+          <button type="button" class="glass-filter-btn" onclick="openStaffTargetModal_()"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg> Target vs Ach</button>
           <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()">7-Day Report</button>
           <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()">Active Submit</button>
           <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
         </div>
-        <button id="portalSettingsBtn" type="button" class="glass-filter-btn hidden" onclick="openPortalSettingsModal_()">⚙ Portal Settings</button>
+        <button id="portalSettingsBtn" type="button" class="glass-filter-btn hidden" onclick="openPortalSettingsModal_()"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Portal Settings</button>
       </div>
     </div>
     <div id="adminLoadError" class="error"></div>
@@ -1758,8 +1826,8 @@
           <canvas id="designationBarCanvas" width="400" height="220" style="display:none;" aria-label="Submitted and remaining submissions by designation"></canvas>
         </div>
         <div id="pieChartWrap" style="position:relative;width:100%;height:auto;max-width:100%;margin:0 auto;">
-          <div id="pieCanvas" class="report-submission-donut" role="img" aria-label="Submitted SR out of total SR"></div>
-          <div id="pieCenterText"><span id="pieSubmittedCenter" class="submitted-value">0</span><span class="ratio-divider">/</span><span id="pieTotalCenter" class="total-value">0</span></div>
+          <div id="pieCanvas" class="report-submission-donut" role="img" aria-label="Total Target vs Achieved and Average"></div>
+          <div id="pieCenterText"><span id="pieCenterLabel" class="pie-avg-label">DAILY AVG</span><span id="pieSubmittedCenter" class="submitted-value">৳0</span><span class="ratio-divider">/</span><span id="pieTotalCenter" class="total-value">৳0</span></div>
         </div>
         <div id="pieSubmissionSummary" style="font-size:14px;font-weight:700;color:#dbeafe;text-align:center;margin-top:2px;"><span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Active <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b></span></div>
       </div>
@@ -2081,13 +2149,14 @@
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
     <div class="admin-titlebar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h2 style="margin:0;">📦 Depot Stock & Inventory Control</h2>
+        <span class="zrs-badge"><img src="icon-192.png?v=zur1" alt="ZRS"></span>
+        <h2 style="margin:0;">Depot Stock &amp; Inventory Control</h2>
         <span id="invRoleBadge" class="inv-badge in">Inventory Manager</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <button type="button" id="invBackToAdminBtn" class="glass-filter-btn hidden" onclick="returnFromInventoryToAdmin_()" style="width:auto;margin:0;padding:6px 12px;">← Admin Dashboard</button>
-        <button type="button" class="glass-filter-btn" onclick="loadInventoryPanelData_()" style="width:auto;margin:0;padding:6px 12px;">🔄 Refresh Stock</button>
-        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a>
+        <button type="button" id="invBackToAdminBtn" class="glass-filter-btn hidden" onclick="returnFromInventoryToAdmin_()" style="width:auto;margin:0;padding:6px 12px;"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Admin Dashboard</button>
+        <button type="button" class="glass-filter-btn" onclick="loadInventoryPanelData_()" style="width:auto;margin:0;padding:6px 12px;"><svg class="ui-ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Refresh Stock</button>
+        <a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></a>
       </div>
     </div>
     <div id="invStatusMsg" style="min-height:20px;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--theme-accent,#e5c158);"></div>
@@ -4784,6 +4853,30 @@
       return tp + " Pcs";
     }
 
+    function showChartTooltip_(ev, title, rows) {
+      var tipEl = document.getElementById("portalChartTooltip");
+      if (!tipEl || !ev) return;
+      var html = '<div class="tt-title">' + escapeHtml_(title || "Details") + '</div>';
+      (rows || []).forEach(function(r) {
+        html += '<div class="tt-row"><span>' + escapeHtml_(r[0]) + '</span><b>' + escapeHtml_(r[1]) + '</b></div>';
+      });
+      tipEl.innerHTML = html;
+      tipEl.style.display = "block";
+      var x = ev.clientX + 14;
+      var y = ev.clientY - 12;
+      var w = tipEl.offsetWidth || 220;
+      var h = tipEl.offsetHeight || 130;
+      if (x + w + 10 > window.innerWidth) x = ev.clientX - w - 14;
+      if (y + h + 10 > window.innerHeight) y = window.innerHeight - h - 10;
+      tipEl.style.left = Math.max(8, x) + "px";
+      tipEl.style.top = Math.max(8, y) + "px";
+    }
+
+    function hideChartTooltip_() {
+      var tipEl = document.getElementById("portalChartTooltip");
+      if (tipEl) tipEl.style.display = "none";
+    }
+
     function updateDailyDashboardCards_(filteredList, counts) {
       var salesPointKey = String((document.getElementById("adminSalesPointFilter") || {}).value || "").trim().toLowerCase();
       var sumCarton = 0, sumLoose = 0, sumPcs = 0, sumAmount = 0;
@@ -4811,6 +4904,25 @@
       if (tgDonut) {
         var tgAngle = tgStats.totalTarget > 0 ? Math.min(1, tgStats.totalAchieved / tgStats.totalTarget) * 360 : 0;
         tgDonut.style.setProperty("--submitted-angle", tgAngle + "deg");
+        var activeSrSet = new Set();
+        filteredList.forEach(function(r) {
+          if (isFieldRole_(r.designation)) {
+            var uid = String(r.loginID || r.uniqueID || "").trim().toLowerCase();
+            if (uid) activeSrSet.add(uid);
+          }
+        });
+        var srAvgAmt = activeSrSet.size > 0 ? Math.round(tgStats.totalAchieved / activeSrSet.size) : 0;
+        tgDonut.style.cursor = "pointer";
+        tgDonut.onmousemove = function(ev) {
+          showChartTooltip_(ev, "Target vs Achievement (" + tgStats.label + ")", [
+            ["Total Target", formatTaka_(tgStats.totalTarget)],
+            ["Total Achieved", formatTaka_(tgStats.totalAchieved)],
+            ["Remaining Target", formatTaka_(Math.max(0, tgStats.totalTarget - tgStats.totalAchieved))],
+            ["Avg / Active SR", formatTaka_(srAvgAmt)],
+            ["Achievement", tgStats.achPct + "%"]
+          ]);
+        };
+        tgDonut.onmouseleave = hideChartTooltip_;
       }
       if (tgPctEl) tgPctEl.textContent = tgStats.achPct + "%";
       if (tgAmtEl) tgAmtEl.textContent = formatTaka_(tgStats.totalTarget);
@@ -4908,80 +5020,326 @@
       }
     }
 
-    function updateActiveRoleCards_(selectedCampaign, startDate, endDate, allActivityDates) {
-      var roles = getMasterRoleGroups_().allStaffRoles;
-      var roster = adminDataCache.staffRosterBySalesPoint || [];
-      var allocated = {};
-      var active = {};
-      roles.forEach(function(r) { allocated[r] = []; active[r] = []; });
+    function parseSrDateISO_(val) {
+      if (!val) return "";
+      var s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      var m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) return m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0");
+      var d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      return "";
+    }
 
-      roster.forEach(function(person) {
-        var r = String(person.designation || "").trim().toUpperCase();
-        if (!allocated[r]) allocated[r] = [];
-        allocated[r].push(person);
+    function diffIsoDays_(fromISO, toISO) {
+      if (!fromISO || !toISO) return null;
+      var a = new Date(fromISO + "T00:00:00Z");
+      var b = new Date(toISO + "T00:00:00Z");
+      if (isNaN(a.getTime()) || isNaN(b.getTime())) return null;
+      return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+
+    function formatTenureShort_(days) {
+      if (days == null || !isFinite(days) || days < 0) return "—";
+      if (days < 30) return days + " Days";
+      var months = Math.floor(days / 30);
+      var rem = days % 30;
+      return rem ? (months + "m " + rem + "d") : (months + " Months");
+    }
+
+    var srRetentionViewCache_ = { thisRows: [], lastRows: [], riskRows: [], kpis: {}, tip: "" };
+
+    function switchSrRetentionTab_(mode, btn) {
+      var wrap = document.getElementById("srRetentionNoteBoard");
+      if (!wrap) return;
+      wrap.querySelectorAll(".sr-note-pill").forEach(function(b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      var tbody = document.getElementById("srRetentionTableBody");
+      if (!tbody) return;
+      var list = mode === "last" ? srRetentionViewCache_.lastRows
+        : (mode === "risk" ? srRetentionViewCache_.riskRows : srRetentionViewCache_.thisRows);
+      tbody.innerHTML = "";
+      if (!list.length) {
+        var emptyMsg = mode === "last"
+          ? "গত মাসে কোনো SR ড্রপআউট পাওয়া যায়নি।"
+          : (mode === "risk" ? "এই মুহূর্তে ৭+ দিন অনুপস্থিত কোনো At-Risk SR নেই।" : "নির্বাচিত মাসে কোনো SR ড্রপআউট / ইনঅ্যাক্টিভ নেই।");
+        tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;padding:16px;opacity:.8;'>" + escapeHtml_(emptyMsg) + "</td></tr>";
+        return;
+      }
+      list.slice(0, 60).forEach(function(item) {
+        var tr = document.createElement("tr");
+        var chipCls = item.chipType === "risk" ? "sr-chip sr-chip-risk"
+          : (item.chipType === "ok" ? "sr-chip sr-chip-ok" : "sr-chip sr-chip-left");
+        tr.innerHTML =
+          "<td><b>" + escapeHtml_((item.loginID ? (item.loginID + " · ") : "") + (item.name || "Unknown")) + "</b></td>" +
+          "<td>" + escapeHtml_(item.salesPoint || "—") + "</td>" +
+          "<td>" + escapeHtml_(item.joinISO || "—") + "</td>" +
+          "<td>" + escapeHtml_(item.lastDayISO || "No Order") + "</td>" +
+          "<td>" + escapeHtml_(item.tenureLabel || "—") + "</td>" +
+          "<td><span class='" + chipCls + "'>" + escapeHtml_(item.noteText || "") + "</span></td>";
+        tbody.appendChild(tr);
       });
-      (adminDataCache.activeEmployeeList || []).forEach(function(row) {
-        var r = String(row.designation || "").trim().toUpperCase();
-        if (!active[r]) active[r] = [];
+    }
+
+    function updateActiveRoleCards_(selectedCampaign, startDate, endDate, allActivityDates) {
+      var roster = adminDataCache.staffRosterBySalesPoint || [];
+      var activeEmpList = adminDataCache.activeEmployeeList || [];
+      var srAllocated = roster.filter(function(person) {
+        return isFieldRole_(person.designation);
+      });
+
+      var srActiveRows = [];
+      activeEmpList.forEach(function(row) {
+        if (!isFieldRole_(row.designation)) return;
         var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly }; });
         var matched = details.filter(function(detail) {
           return allActivityDates || (detail.dateOnly >= startDate && detail.dateOnly <= endDate);
         });
-        if (matched.length) active[r].push(Object.assign({}, row, { _matchedDetails: matched }));
+        if (matched.length) srActiveRows.push(Object.assign({}, row, { _matchedDetails: matched }));
       });
 
       var grid = document.getElementById("activeEmployeeRoleCards");
       if (!grid) return;
       grid.innerHTML = "";
-      grid.style.gridTemplateColumns = "repeat(" + Math.max(1, Math.min(4, roles.length)) + ", minmax(0, 1fr))";
+      grid.style.gridTemplateColumns = "1fr";
 
-      roles.forEach(function(role) {
-        var allocatedRows = allocated[role] || [];
-        var activeRows = active[role] || [];
-        var idSet = new Set();
-        activeRows.forEach(function(row) {
-          var id = String(row.loginID || row.uniqueCode || "").trim().toLowerCase();
-          if (id) idSet.add(id);
-        });
-        var allocType = { prime: 0, campaign: 0, urban: 0, rural: 0, metro: 0 };
-        allocatedRows.forEach(function(row) {
-          var type = String(row.baType || "").trim().toLowerCase();
-          var cat = String(row.baCategory || "").trim().toLowerCase();
-          if (type === "prime") allocType.prime++;
-          if (type === "campaign") allocType.campaign++;
-          if (cat === "urban") allocType.urban++;
-          if (cat === "rural" || cat === "rular") allocType.rural++;
-          if (cat === "metro") allocType.metro++;
-        });
-        var activeType = { prime: new Set(), campaign: new Set(), urban: new Set(), rural: new Set(), metro: new Set() };
-        activeRows.forEach(function(row) {
-          var id = String(row.loginID || row.uniqueCode || "").trim().toLowerCase();
-          if (!id) return;
-          var type = String(row.baType || "").trim().toLowerCase();
-          var cat = String(row.baCategory || "").trim().toLowerCase();
-          if (type === "prime") activeType.prime.add(id);
-          if (type === "campaign") activeType.campaign.add(id);
-          if (cat === "urban") activeType.urban.add(id);
-          if (cat === "rural" || cat === "rular") activeType.rural.add(id);
-          if (cat === "metro") activeType.metro.add(id);
-        });
-        var card = document.createElement("article");
-        card.className = "active-role-card";
-        card.setAttribute("data-role-card", role);
-        card.innerHTML =
-          '<div class="active-role-head"><strong>' + escapeHtml_(role) + '</strong><b>' + allocatedRows.length + '</b></div>' +
-          '<div class="active-role-content">' +
-            '<small>ALLOCATED ' + escapeHtml_(role) + '</small>' +
-            '<div class="active-role-pair">' +
-              '<div class="metric-card"><small>Prime ' + escapeHtml_(role) + '</small><h3>' + allocType.prime + '</h3></div>' +
-              '<div class="metric-card"><small>Campaign ' + escapeHtml_(role) + '</small><h3>' + allocType.campaign + '</h3></div>' +
-            '</div>' +
-            '<div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong>' + allocType.urban + '</strong> · Rural <strong>' + allocType.rural + '</strong> · Metro <strong>' + allocType.metro + '</strong></div>' +
-            '<div class="active-role-inline"><small>ACTIVE THIS PERIOD · ' + idSet.size + '</small><br>Prime <strong>' + activeType.prime.size + '</strong> · Campaign <strong>' + activeType.campaign.size + '</strong> · Urban <strong>' + activeType.urban.size + '</strong> · Rural <strong>' + activeType.rural.size + '</strong> · Metro <strong>' + activeType.metro.size + '</strong></div>' +
-            '<div class="active-role-attrition"><b data-attrition-count="' + escapeHtml_(role) + '">—</b><strong>' + escapeHtml_(role) + ' ATTRITION</strong><div class="attrition-rate" data-attrition-rate="' + escapeHtml_(role) + '">Select a month</div></div>' +
-          '</div>';
-        grid.appendChild(card);
+      var idSet = new Set();
+      srActiveRows.forEach(function(row) {
+        var id = String(row.loginID || row.uniqueCode || "").trim().toLowerCase();
+        if (id) idSet.add(id);
       });
+
+      var allocType = { prime: 0, campaign: 0, urban: 0, rural: 0, metro: 0 };
+      srAllocated.forEach(function(row) {
+        var type = String(row.baType || "").trim().toLowerCase();
+        var cat = String(row.baCategory || "").trim().toLowerCase();
+        if (type === "prime") allocType.prime++;
+        if (type === "campaign") allocType.campaign++;
+        if (cat === "urban") allocType.urban++;
+        if (cat === "rural" || cat === "rular") allocType.rural++;
+        if (cat === "metro") allocType.metro++;
+      });
+
+      var activeType = { prime: new Set(), campaign: new Set(), urban: new Set(), rural: new Set(), metro: new Set() };
+      srActiveRows.forEach(function(row) {
+        var id = String(row.loginID || row.uniqueCode || "").trim().toLowerCase();
+        if (!id) return;
+        var type = String(row.baType || "").trim().toLowerCase();
+        var cat = String(row.baCategory || "").trim().toLowerCase();
+        if (type === "prime") activeType.prime.add(id);
+        if (type === "campaign") activeType.campaign.add(id);
+        if (cat === "urban") activeType.urban.add(id);
+        if (cat === "rural" || cat === "rular") activeType.rural.add(id);
+        if (cat === "metro") activeType.metro.add(id);
+      });
+
+      var retentionRatePct = srAllocated.length ? Math.round((idSet.size / srAllocated.length) * 100) : (idSet.size ? 100 : 0);
+
+      // Build unified SR Retention & Dropout Analytics across roster + activeEmployeeList
+      var srMerged = {};
+      function mergeSrRecord_(src, isRoster) {
+        var id = String(src.loginID || src.uniqueCode || "").trim();
+        var key = id.toLowerCase();
+        if (!key) return;
+        if (!srMerged[key]) {
+          srMerged[key] = {
+            loginID: id,
+            name: String(src.name || src.userName || "").trim(),
+            salesPoint: String(src.salesPoint || "").trim(),
+            baType: String(src.baType || "").trim(),
+            joinISO: "",
+            lastDayISO: "",
+            activeDates: new Set(),
+            inRoster: false
+          };
+        }
+        var rec = srMerged[key];
+        if (isRoster) rec.inRoster = true;
+        if (!rec.name && (src.name || src.userName)) rec.name = String(src.name || src.userName).trim();
+        if (!rec.salesPoint && src.salesPoint) rec.salesPoint = String(src.salesPoint).trim();
+        if (!rec.baType && src.baType) rec.baType = String(src.baType).trim();
+        var jIso = parseSrDateISO_(src.joiningDate);
+        if (jIso && (!rec.joinISO || jIso < rec.joinISO)) rec.joinISO = jIso;
+        var lIso = parseSrDateISO_(src.lastWorkingDate);
+        if (lIso) {
+          rec.activeDates.add(lIso);
+          if (!rec.lastDayISO || lIso > rec.lastDayISO) rec.lastDayISO = lIso;
+        }
+        var details = Array.isArray(src.activityDetails) ? src.activityDetails : (src.activityDates || []).map(function(d) { return { dateOnly: d }; });
+        details.forEach(function(dt) {
+          var dIso = parseSrDateISO_(dt.dateOnly);
+          if (dIso) {
+            rec.activeDates.add(dIso);
+            if (!rec.lastDayISO || dIso > rec.lastDayISO) rec.lastDayISO = dIso;
+          }
+        });
+      }
+      srAllocated.forEach(function(p) { mergeSrRecord_(p, true); });
+      activeEmpList.forEach(function(r) { if (isFieldRole_(r.designation)) mergeSrRecord_(r, false); });
+
+      var todayNow = new Date();
+      var todayISO = todayNow.getFullYear() + "-" + String(todayNow.getMonth() + 1).padStart(2, "0") + "-" + String(todayNow.getDate()).padStart(2, "0");
+      var refISO = (!allActivityDates && endDate) ? (endDate > todayISO ? todayISO : endDate) : todayISO;
+      var refDateObj = new Date(refISO + "T00:00:00Z");
+      var thisMonthPrefix = refISO.slice(0, 7);
+      var prevMonthDate = new Date(Date.UTC(refDateObj.getUTCFullYear(), refDateObj.getUTCMonth() - 1, 1));
+      var prevMonthPrefix = prevMonthDate.toISOString().slice(0, 7);
+
+      var thisMonthDropRows = [];
+      var lastMonthDropRows = [];
+      var riskRows = [];
+      var tenureDaysList = [];
+      var newJoinersCount = 0;
+      var earlyChurnCount = 0;
+      var spDropCounts = {};
+
+      Object.keys(srMerged).forEach(function(k) {
+        var rec = srMerged[k];
+        var datesArr = Array.from(rec.activeDates).sort();
+        var hasThisMonth = datesArr.some(function(d) { return d.slice(0, 7) === thisMonthPrefix; });
+        var hasPrevMonth = datesArr.some(function(d) { return d.slice(0, 7) === prevMonthPrefix; });
+        var daysSinceLast = rec.lastDayISO ? diffIsoDays_(rec.lastDayISO, refISO) : null;
+        var isJoinedThisMonth = !!(rec.joinISO && rec.joinISO.slice(0, 7) === thisMonthPrefix);
+        if (isJoinedThisMonth) newJoinersCount++;
+
+        var effectiveEnd = (daysSinceLast !== null && daysSinceLast >= 7 && rec.lastDayISO) ? rec.lastDayISO : refISO;
+        var tenureDays = rec.joinISO ? diffIsoDays_(rec.joinISO, effectiveEnd) : null;
+        if (tenureDays !== null && tenureDays >= 0) tenureDaysList.push(tenureDays);
+
+        var rowView = {
+          loginID: rec.loginID,
+          name: rec.name,
+          salesPoint: rec.salesPoint,
+          joinISO: rec.joinISO,
+          lastDayISO: rec.lastDayISO,
+          tenureDays: tenureDays,
+          tenureLabel: formatTenureShort_(tenureDays),
+          chipType: "left",
+          noteText: ""
+        };
+
+        // Last month inactive / left: active in prev month but 0 activity in this month
+        if (hasPrevMonth && !hasThisMonth) {
+          var isEarlyPrev = tenureDays !== null && tenureDays < 60;
+          if (isEarlyPrev) earlyChurnCount++;
+          lastMonthDropRows.push(Object.assign({}, rowView, {
+            chipType: "left",
+            noteText: isEarlyPrev ? ("Early Exit (" + formatTenureShort_(tenureDays) + ")") : "Stopped after " + (rec.lastDayISO ? rec.lastDayISO.slice(5) : "last month")
+          }));
+          if (rec.salesPoint) spDropCounts[rec.salesPoint] = (spDropCounts[rec.salesPoint] || 0) + 1;
+        }
+
+        // This month dropped / stopped: active earlier in this month or inactive >= 7d in roster
+        if ((hasThisMonth && daysSinceLast !== null && daysSinceLast >= 7) || (!hasThisMonth && !hasPrevMonth && rec.inRoster && daysSinceLast !== null && daysSinceLast >= 7)) {
+          var isEarlyCur = tenureDays !== null && tenureDays < 60;
+          if (isEarlyCur) earlyChurnCount++;
+          thisMonthDropRows.push(Object.assign({}, rowView, {
+            chipType: isEarlyCur ? "left" : "risk",
+            noteText: (isEarlyCur ? "Early Churn · " : "") + "Inactive " + daysSinceLast + "d"
+          }));
+          if (rec.salesPoint) spDropCounts[rec.salesPoint] = (spDropCounts[rec.salesPoint] || 0) + 1;
+        } else if (rec.inRoster && !hasThisMonth && !hasPrevMonth && !rec.lastDayISO) {
+          thisMonthDropRows.push(Object.assign({}, rowView, {
+            chipType: "left",
+            noteText: "No activity recorded"
+          }));
+        }
+
+        // At-risk SRs (inactive >= 7 days or zero order in current month while still on roster)
+        if (rec.inRoster && ((daysSinceLast !== null && daysSinceLast >= 7) || (!hasThisMonth && !rec.lastDayISO))) {
+          riskRows.push(Object.assign({}, rowView, {
+            chipType: daysSinceLast !== null && daysSinceLast >= 14 ? "left" : "risk",
+            noteText: daysSinceLast !== null ? ("No order " + daysSinceLast + " days") : "Zero order in roster"
+          }));
+        }
+      });
+
+      var sortByRecentLast = function(a, b) {
+        return String(b.lastDayISO || "").localeCompare(String(a.lastDayISO || "")) || a.loginID.localeCompare(b.loginID);
+      };
+      thisMonthDropRows.sort(sortByRecentLast);
+      lastMonthDropRows.sort(sortByRecentLast);
+      riskRows.sort(sortByRecentLast);
+
+      var avgTenureDays = tenureDaysList.length
+        ? Math.round(tenureDaysList.reduce(function(s, n) { return s + n; }, 0) / tenureDaysList.length)
+        : null;
+      var topDropSp = Object.keys(spDropCounts).sort(function(a, b) { return spDropCounts[b] - spDropCounts[a]; })[0] || "";
+      var topDropSpCnt = topDropSp ? spDropCounts[topDropSp] : 0;
+
+      var combinedDropList = thisMonthDropRows.length ? thisMonthDropRows : lastMonthDropRows;
+      srRetentionViewCache_ = {
+        thisRows: thisMonthDropRows,
+        lastRows: lastMonthDropRows,
+        riskRows: riskRows
+      };
+
+      var layout = document.createElement("div");
+      layout.className = "sr-analytics-layout";
+
+      // Left: ONLY SR Card
+      var srCard = document.createElement("article");
+      srCard.className = "active-role-card";
+      srCard.setAttribute("data-role-card", "SR");
+      srCard.innerHTML =
+        '<div class="active-role-head"><strong>SR WORKFORCE</strong><b>' + srAllocated.length + '</b></div>' +
+        '<div class="active-role-content">' +
+          '<small>ALLOCATED SR</small>' +
+          '<div class="active-role-pair">' +
+            '<div class="metric-card"><small>Prime SR</small><h3>' + allocType.prime + '</h3></div>' +
+            '<div class="metric-card"><small>Campaign SR</small><h3>' + allocType.campaign + '</h3></div>' +
+          '</div>' +
+          '<div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong>' + allocType.urban + '</strong> · Rural <strong>' + allocType.rural + '</strong> · Metro <strong>' + allocType.metro + '</strong></div>' +
+          '<div class="active-role-inline"><small>ACTIVE THIS PERIOD · ' + idSet.size + ' (' + retentionRatePct + '% Retention)</small><br>Prime <strong>' + activeType.prime.size + '</strong> · Campaign <strong>' + activeType.campaign.size + '</strong> · Urban <strong>' + activeType.urban.size + '</strong> · Rural <strong>' + activeType.rural.size + '</strong> · Metro <strong>' + activeType.metro.size + '</strong></div>' +
+          '<div class="active-role-attrition"><b data-attrition-count="SR">—</b><strong>SR ATTRITION</strong><div class="attrition-rate" data-attrition-rate="SR">Select a month</div></div>' +
+        '</div>';
+      layout.appendChild(srCard);
+
+      // Right: SR Retention & Dropout Analytical Note Board
+      var noteBoard = document.createElement("div");
+      noteBoard.id = "srRetentionNoteBoard";
+      noteBoard.className = "sr-note-board";
+      var insightMsg = "<strong>Analytical Insight:</strong> ";
+      if (topDropSp) {
+        insightMsg += "সবচেয়ে বেশি SR ইনঅ্যাক্টিভ/ড্রপআউট হয়েছে <b>" + escapeHtml_(topDropSp) + "</b> পয়েন্টে (" + topDropSpCnt + " জন)। ";
+      }
+      if (earlyChurnCount > 0) {
+        insightMsg += "জয়েনিংয়ের ৬০ দিনের ভেতর কাজ ছেড়েছে/ইনঅ্যাক্টিভ <b>" + earlyChurnCount + "</b> জন SR। ";
+      }
+      insightMsg += riskRows.length
+        ? ("বর্তমানে <b>" + riskRows.length + "</b> জন At-Risk SR-এর শেষ ৭+ দিন অর্ডার নেই — দ্রুত ফলো-আপ প্রয়োজন।")
+        : "সব অ্যাক্টিভ SR নিয়মিত অর্ডার দিচ্ছেন।";
+
+      noteBoard.innerHTML =
+        '<div class="sr-note-head">' +
+          '<h4><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> SR Retention &amp; Dropout Note (চলে যাওয়া ও ঝুঁকিতে থাকা SR)</h4>' +
+          '<div class="sr-note-pills">' +
+            '<button type="button" class="sr-note-pill ' + (thisMonthDropRows.length >= lastMonthDropRows.length ? "active" : "") + '" onclick="switchSrRetentionTab_(\'this\', this)">এই মাস (' + thisMonthDropRows.length + ')</button>' +
+            '<button type="button" class="sr-note-pill ' + (thisMonthDropRows.length < lastMonthDropRows.length ? "active" : "") + '" onclick="switchSrRetentionTab_(\'last\', this)">গত মাস (' + lastMonthDropRows.length + ')</button>' +
+            '<button type="button" class="sr-note-pill" onclick="switchSrRetentionTab_(\'risk\', this)">At-Risk 7d+ (' + riskRows.length + ')</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sr-insight-kpis">' +
+          '<div class="sr-insight-kpi warn"><small>চলে গেছে / ইনঅ্যাক্টিভ</small><strong>' + thisMonthDropRows.length + ' SRs</strong><span>গত মাসে: ' + lastMonthDropRows.length + ' জন</span></div>' +
+          '<div class="sr-insight-kpi"><small>Avg Tenure (গড় স্থায়িত্ব)</small><strong>' + escapeHtml_(formatTenureShort_(avgTenureDays)) + '</strong><span>Joining Date অনুযায়ী গড়</span></div>' +
+          '<div class="sr-insight-kpi"><small>New Joiners (' + escapeHtml_(thisMonthPrefix) + ')</small><strong>' + newJoinersCount + ' SRs</strong><span>নতুন জয়েনিং SR</span></div>' +
+          '<div class="sr-insight-kpi warn"><small>At-Risk (৭+ দিন অর্ডার নেই)</small><strong>' + riskRows.length + ' SRs</strong><span>' + escapeHtml_(topDropSp ? ("টপ ড্রপ: " + topDropSp + " (" + topDropSpCnt + ")") : "ফলো-আপ প্রয়োজন") + '</span></div>' +
+        '</div>' +
+        '<div class="sr-note-table-wrap">' +
+          '<table class="sr-note-table">' +
+            '<thead><tr><th>SR ID &amp; Name</th><th>Sales Point</th><th>Joining Date</th><th>Last Working Day</th><th>Tenure</th><th>Note / Status</th></tr></thead>' +
+            '<tbody id="srRetentionTableBody"></tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="sr-note-tip">' + insightMsg + '</div>';
+
+      layout.appendChild(noteBoard);
+      grid.appendChild(layout);
+
+      var defaultMode = thisMonthDropRows.length >= lastMonthDropRows.length ? "this" : "last";
+      switchSrRetentionTab_(defaultMode, noteBoard.querySelector(".sr-note-pill.active"));
     }
 
     function renderDynamicSupSummaryCards_(filteredList) {
@@ -5355,7 +5713,7 @@
     }
 
     function renderActiveAttritionComparison(year, month, selectedCampaign, allActivityDates) {
-      var roleKeys = getMasterRoleGroups_().allStaffRoles;
+      var roleKeys = Array.from(new Set(["SR"].concat(getMasterRoleGroups_().allStaffRoles || [])));
       var getCountNode = function(r) { return document.querySelector('[data-attrition-count="' + r + '"]'); };
       var getRateNode = function(r) { return document.querySelector('[data-attrition-rate="' + r + '"]'); };
       if (allActivityDates || !Number.isFinite(year) || !Number.isFinite(month)) {
@@ -5383,8 +5741,10 @@
       roleKeys.forEach(function(r) { periodSets[r] = {}; checkpointSets[r] = {}; });
 
       (adminDataCache.activeEmployeeList || []).forEach(function(row) {
-        var role = String(row.designation || "").trim().toUpperCase();
-        if (!periodSets[role]) return;
+        var rawRole = String(row.designation || "").trim().toUpperCase();
+        var role = isFieldRole_(rawRole) ? "SR" : rawRole;
+        if (!periodSets[role]) periodSets[role] = {};
+        if (!checkpointSets[role]) checkpointSets[role] = {};
         var uniqueCode = String(row.uniqueCode || "").trim().toLowerCase();
         var loginID = String(row.loginID || "").trim().toLowerCase();
         if (!uniqueCode || !loginID) return;
@@ -5478,7 +5838,7 @@
         var periodTotal = Object.keys(periodParticipants).length;
         var checkpointTotal = Object.keys(checkpointParticipants).length;
         var attrition = Math.max(0, periodTotal - checkpointTotal);
-        data.push({ label: label, attrition: attrition, rate: periodTotal ? (attrition / periodTotal) * 100 : 0 });
+        data.push({ label: label, attrition: attrition, totalActive: periodTotal, checkpointActive: checkpointTotal, rate: periodTotal ? (attrition / periodTotal) * 100 : 0 });
       }
       var lastDataMonth = throughMonth >= 0 ? monthNames[throughMonth] : "No activity";
       document.getElementById("activeAttritionPeriodLabel").textContent = "Year: " + yearValue + " | Monthly attrition (active in month − active on last day) | Through " + lastDataMonth;
@@ -5523,6 +5883,7 @@
         ctx.fillText(String(tick * 25) + "%", right + 8, y);
       }
       if (!data.length) {
+        canvas._attritionHoverRegions = [];
         ctx.textAlign = "center"; ctx.fillStyle = textColor; ctx.font = "bold 14px Arial, sans-serif";
         ctx.fillText("No yearly activity periods are available.", width / 2, height / 2);
         return;
@@ -5531,11 +5892,17 @@
       var groupWidth = (right - left) / data.length;
       var barWidth = Math.min(30, groupWidth * 0.42);
       var linePoints = [];
+      var hoverRegions = [];
       data.forEach(function(item, index) {
         var center = left + groupWidth * (index + 0.5);
-      ctx.textAlign = "center"; ctx.font = "bold 10px Arial, sans-serif"; ctx.fillStyle = axisColor;
+        ctx.textAlign = "center"; ctx.font = "bold 10px Arial, sans-serif"; ctx.fillStyle = axisColor;
         ctx.fillText(item.label || item.role, center, bottom + 17);
         if (item.attrition === null || item.rate === null) return;
+        hoverRegions.push({
+          x1: left + groupWidth * index,
+          x2: left + groupWidth * (index + 1),
+          item: item
+        });
         var barHeight = item.attrition / maxPeople * plotHeight;
         var barX = center - barWidth / 2;
         var barGradient = ctx.createLinearGradient(0, bottom - barHeight, 0, bottom);
@@ -5548,6 +5915,25 @@
         ctx.shadowBlur = 0;
         linePoints.push({ x: center, y: bottom - (Math.min(100, item.rate) / 100) * plotHeight, rate: item.rate, countCenterY: item.attrition ? bottom - barHeight / 2 : bottom - 10, barTop: bottom - barHeight, hasBar: item.attrition > 0 });
       });
+      canvas._attritionHoverRegions = hoverRegions;
+      canvas.style.cursor = "pointer";
+      if (!canvas._hoverBound) {
+        canvas._hoverBound = true;
+        canvas.addEventListener("mousemove", function(ev) {
+          var rect = canvas.getBoundingClientRect();
+          var mx = ev.clientX - rect.left;
+          var hit = (canvas._attritionHoverRegions || []).find(function(r) { return mx >= r.x1 && mx <= r.x2; });
+          if (!hit) { hideChartTooltip_(); return; }
+          var it = hit.item;
+          showChartTooltip_(ev, (it.label || "Month") + " Attrition", [
+            ["Month Active Staff", String(it.totalActive || 0)],
+            ["Active on Cutoff Day", String(it.checkpointActive || 0)],
+            ["Dropped / Attrition", String(it.attrition || 0)],
+            ["Attrition Rate", Math.round(it.rate || 0) + "%"]
+          ]);
+        });
+        canvas.addEventListener("mouseleave", hideChartTooltip_);
+      }
       ctx.beginPath();
       linePoints.forEach(function(point, index) { if (index === 0) ctx.moveTo(point.x, point.y); else ctx.lineTo(point.x, point.y); });
       ctx.strokeStyle = attritionColor; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.stroke();
@@ -5649,7 +6035,22 @@
           b.amount += Number(d.lineTotal || 0);
         });
 
-        drawBaSubmissionPie_(orderedSkusAll.size, totalSkusAll.size);
+        var totalSkuAmount = Object.keys(brandMap).reduce(function(s, k) { return s + (brandMap[k].amount || 0); }, 0);
+        var brandCount = Object.keys(brandMap).length;
+        drawBaSubmissionPie_(orderedSkusAll.size, totalSkusAll.size, {
+          centerLabel: "AVG / BRAND",
+          centerValue: formatTaka_(brandCount ? Math.round(totalSkuAmount / brandCount) : 0),
+          centerTotal: orderedSkusAll.size + " / " + totalSkusAll.size + " SKUs",
+          tipTitle: "SKU & Brand Summary",
+          tipRows: [
+            ["Total SKUs", String(totalSkusAll.size)],
+            ["Ordered SKUs", String(orderedSkusAll.size)],
+            ["Unordered SKUs", String(Math.max(0, totalSkusAll.size - orderedSkusAll.size))],
+            ["Active Brands", String(brandCount)],
+            ["Total SKU Sales", formatTaka_(totalSkuAmount)],
+            ["Avg / Brand", formatTaka_(brandCount ? Math.round(totalSkuAmount / brandCount) : 0)]
+          ]
+        });
 
         barContainer.innerHTML = "";
         barContainer.style.height = "210px";
@@ -5667,7 +6068,18 @@
         var maxBrandSkus = Math.max.apply(null, brandRows.map(function(r) { return r.total; })) || 1;
         brandRows.forEach(function(row) {
           var barItem = document.createElement("div"); barItem.className = "bar-item";
-          barItem.title = row.name + ": " + row.ordered + "/" + row.total + " SKUs ordered · " + row.orders + " Orders · " + row.totalPcs + " Pcs · " + formatTaka_(row.amount);
+          barItem.style.cursor = "pointer";
+          barItem.onmousemove = function(ev) {
+            showChartTooltip_(ev, row.name + " (Brand)", [
+              ["Total SKUs", String(row.total)],
+              ["Ordered SKUs", String(row.ordered)],
+              ["Total Orders", String(row.orders)],
+              ["Total Quantity", row.totalPcs + " Pcs"],
+              ["Order Value", formatTaka_(row.amount)],
+              ["Avg / Order", formatTaka_(row.orders ? Math.round(row.amount / row.orders) : 0)]
+            ]);
+          };
+          barItem.onmouseleave = hideChartTooltip_;
           var value = document.createElement("div"); value.className = "bar-value";
           value.innerHTML = row.ordered + "/" + row.total + "<br><span style='font-size:10px;opacity:.85;'>" + row.orders + " Ord</span>";
           var column = document.createElement("div"); column.className = "bar-column";
@@ -5682,7 +6094,7 @@
             stack.appendChild(remSeg); stack.appendChild(ordSeg);
           }
           column.appendChild(stack);
-          var label = document.createElement("div"); label.className = "bar-label"; label.textContent = row.name; label.title = row.name;
+          var label = document.createElement("div"); label.className = "bar-label"; label.textContent = row.name;
           barItem.appendChild(value); barItem.appendChild(column); barItem.appendChild(label); barContainer.appendChild(barItem);
         });
         return;
@@ -5692,12 +6104,9 @@
       var supLabel = effLabels.supBaseLabel;
       var fieldLabel = effLabels.fieldBaseLabel;
       var designationKeys = isSupCacReport ? rolesInfo.supRoles : [fieldLabel];
-      if (pieLegendEl) {
-        pieLegendEl.innerHTML = '<span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Active <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b></span>';
-      }
       document.getElementById("designationChartTitle").innerText = isSupCacReport
         ? (supLabel + "-wise Target vs Achievement (%)")
-        : ("Active " + fieldLabel + " / Total " + fieldLabel);
+        : "Total Target vs AVG";
       document.getElementById("salesChartTitle").innerText = isSupCacReport
         ? ("Sales Point-wise " + supLabel + " Logins (Submitted / Total)")
         : ("Sales Point-wise " + fieldLabel + " Submissions");
@@ -5710,23 +6119,46 @@
       designationWrap.style.display = isSupCacReport ? "block" : "none";
       pieWrap.style.display = isSupCacReport ? "none" : "grid";
       document.getElementById("pieSubmissionSummary").style.display = isSupCacReport ? "none" : "block";
+      var selectedSalesPoint = document.getElementById("adminSalesPointFilter").value.trim().toLowerCase();
+      var scope = getAdminDateScope_();
       if (isSupCacReport) {
         renderTsoTargetBarChart_();
       } else {
         var submittedIds = new Set();
+        var activeDaysSet = new Set();
         filteredList.forEach(function(row, index) {
           var r = String(row.designation || "").trim().toUpperCase();
           if (!isFieldRole_(r)) return;
           var identity = String(row.loginID || row.uniqueID || ("record-" + index)).trim().toLowerCase();
           if (identity) submittedIds.add(identity);
+          if (row.dateOnly) activeDaysSet.add(row.dateOnly);
         });
         var rosterTotal = rolesInfo.fieldRoles.reduce(function(s, fr) { return s + Number(designationTotals[fr] || 0); }, 0);
         if (!rosterTotal) rosterTotal = Number(designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
-        drawBaSubmissionPie_(submittedIds.size, Math.max(rosterTotal, submittedIds.size));
+        var tgTop = getTargetStatsForFilter_(selectedSalesPoint, filteredList);
+        var avgLabel = scope.dateOnly ? "AVG / SR" : "DAILY AVG";
+        var denom = scope.dateOnly ? Math.max(1, submittedIds.size) : Math.max(1, activeDaysSet.size);
+        var avgAmount = Math.round((tgTop.totalAchieved || 0) / denom);
+        if (pieLegendEl) {
+          pieLegendEl.innerHTML = '<span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Achieved <b id="pieSubmittedLegend">৳0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Target <b id="pieRemainingLegend">৳0</b></span>';
+        }
+        drawBaSubmissionPie_(tgTop.totalAchieved, tgTop.totalTarget, {
+          centerLabel: avgLabel,
+          centerValue: formatTaka_(avgAmount),
+          centerTotal: "Tot: " + formatTaka_(tgTop.totalTarget),
+          legendSubmitted: formatTaka_(tgTop.totalAchieved),
+          legendRemaining: formatTaka_(tgTop.totalTarget),
+          tipTitle: "Total Target vs AVG (" + tgTop.label + ")",
+          tipRows: [
+            ["Total Target", formatTaka_(tgTop.totalTarget)],
+            ["Total Achieved", formatTaka_(tgTop.totalAchieved)],
+            ["Remaining", formatTaka_(Math.max(0, tgTop.totalTarget - tgTop.totalAchieved))],
+            [scope.dateOnly ? "Avg / Active SR" : "Daily Avg Sales", formatTaka_(avgAmount)],
+            ["Avg / Order", formatTaka_(filteredList.length ? Math.round(tgTop.totalAchieved / filteredList.length) : 0)],
+            ["Active SRs", submittedIds.size + " / " + Math.max(rosterTotal, submittedIds.size)]
+          ]
+        });
       }
-
-      var selectedSalesPoint = document.getElementById("adminSalesPointFilter").value.trim().toLowerCase();
-      var scope = getAdminDateScope_();
       var targetField = scope.mode === "daily" ? "dailyTarget" : "monthlyTarget";
       var roster = adminDataCache.staffRosterBySalesPoint || [];
       var pointMap = {};
@@ -5777,11 +6209,11 @@
           var ach = Math.round(point.achievedAmt);
           var tg = Math.round(point.targetAmt);
           var maxBar = Math.max(tg, ach);
-          return { name: point.name, submitted: ach, total: maxBar, target: tg, remaining: Math.max(0, tg - ach), isMoney: true };
+          return { name: point.name, submitted: ach, total: maxBar, target: tg, remaining: Math.max(0, tg - ach), activeSr: point.submittedIDs.size, rosterSr: point.rosterIDs.size, isMoney: true };
         }
         var submitted = point.submittedIDs.size;
         var total = Math.max(point.rosterIDs.size, submitted);
-        return { name: point.name, submitted: submitted, total: total, target: total, remaining: Math.max(0, total - submitted), isMoney: false };
+        return { name: point.name, submitted: submitted, total: total, target: total, remaining: Math.max(0, total - submitted), activeSr: submitted, rosterSr: total, isMoney: false };
       }).sort(function(a, b) { return a.name.localeCompare(b.name); });
       if (!pointRows.length) {
         var empty = document.createElement("div"); empty.textContent = isSupCacReport ? ("No " + supLabel + " roster found for this filter.") : ("No " + fieldLabel + " roster found for this filter.");
@@ -5790,10 +6222,29 @@
       var maxTotal = Math.max.apply(null, pointRows.map(function(row) { return row.total; })) || 1;
       pointRows.forEach(function(row) {
         var barItem = document.createElement("div"); barItem.className = "bar-item";
+        barItem.style.cursor = "pointer";
         var pct = row.target > 0 ? Math.round((row.submitted / row.target) * 100) : 0;
-        barItem.title = row.isMoney
-          ? (row.name + ": Achieved " + formatTaka_(row.submitted) + " / Target " + formatTaka_(row.target) + " (" + pct + "%)")
-          : (row.name + ": " + row.submitted + " active, " + row.remaining + " remaining, " + row.total + " total");
+        barItem.onmousemove = function(ev) {
+          if (row.isMoney) {
+            var avgPerSr = row.activeSr > 0 ? Math.round(row.submitted / row.activeSr) : 0;
+            showChartTooltip_(ev, row.name + " Sales Point", [
+              ["Total Target", formatTaka_(row.target)],
+              ["Total Achieved", formatTaka_(row.submitted)],
+              ["Remaining Target", formatTaka_(row.remaining)],
+              ["Avg / Active SR", formatTaka_(avgPerSr)],
+              ["Active SRs", row.activeSr + " / " + Math.max(row.rosterSr, row.activeSr)],
+              ["Achievement", pct + "%"]
+            ]);
+          } else {
+            showChartTooltip_(ev, row.name + " Sales Point", [
+              ["Total Roster", String(row.total)],
+              ["Active / Submitted", String(row.submitted)],
+              ["Remaining", String(row.remaining)],
+              ["Coverage", pct + "%"]
+            ]);
+          }
+        };
+        barItem.onmouseleave = hideChartTooltip_;
         var value = document.createElement("div"); value.className = "bar-value";
         value.textContent = row.isMoney ? (pct + "%") : (row.submitted + " / " + row.total);
         var column = document.createElement("div"); column.className = "bar-column";
@@ -5808,7 +6259,7 @@
           stack.appendChild(remainingSegment); stack.appendChild(submittedSegment);
         }
         column.appendChild(stack);
-        var label = document.createElement("div"); label.className = "bar-label"; label.textContent = row.name; label.title = row.name;
+        var label = document.createElement("div"); label.className = "bar-label"; label.textContent = row.name;
         barItem.appendChild(value); barItem.appendChild(column); barItem.appendChild(label); barContainer.appendChild(barItem);
       });
     }
@@ -5837,11 +6288,19 @@
         barItem.className = "bar-item";
         barItem.style.cssText = "cursor:pointer;min-width:68px;";
         barItem.onclick = function() { openStaffTargetModal_(row.rawLogin); };
-        barItem.title = row.loginID + (row.userName ? " (" + row.userName + ")" : "") +
-          " · " + (row.territory || row.salesPoint || row.area || "") +
-          " | Target: " + formatTaka_(row.targetAmt) +
-          " | Achieved: " + formatTaka_(row.achievedAmt) +
-          " | Ach: " + row.achPct + "% (Click for team details)";
+        barItem.onmousemove = function(ev) {
+          var avgPerSr = row.activeSRs > 0 ? Math.round(row.achievedAmt / row.activeSRs) : 0;
+          showChartTooltip_(ev, (row.userName || row.loginID) + " (" + row.role + ")", [
+            ["Area / Point", (row.area || "—") + " · " + (row.salesPoint || "—")],
+            ["Total Target", formatTaka_(row.targetAmt)],
+            ["Total Achieved", formatTaka_(row.achievedAmt)],
+            ["Remaining", formatTaka_(Math.max(0, row.targetAmt - row.achievedAmt))],
+            ["Avg / Active SR", formatTaka_(avgPerSr)],
+            ["SRs (Active/Tot)", (row.activeSRs || 0) + " / " + (row.totalSRs || 0)],
+            ["Retails / Orders", (row.retailsOrdered || 0) + " Retails · " + (row.totalOrders || 0) + " Ord"]
+          ]);
+        };
+        barItem.onmouseleave = hideChartTooltip_;
 
         var value = document.createElement("div");
         value.className = "bar-value";
@@ -5954,18 +6413,30 @@
       ctx.beginPath(); ctx.moveTo(35, base); ctx.lineTo(365, base); ctx.stroke();
     }
 
-    function drawBaSubmissionPie_(submitted, total) {
+    function drawBaSubmissionPie_(submitted, total, opts) {
       var donut = document.getElementById("pieCanvas");
+      if (!donut) return;
+      opts = opts || {};
       var submittedValue = Math.max(0, Number(submitted) || 0);
       var totalValue = Math.max(0, Number(total) || 0);
       var pending = Math.max(0, totalValue - submittedValue);
       var angle = totalValue ? Math.min(submittedValue, totalValue) / totalValue * 360 : 0;
       donut.style.setProperty("--submitted-angle", angle + "deg");
-      donut.setAttribute("aria-label", submittedValue + " submitted out of " + totalValue + " total BA");
-      document.getElementById("pieSubmittedCenter").textContent = submittedValue;
-      document.getElementById("pieTotalCenter").textContent = totalValue;
-      document.getElementById("pieSubmittedLegend").textContent = submittedValue;
-      document.getElementById("pieRemainingLegend").textContent = pending;
+      donut.setAttribute("aria-label", opts.tipTitle || (submittedValue + " out of " + totalValue));
+      var lblEl = document.getElementById("pieCenterLabel");
+      if (lblEl) lblEl.textContent = opts.centerLabel || "TOTAL / AVG";
+      var subEl = document.getElementById("pieSubmittedCenter");
+      if (subEl) subEl.textContent = opts.centerValue != null ? opts.centerValue : submittedValue;
+      var totEl = document.getElementById("pieTotalCenter");
+      if (totEl) totEl.textContent = opts.centerTotal != null ? opts.centerTotal : totalValue;
+      var legSubEl = document.getElementById("pieSubmittedLegend");
+      if (legSubEl) legSubEl.textContent = opts.legendSubmitted != null ? opts.legendSubmitted : submittedValue;
+      var legRemEl = document.getElementById("pieRemainingLegend");
+      if (legRemEl) legRemEl.textContent = opts.legendRemaining != null ? opts.legendRemaining : pending;
+      if (opts.tipRows) {
+        donut.onmousemove = function(ev) { showChartTooltip_(ev, opts.tipTitle || "Summary", opts.tipRows); };
+        donut.onmouseleave = hideChartTooltip_;
+      }
     }
 
     var latestSrSummaryExportRows_ = [];
@@ -7243,6 +7714,7 @@
       }).submitFieldDataWithCollage(currentUserID, currentSessionToken, currentUniqueID, formData, collageBase64, currentLatLong, currentSubmissionRequestId, currentAdminActingAs ? (sessionStorage.getItem("adminUserID") || "") : "", currentAdminActingAs ? (sessionStorage.getItem("adminSessionToken") || "") : "");
     }
   </script>
+  <div id="portalChartTooltip" role="tooltip"></div>
 </body>
 </html>
 
