@@ -1,2 +1,2 @@
 // Paste your NEW Google Apps Script Web App URL (ends with /exec) for the SR Portal here.
-window.PORTAL_API_URL = "PASTE_YOUR_NEW_SR_APPS_SCRIPT_EXEC_URL_HERE";
+window.PORTAL_API_URL = "https://script.google.com/macros/s/AKfycbwXB_xSZzfAVDgHF79NVq0thnq5wKt0H32IE77WHs5Py4CR4BtYzo-6p60X95HTQ3A/exec";

@@ -14,7 +14,11 @@
     (function() {
       if (window.google && window.google.script && window.google.script.run) return;
       function callServer(fn, args) {
-        return fetch(window.PORTAL_API_URL, {
+        var apiUrl = String(window.PORTAL_API_URL || "").trim();
+        if (!apiUrl || apiUrl.indexOf("PASTE_YOUR") >= 0 || !/^https?:\/\//i.test(apiUrl)) {
+          return Promise.reject(new Error("config.js-এ সঠিক Google Apps Script Web App (/exec) লিংক বসান।"));
+        }
+        return fetch(apiUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ fn: fn, args: args })
