@@ -1735,11 +1735,19 @@
       <div class="sr-grid-2">
         <div>
           <label>Field / SR Roles (কমা দিয়ে):</label>
-          <input type="text" id="cfgFieldRoles" placeholder="SR, BA">
+          <input type="text" id="cfgFieldRoles" placeholder="SR">
         </div>
         <div>
           <label>Supervisor Roles (কমা দিয়ে):</label>
-          <input type="text" id="cfgSupRoles" placeholder="SUP, TSO, CAC, ASM">
+          <input type="text" id="cfgSupRoles" placeholder="SUP, TSO, ASM">
+        </div>
+        <div>
+          <label>Tab 2 Name (Field Summary):</label>
+          <input type="text" id="cfgFieldDisplayLabel" placeholder="যেমন: SR Summary (খালি = অটো)">
+        </div>
+        <div>
+          <label>Tab 4 Name (Supervisor / TSO):</label>
+          <input type="text" id="cfgSupDisplayLabel" placeholder="যেমন: TSO / ASM (খালি = অটো)">
         </div>
         <div>
           <label>Collage / Shop Photos Drive Folder ID বা Link:</label>
@@ -1894,6 +1902,8 @@
       vaoLabel: "Brand / SKU",
       fieldRoles: ["SR"],
       supRoles: ["SUP", "TSO", "ASM", "RSM", "ZSM"],
+      fieldDisplayLabel: "",
+      supDisplayLabel: "",
       shopMode: true,
       collageFolderId: "",
       profileFolderId: "",
@@ -1926,54 +1936,83 @@
       var cache = adminDataCache || {};
       var fieldSet = [];
       var supSet = [];
-      var addRole = function(arr, val) {
+      var allStaffRoles = [];
+      var addUnique = function(arr, val) {
         var r = String(val || "").trim().toUpperCase();
-        if (r && r !== "ADMIN" && r !== "ADMIN AREA" && r !== "USER TYPE" && r !== "CAC" && arr.indexOf(r) < 0) arr.push(r);
+        if (!r || r === "ADMIN" || r === "ADMIN AREA" || r === "USER TYPE" || r === "CAC") return;
+        if (arr.indexOf(r) < 0) arr.push(r);
+      };
+      var classifyAndAdd = function(val) {
+        var r = String(val || "").trim().toUpperCase();
+        if (!r || r === "ADMIN" || r === "ADMIN AREA" || r === "USER TYPE" || r === "CAC") return;
+        if (isSupRole_(r)) addUnique(supSet, r);
+        else addUnique(fieldSet, r);
       };
       if (Array.isArray(cache.fieldRoleKeys) && cache.fieldRoleKeys.length) {
-        cache.fieldRoleKeys.forEach(function(r) { addRole(fieldSet, r); });
+        cache.fieldRoleKeys.forEach(classifyAndAdd);
       }
       if (Array.isArray(cache.supRoleKeys) && cache.supRoleKeys.length) {
-        cache.supRoleKeys.forEach(function(r) { addRole(supSet, r); });
+        cache.supRoleKeys.forEach(classifyAndAdd);
       }
       (cache.staffRosterBySalesPoint || []).forEach(function(p) {
-        var r = String(p.designation || "").trim().toUpperCase();
-        if (!r || r === "ADMIN" || r === "ADMIN AREA" || r === "CAC") return;
-        if (isSupRole_(r)) addRole(supSet, r);
-        else addRole(fieldSet, r);
+        classifyAndAdd(p.designation);
       });
       if (!fieldSet.length) fieldSet = ["SR"];
       if (!supSet.length) supSet = ["SUP", "TSO"];
+      fieldSet.concat(supSet).forEach(function(r) { addUnique(allStaffRoles, r); });
       return {
         fieldRoles: fieldSet,
         supRoles: supSet,
-        allStaffRoles: fieldSet.concat(supSet)
+        allStaffRoles: allStaffRoles
+      };
+    }
+
+    function getEffectiveRoleLabels_() {
+      var rolesInfo = getMasterRoleGroups_();
+      var autoFieldBase = rolesInfo.fieldRoles.join(" / ") || "SR";
+      var autoSupBase = rolesInfo.supRoles.join(" / ") || "TSO / ASM";
+      var customField = String((portalConfig && portalConfig.fieldDisplayLabel) || "").trim();
+      var customSup = String((portalConfig && portalConfig.supDisplayLabel) || "").trim();
+      var fieldTabLabel = customField || (autoFieldBase + " Summary");
+      var fieldBaseLabel = customField
+        ? (customField.replace(/\s*summary\s*$/i, "").trim() || customField)
+        : autoFieldBase;
+      var supTabLabel = customSup || autoSupBase;
+      var supBaseLabel = customSup
+        ? (customSup.replace(/\s*(summary|report)\s*$/i, "").trim() || customSup)
+        : autoSupBase;
+      return {
+        fieldTabLabel: fieldTabLabel,
+        fieldBaseLabel: fieldBaseLabel,
+        supTabLabel: supTabLabel,
+        supBaseLabel: supBaseLabel
       };
     }
 
     function populateActiveDesignationDropdown_() {
       var sel = document.getElementById("activeEmployeeDesignation");
-      if (!sel) return;
-      var prev = sel.value || "ALL";
-      var roles = getMasterRoleGroups_().allStaffRoles;
-      sel.innerHTML = "";
-      var allOpt = document.createElement("option");
-      allOpt.value = "ALL";
-      allOpt.textContent = "All (" + roles.join(" / ") + ")";
-      sel.appendChild(allOpt);
-      roles.forEach(function(r) {
-        var opt = document.createElement("option");
-        opt.value = r;
-        opt.textContent = r;
-        sel.appendChild(opt);
-      });
-      if (Array.from(sel.options).some(function(o) { return o.value === prev; })) sel.value = prev;
+      var rolesInfo = getMasterRoleGroups_();
+      var labels = getEffectiveRoleLabels_();
+      if (sel) {
+        var prev = sel.value || "ALL";
+        var roles = rolesInfo.allStaffRoles;
+        sel.innerHTML = "";
+        var allOpt = document.createElement("option");
+        allOpt.value = "ALL";
+        allOpt.textContent = "All (" + roles.join(" / ") + ")";
+        sel.appendChild(allOpt);
+        roles.forEach(function(r) {
+          var opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          sel.appendChild(opt);
+        });
+        if (Array.from(sel.options).some(function(o) { return o.value === prev; })) sel.value = prev;
+      }
       var supBtn = document.querySelector('.dashboard-sidebar button[data-report="SUP_CAC"]');
-      var supRoles = getMasterRoleGroups_().supRoles;
-      if (supBtn && supRoles.length) supBtn.textContent = supRoles.join(" / ");
+      if (supBtn) supBtn.textContent = labels.supTabLabel;
       var srBtn = document.querySelector('.dashboard-sidebar button[data-report="sales_point_wise"]');
-      var fieldRoles = getMasterRoleGroups_().fieldRoles;
-      if (srBtn && fieldRoles.length) srBtn.textContent = fieldRoles.join(" / ") + " Summary";
+      if (srBtn) srBtn.textContent = labels.fieldTabLabel;
     }
 
     function renderCustomFormFields_() {
@@ -2503,6 +2542,7 @@
       renderPhotoInputs_(portalConfig.photoCount, portalConfig.photoLabels);
       renderCustomFormFields_();
       renderShopSelector_();
+      populateActiveDesignationDropdown_();
     }
 
     function loadPortalAppearance() {
@@ -2576,8 +2616,10 @@
       document.getElementById("cfgAdminHeader").value = portalConfig.adminHeader || "SR Order & Sales Admin Dashboard";
       document.getElementById("cfgPhotoCount").value = String(portalConfig.photoCount || 1);
       document.getElementById("cfgPhotoLabels").value = (Array.isArray(portalConfig.photoLabels) ? portalConfig.photoLabels : []).join(", ");
-      document.getElementById("cfgFieldRoles").value = (Array.isArray(portalConfig.fieldRoles) ? portalConfig.fieldRoles : ["SR", "BA"]).join(", ");
-      document.getElementById("cfgSupRoles").value = (Array.isArray(portalConfig.supRoles) ? portalConfig.supRoles : ["SUP", "TSO", "CAC", "ASM"]).join(", ");
+      document.getElementById("cfgFieldRoles").value = (Array.isArray(portalConfig.fieldRoles) ? portalConfig.fieldRoles : ["SR"]).join(", ");
+      document.getElementById("cfgSupRoles").value = (Array.isArray(portalConfig.supRoles) ? portalConfig.supRoles : ["SUP", "TSO", "ASM"]).join(", ");
+      document.getElementById("cfgFieldDisplayLabel").value = portalConfig.fieldDisplayLabel || "";
+      document.getElementById("cfgSupDisplayLabel").value = portalConfig.supDisplayLabel || "";
       document.getElementById("cfgCollageFolderId").value = portalConfig.collageFolderId || "";
       document.getElementById("cfgProfileFolderId").value = portalConfig.profileFolderId || "";
       document.getElementById("cfgSaveStatus").textContent = "";
@@ -2595,17 +2637,19 @@
       var statusEl = document.getElementById("cfgSaveStatus");
       var saveBtn = document.getElementById("cfgSaveBtn");
       var updates = {
-        "Portal Title": document.getElementById("cfgPortalTitle").value.trim(),
-        "Brand Badge": document.getElementById("cfgBrandBadge").value.trim(),
-        "Login Header": document.getElementById("cfgLoginHeader").value.trim(),
-        "Form Header": document.getElementById("cfgFormHeader").value.trim(),
-        "Admin Header": document.getElementById("cfgAdminHeader").value.trim(),
-        "Photo Count": document.getElementById("cfgPhotoCount").value.trim(),
-        "Photo Labels": document.getElementById("cfgPhotoLabels").value.trim(),
-        "Field Roles": document.getElementById("cfgFieldRoles").value.trim(),
-        "Supervisor Roles": document.getElementById("cfgSupRoles").value.trim(),
-        "Collage Folder ID": document.getElementById("cfgCollageFolderId").value.trim(),
-        "Profile Folder ID": document.getElementById("cfgProfileFolderId").value.trim()
+        portalTitle: document.getElementById("cfgPortalTitle").value.trim(),
+        brandBadge: document.getElementById("cfgBrandBadge").value.trim(),
+        loginHeader: document.getElementById("cfgLoginHeader").value.trim(),
+        formHeader: document.getElementById("cfgFormHeader").value.trim(),
+        adminHeader: document.getElementById("cfgAdminHeader").value.trim(),
+        photoCount: document.getElementById("cfgPhotoCount").value.trim(),
+        photoLabels: document.getElementById("cfgPhotoLabels").value.trim(),
+        fieldRoles: document.getElementById("cfgFieldRoles").value.trim(),
+        supervisorRoles: document.getElementById("cfgSupRoles").value.trim(),
+        fieldDisplayLabel: document.getElementById("cfgFieldDisplayLabel").value.trim(),
+        supDisplayLabel: document.getElementById("cfgSupDisplayLabel").value.trim(),
+        collageFolderId: document.getElementById("cfgCollageFolderId").value.trim(),
+        profileFolderId: document.getElementById("cfgProfileFolderId").value.trim()
       };
       if (statusEl) statusEl.textContent = "Settings সেভ হচ্ছে...";
       if (saveBtn) saveBtn.disabled = true;
@@ -2619,6 +2663,10 @@
             obj.config = res.config;
             localStorage.setItem("portal_appearance_cache_sr_v1", JSON.stringify(obj));
           } catch (ignored) {}
+          if (adminDataCache && Array.isArray(adminDataCache.baList)) {
+            adminDataCache.portalConfig = res.config;
+            filterAdminTableData();
+          }
         }
         if (statusEl) statusEl.textContent = "✓ Settings সফলভাবে Google Sheet-এ সেভ হয়েছে।";
         setTimeout(closePortalSettingsModal_, 900);
@@ -4147,7 +4195,7 @@
         st.uniqueStaffVisited.forEach(function(v) { uniqueStaffAll.add(v); });
         qualified3Plus += Object.keys(st.visitCountByUser).filter(function(k) { return st.visitCountByUser[k] >= 3; }).length;
       });
-      var supLabel = supRoles.join(" / ");
+      var supLabel = getEffectiveRoleLabels_().supBaseLabel;
       supGroup.innerHTML =
         '<div class="metric-group-title">' + escapeHtml_(supLabel) + ' SUMMARY</div>' +
         '<div class="metric-card sup-summary-card"><small>' + escapeHtml_(supLabel) + ' Allocated</small><h3>' + totalAlloc + '</h3></div>' +
@@ -4806,8 +4854,9 @@
         return;
       }
 
-      var supLabel = rolesInfo.supRoles.join(" / ") || "SUP / TSO";
-      var fieldLabel = rolesInfo.fieldRoles.join(" / ") || "SR";
+      var effLabels = getEffectiveRoleLabels_();
+      var supLabel = effLabels.supBaseLabel;
+      var fieldLabel = effLabels.fieldBaseLabel;
       var designationKeys = isSupCacReport ? rolesInfo.supRoles : [fieldLabel];
       if (pieLegendEl) {
         pieLegendEl.innerHTML = '<span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Active <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b></span>';
