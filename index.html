@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <script src="config.js"></script>
+  <script src="config.js?v=sr3"></script>
   <script>
     // PWA bridge: provides google.script.run on top of fetch() so the existing code keeps working outside Apps Script.
     (function() {
@@ -268,10 +268,12 @@
       transition: width 0.5s ease;
     }
     .bar-value {
-      width: 35px;
-      text-align: right;
+      width: auto;
+      min-width: 40px;
+      text-align: center;
       color: #e5c158;
       font-weight: bold;
+      line-height: 1.15;
     }
     /* Dashboard readability and 3D charts */
     #adminSection { font-size: 15px; }
@@ -304,7 +306,7 @@
     .metric-card { box-sizing:border-box; min-width:0; min-height:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:5px 5px 7px; border:1px solid var(--theme-border,#5075b6); border-bottom:3px solid rgba(4,24,53,.72); border-radius:6px; background:var(--theme-tile,linear-gradient(145deg,#4775bd,#285397)); box-shadow:0 5px 0 rgba(4,24,53,.45),0 8px 13px rgba(0,0,0,.32),inset 0 1px 1px rgba(255,255,255,.2); text-align:center; transition:transform .16s ease,box-shadow .16s ease; }
     .metric-card:hover { transform:translateY(-2px); box-shadow:0 7px 0 rgba(4,24,53,.45),0 11px 16px rgba(0,0,0,.36),inset 0 1px 1px rgba(255,255,255,.22); }
     .metric-card.hidden { display:none !important; }
-    #statsSummary.sales-point-only-vao #statTotalBox, #statsSummary.sales-point-only-vao #statRemainingBox, #statsSummary.sales-point-only-vao #baCategoryCards { display:none !important; }
+    #statsSummary.sales-point-only-vao { grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)) !important; }
     /* Unified compact metric tile treatment across every dashboard. */
     .metric-card { border-radius:9px; }
     .summary-panel { border:1px solid var(--theme-border,#1e7490); border-radius:12px; padding:12px; background:rgba(8,24,36,.78); min-width:0; }
@@ -830,11 +832,11 @@
     #adminSection #supCacDashboardLayout.sales-point-mode #pieChartWrap { flex:1 1 auto; min-height:190px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieCanvas { width:160px !important; height:160px !important; }
     #adminSection #supCacDashboardLayout.sales-point-mode #pieSubmissionSummary { display:none !important; }
-    /* Daily Orders 2 Donuts (Shop Coverage + Target vs Ach) + Summary grid. */
+    /* Daily Orders 2 Compact Donuts (Shop Coverage + Target vs Ach) + Larger Order Summary grid. */
     #adminSection #dailySummarySections.daily-summary-grid {
       display:grid;
-      grid-template-columns:minmax(250px,0.85fr) minmax(250px,0.85fr) minmax(0,1.3fr);
-      gap:10px;
+      grid-template-columns:minmax(196px,0.52fr) minmax(196px,0.52fr) minmax(0,1.96fr);
+      gap:8px;
     }
     @media(max-width:1150px) {
       #adminSection #dailySummarySections.daily-summary-grid { grid-template-columns:1fr 1fr; }
@@ -845,40 +847,44 @@
     }
     #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) {
       display:grid !important;
-      grid-template-columns:minmax(0,1fr) minmax(132px,154px) !important;
-      grid-template-rows:auto auto minmax(160px,1fr) !important;
+      padding:8px 9px !important;
+      grid-template-columns:minmax(0,1fr) minmax(88px,106px) !important;
+      grid-template-rows:auto auto minmax(122px,1fr) !important;
       align-items:center !important;
-      column-gap:10px !important;
+      column-gap:7px !important;
     }
     #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > h3,
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .summary-subtitle { grid-column:1 / -1 !important; }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .summary-subtitle { grid-column:1 / -1 !important; margin-bottom:2px !important; }
     #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut {
       grid-column:1 !important;
       grid-row:3 !important;
-      width:152px !important;
-      height:152px !important;
-      margin:4px auto !important;
+      width:114px !important;
+      height:114px !important;
+      margin:2px auto !important;
       justify-self:center !important;
     }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut:before { inset:11px !important; }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut strong { font-size:19px !important; margin-top:1px !important; }
     #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split {
       grid-column:2 !important;
       grid-row:3 !important;
       display:grid !important;
       grid-template-columns:minmax(0,1fr) !important;
       align-content:center !important;
-      gap:10px !important;
+      gap:6px !important;
       border-top:0 !important;
       padding-top:0 !important;
     }
     #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card {
       box-sizing:border-box !important;
-      min-height:60px !important;
-      padding:8px 10px !important;
+      min-height:42px !important;
+      padding:4px 6px !important;
     }
-    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card h3 { font-size:17px !important; }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card small { font-size:9.5px !important; }
+    #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split > .metric-card h3 { font-size:13.5px !important; margin-top:2px !important; }
     @media(max-width:550px) {
       #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) { grid-template-columns:1fr !important; }
-      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut { width:146px !important; height:146px !important; }
+      #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-donut { width:126px !important; height:126px !important; }
       #adminSection #dailySummarySections > .summary-panel:is([aria-label="BA Submission Summary"],[aria-label="Target Achievement Summary"]) > .submission-split { grid-column:1 !important; grid-row:4 !important; grid-template-columns:1fr 1fr !important; }
     }
     /* Auto-adjusting responsive layout: PC (>1100px), Tablet (769-1100px), Mobile (<=768px) */
@@ -1859,9 +1865,62 @@
 
     function isFieldRole_(role) {
       var r = String(role || "").trim().toUpperCase();
-      if (!r || r === "ADMIN" || r === "ADMIN AREA" || isSupRole_(r)) return false;
-      var list = (portalConfig && Array.isArray(portalConfig.fieldRoles) && portalConfig.fieldRoles.length) ? portalConfig.fieldRoles : ["SR", "BA"];
-      return list.indexOf(r) >= 0 || r === "SR" || r === "BA";
+      if (!r || r === "USER TYPE" || r === "ADMIN" || r === "ADMIN AREA" || isSupRole_(r)) return false;
+      return true;
+    }
+
+    function getMasterRoleGroups_() {
+      var cache = adminDataCache || {};
+      var fieldSet = [];
+      var supSet = [];
+      var addRole = function(arr, val) {
+        var r = String(val || "").trim().toUpperCase();
+        if (r && r !== "ADMIN" && r !== "ADMIN AREA" && r !== "USER TYPE" && arr.indexOf(r) < 0) arr.push(r);
+      };
+      if (Array.isArray(cache.fieldRoleKeys) && cache.fieldRoleKeys.length) {
+        cache.fieldRoleKeys.forEach(function(r) { addRole(fieldSet, r); });
+      }
+      if (Array.isArray(cache.supRoleKeys) && cache.supRoleKeys.length) {
+        cache.supRoleKeys.forEach(function(r) { addRole(supSet, r); });
+      }
+      (cache.staffRosterBySalesPoint || []).forEach(function(p) {
+        var r = String(p.designation || "").trim().toUpperCase();
+        if (!r || r === "ADMIN" || r === "ADMIN AREA") return;
+        if (isSupRole_(r)) addRole(supSet, r);
+        else addRole(fieldSet, r);
+      });
+      if (!fieldSet.length) fieldSet = ["SR"];
+      if (!supSet.length) supSet = ["SUP", "TSO"];
+      return {
+        fieldRoles: fieldSet,
+        supRoles: supSet,
+        allStaffRoles: fieldSet.concat(supSet)
+      };
+    }
+
+    function populateActiveDesignationDropdown_() {
+      var sel = document.getElementById("activeEmployeeDesignation");
+      if (!sel) return;
+      var prev = sel.value || "ALL";
+      var roles = getMasterRoleGroups_().allStaffRoles;
+      sel.innerHTML = "";
+      var allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "All (" + roles.join(" / ") + ")";
+      sel.appendChild(allOpt);
+      roles.forEach(function(r) {
+        var opt = document.createElement("option");
+        opt.value = r;
+        opt.textContent = r;
+        sel.appendChild(opt);
+      });
+      if (Array.from(sel.options).some(function(o) { return o.value === prev; })) sel.value = prev;
+      var supBtn = document.querySelector('.dashboard-sidebar button[data-report="SUP_CAC"]');
+      var supRoles = getMasterRoleGroups_().supRoles;
+      if (supBtn && supRoles.length) supBtn.textContent = supRoles.join(" / ");
+      var srBtn = document.querySelector('.dashboard-sidebar button[data-report="sales_point_wise"]');
+      var fieldRoles = getMasterRoleGroups_().fieldRoles;
+      if (srBtn && fieldRoles.length) srBtn.textContent = fieldRoles.join(" / ") + " Summary";
     }
 
     function renderCustomFormFields_() {
@@ -3284,6 +3343,7 @@
         spSelect.appendChild(opt);
       });
       if (Array.from(spSelect.options).some(function(o) { return o.value === previousSp; })) spSelect.value = previousSp;
+      populateActiveDesignationDropdown_();
 
       filterAdminTableData();
     }
@@ -3701,55 +3761,145 @@
     }
 
     function updateActiveRoleCards_(selectedCampaign, startDate, endDate, allActivityDates) {
-      var campaignKey=String(selectedCampaign || "").trim().toLowerCase();
-      var roster=adminDataCache.staffRosterBySalesPoint || [];
-      var allocated={BA:[],SUP:[],CAC:[]};
+      var roles = getMasterRoleGroups_().allStaffRoles;
+      var roster = adminDataCache.staffRosterBySalesPoint || [];
+      var allocated = {};
+      var active = {};
+      roles.forEach(function(r) { allocated[r] = []; active[r] = []; });
+
       roster.forEach(function(person) {
-        var rawRole=String(person.designation || "").trim().toUpperCase();
-        var role=person.roleBucket || (isSupRole_(rawRole) ? (rawRole === "CAC" ? "CAC" : "SUP") : (isFieldRole_(rawRole) ? "BA" : rawRole));
-        var campaign=String(person.campaignName || "").trim().toLowerCase();
-        if (allocated[role] && (!campaignKey || campaign===campaignKey)) allocated[role].push(person);
+        var r = String(person.designation || "").trim().toUpperCase();
+        if (!allocated[r]) allocated[r] = [];
+        allocated[r].push(person);
       });
-      var active={BA:[],SUP:[],CAC:[]};
       (adminDataCache.activeEmployeeList || []).forEach(function(row) {
-        var rawRole=String(row.designation || "").trim().toUpperCase();
-        var role=isSupRole_(rawRole) ? (rawRole === "CAC" ? "CAC" : "SUP") : (isFieldRole_(rawRole) ? "BA" : rawRole);
-        if (!active[role]) return;
-        var details=Array.isArray(row.activityDetails)?row.activityDetails:(row.activityDates||[]).map(function(dateOnly){return {dateOnly:dateOnly,campaignName:""};});
-        var matched=details.filter(function(detail){var cm=!campaignKey||String(detail.campaignName||"").trim().toLowerCase()===campaignKey;var dm=allActivityDates||(detail.dateOnly>=startDate&&detail.dateOnly<=endDate);return cm&&dm;});
-        if (matched.length) active[role].push(Object.assign({},row,{_matchedDetails:matched}));
+        var r = String(row.designation || "").trim().toUpperCase();
+        if (!active[r]) active[r] = [];
+        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly }; });
+        var matched = details.filter(function(detail) {
+          return allActivityDates || (detail.dateOnly >= startDate && detail.dateOnly <= endDate);
+        });
+        if (matched.length) active[r].push(Object.assign({}, row, { _matchedDetails: matched }));
       });
-      ["BA","SUP","CAC"].forEach(function(role) {
-        var allocatedRows=allocated[role], activeRows=active[role];
-        var idSet=new Set(); activeRows.forEach(function(row){var id=String(row.loginID||row.uniqueCode||"").trim().toLowerCase();if(id)idSet.add(id);});
-        var count=allocatedRows.length;
-        document.getElementById("activeAlloc"+role).textContent=count;
-        if (role === "CAC") { document.getElementById("activeThisPeriodCAC").textContent=idSet.size; return; }
-        var allocType={prime:0,campaign:0,urban:0,rural:0,metro:0};
-        allocatedRows.forEach(function(row){var type=String(row.baType||"").trim().toLowerCase();var cat=String(row.baCategory||"").trim().toLowerCase();if(type==="prime")allocType.prime++;if(type==="campaign")allocType.campaign++;if(cat==="urban")allocType.urban++;if(cat==="rural"||cat==="rular")allocType.rural++;if(cat==="metro")allocType.metro++;});
-        var activeType={prime:new Set(),campaign:new Set(),urban:new Set(),rural:new Set(),metro:new Set()};
-        activeRows.forEach(function(row){var id=String(row.loginID||row.uniqueCode||"").trim().toLowerCase();if(!id)return;var type=String(row.baType||"").trim().toLowerCase();var cat=String(row.baCategory||"").trim().toLowerCase();if(type==="prime")activeType.prime.add(id);if(type==="campaign")activeType.campaign.add(id);if(cat==="urban")activeType.urban.add(id);if(cat==="rural"||cat==="rular")activeType.rural.add(id);if(cat==="metro")activeType.metro.add(id);});
-        [["Prime",allocType.prime],["Campaign",allocType.campaign],["Urban",allocType.urban],["Rural",allocType.rural],["Metro",allocType.metro]].forEach(function(pair){var node=document.getElementById("allocated"+pair[0]+role);if(node)node.textContent=pair[1];});
-        document.getElementById("activeThisPeriod"+role).textContent=idSet.size;
-        ["Prime","Campaign","Urban","Rural","Metro"].forEach(function(label){var node=document.getElementById("active"+label+role);if(node)node.textContent=activeType[label.toLowerCase()].size;});
+
+      var grid = document.getElementById("activeEmployeeRoleCards");
+      if (!grid) return;
+      grid.innerHTML = "";
+      grid.style.gridTemplateColumns = "repeat(" + Math.max(1, Math.min(4, roles.length)) + ", minmax(0, 1fr))";
+
+      roles.forEach(function(role) {
+        var allocatedRows = allocated[role] || [];
+        var activeRows = active[role] || [];
+        var idSet = new Set();
+        activeRows.forEach(function(row) {
+          var id = String(row.loginID || row.uniqueCode || "").trim().toLowerCase();
+          if (id) idSet.add(id);
+        });
+        var allocType = { prime: 0, campaign: 0, urban: 0, rural: 0, metro: 0 };
+        allocatedRows.forEach(function(row) {
+          var type = String(row.baType || "").trim().toLowerCase();
+          var cat = String(row.baCategory || "").trim().toLowerCase();
+          if (type === "prime") allocType.prime++;
+          if (type === "campaign") allocType.campaign++;
+          if (cat === "urban") allocType.urban++;
+          if (cat === "rural" || cat === "rular") allocType.rural++;
+          if (cat === "metro") allocType.metro++;
+        });
+        var activeType = { prime: new Set(), campaign: new Set(), urban: new Set(), rural: new Set(), metro: new Set() };
+        activeRows.forEach(function(row) {
+          var id = String(row.loginID || row.uniqueCode || "").trim().toLowerCase();
+          if (!id) return;
+          var type = String(row.baType || "").trim().toLowerCase();
+          var cat = String(row.baCategory || "").trim().toLowerCase();
+          if (type === "prime") activeType.prime.add(id);
+          if (type === "campaign") activeType.campaign.add(id);
+          if (cat === "urban") activeType.urban.add(id);
+          if (cat === "rural" || cat === "rular") activeType.rural.add(id);
+          if (cat === "metro") activeType.metro.add(id);
+        });
+        var card = document.createElement("article");
+        card.className = "active-role-card";
+        card.setAttribute("data-role-card", role);
+        card.innerHTML =
+          '<div class="active-role-head"><strong>' + escapeHtml_(role) + '</strong><b>' + allocatedRows.length + '</b></div>' +
+          '<div class="active-role-content">' +
+            '<small>ALLOCATED ' + escapeHtml_(role) + '</small>' +
+            '<div class="active-role-pair">' +
+              '<div class="metric-card"><small>Prime ' + escapeHtml_(role) + '</small><h3>' + allocType.prime + '</h3></div>' +
+              '<div class="metric-card"><small>Campaign ' + escapeHtml_(role) + '</small><h3>' + allocType.campaign + '</h3></div>' +
+            '</div>' +
+            '<div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong>' + allocType.urban + '</strong> · Rural <strong>' + allocType.rural + '</strong> · Metro <strong>' + allocType.metro + '</strong></div>' +
+            '<div class="active-role-inline"><small>ACTIVE THIS PERIOD · ' + idSet.size + '</small><br>Prime <strong>' + activeType.prime.size + '</strong> · Campaign <strong>' + activeType.campaign.size + '</strong> · Urban <strong>' + activeType.urban.size + '</strong> · Rural <strong>' + activeType.rural.size + '</strong> · Metro <strong>' + activeType.metro.size + '</strong></div>' +
+            '<div class="active-role-attrition"><b data-attrition-count="' + escapeHtml_(role) + '">—</b><strong>' + escapeHtml_(role) + ' ATTRITION</strong><div class="attrition-rate" data-attrition-rate="' + escapeHtml_(role) + '">Select a month</div></div>' +
+          '</div>';
+        grid.appendChild(card);
       });
     }
 
+    function renderDynamicSupSummaryCards_(filteredList) {
+      var supRoles = getMasterRoleGroups_().supRoles;
+      var designationTotals = adminDataCache.designationTotals || {};
+      var supGroup = document.getElementById("supSummaryGroup");
+      var cacGroup = document.getElementById("cacSummaryGroup");
+      if (!supGroup || !cacGroup) return;
+
+      var roleStats = {};
+      supRoles.forEach(function(role) {
+        roleStats[role] = { visits: 0, activeUsers: new Set(), uniqueStaffVisited: new Set(), visitCountByUser: {}, metroVisits: 0 };
+      });
+      (filteredList || []).forEach(function(row) {
+        var r = String(row.designation || "").trim().toUpperCase();
+        if (!roleStats[r]) roleStats[r] = { visits: 0, activeUsers: new Set(), uniqueStaffVisited: new Set(), visitCountByUser: {}, metroVisits: 0 };
+        var st = roleStats[r];
+        st.visits++;
+        var uId = String(row.loginID || row.uniqueID || row.userName || "").trim().toLowerCase();
+        var visitedStaff = String(row.vaoType || "").trim().toLowerCase();
+        if (uId) {
+          st.activeUsers.add(uId);
+          st.visitCountByUser[uId] = (st.visitCountByUser[uId] || 0) + 1;
+        }
+        if (visitedStaff) st.uniqueStaffVisited.add(visitedStaff);
+        if (String(row.baCategory || "").trim().toLowerCase() === "metro") st.metroVisits++;
+      });
+
+      var renderGroupInto = function(container, role, isSecondary) {
+        var st = roleStats[role] || { visits: 0, activeUsers: new Set(), uniqueStaffVisited: new Set(), visitCountByUser: {}, metroVisits: 0 };
+        var totalAlloc = Number(designationTotals[role] || 0);
+        var qualified3Plus = Object.keys(st.visitCountByUser).filter(function(k) { return st.visitCountByUser[k] >= 3; }).length;
+        var cardClass = isSecondary ? "cac-summary-card" : "sup-summary-card";
+        container.innerHTML =
+          '<div class="metric-group-title">' + escapeHtml_(role) + ' SUMMARY</div>' +
+          '<div class="metric-card ' + cardClass + '"><small>' + escapeHtml_(role) + ' Allocated</small><h3>' + totalAlloc + '</h3></div>' +
+          '<div class="metric-card ' + cardClass + '"><small>Active ' + escapeHtml_(role) + '</small><h3>' + st.activeUsers.size + '</h3></div>' +
+          '<div class="metric-card ' + cardClass + '"><small>' + escapeHtml_(role) + ' Visits (QTY)</small><h3>' + st.visits + '</h3></div>' +
+          '<div class="metric-card ' + cardClass + '"><small>Unique Staff Visits</small><h3>' + st.uniqueStaffVisited.size + '</h3></div>' +
+          (!isSecondary ? '<div class="metric-card ' + cardClass + '"><small>' + escapeHtml_(role) + ' 3+ Visits</small><h3>' + qualified3Plus + '</h3></div>' : '') +
+          (!isSecondary ? '<div class="metric-card ' + cardClass + '"><small>Metro Visits</small><h3>' + st.metroVisits + '</h3></div>' : '');
+      };
+
+      var primaryRole = supRoles[0] || "SUP";
+      renderGroupInto(supGroup, primaryRole, false);
+      if (supRoles.length > 1) {
+        var secondaryRole = supRoles[1];
+        renderGroupInto(cacGroup, secondaryRole, true);
+        // Append summary cards if there are 3+ supervisor roles in MasterData
+        for (var idx = 2; idx < supRoles.length; idx++) {
+          var rExtra = supRoles[idx];
+          var extraSt = roleStats[rExtra];
+          var extraCard = document.createElement("div");
+          extraCard.className = "metric-card cac-summary-card";
+          extraCard.innerHTML = '<small>' + escapeHtml_(rExtra) + ' Visits / Active</small><h3>' + extraSt.visits + ' / ' + extraSt.activeUsers.size + '</h3>';
+          cacGroup.appendChild(extraCard);
+        }
+        cacGroup.classList.remove("hidden");
+      } else {
+        cacGroup.innerHTML = "";
+        cacGroup.classList.add("hidden");
+      }
+    }
+
     function normalizeSupSummaryCards_() {
-      var group = document.getElementById("supSummaryGroup");
-      if (!group) return;
-      var seenLabels = Object.create(null);
-      Array.prototype.slice.call(group.querySelectorAll(".sup-summary-card")).forEach(function(card) {
-        var label = card.querySelector("small");
-        var key = label ? label.textContent.trim().toLowerCase().replace(/\s+/g, " ") : "";
-        if (key && seenLabels[key]) card.remove();
-        else if (key) seenLabels[key] = card;
-      });
-      ["supVisitQty","supQualifiedCount","supUniqueBaVisit","supMetroVisitQty","supPrimeCount","supCampaignCount"].forEach(function(id) {
-        var value = document.getElementById(id);
-        var card = value && value.closest(".sup-summary-card");
-        if (card && card.parentNode === group) group.appendChild(card);
-      });
+      // Replaced by renderDynamicSupSummaryCards_ driven by MasterData User Types.
     }
 
     function filterAdminTableData() {
@@ -3831,11 +3981,13 @@
       });
 
       document.getElementById("statTotal").innerText = counts.total;
+      var rolesInfo = getMasterRoleGroups_();
       var designationTotals = adminDataCache.designationTotals || {};
       var isSupCacForRemaining = selectedType === "SUP_CAC";
       var expectedPeople = isSupCacForRemaining
-        ? Number(designationTotals.SUP || 0) + Number(designationTotals.TSO || 0) + Number(designationTotals.CAC || 0) + Number(designationTotals.ASM || 0)
-        : Number(designationTotals.SR || designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
+        ? rolesInfo.supRoles.reduce(function(sum, r) { return sum + Number(designationTotals[r] || 0); }, 0)
+        : rolesInfo.fieldRoles.reduce(function(sum, r) { return sum + Number(designationTotals[r] || 0); }, 0);
+      if (!expectedPeople && !isSupCacForRemaining) expectedPeople = Number(designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
       var submittedPeople = new Set();
       filteredList.forEach(function(row) {
         var role = String(row.designation || "").trim().toUpperCase();
@@ -3848,10 +4000,6 @@
       document.getElementById("statsSummary").classList.toggle("sup-cac-view", isSupCacReport);
       document.getElementById("statsSummary").classList.toggle("sales-point-only-vao", selectedType === "sales_point_wise" || isSkuReport);
       document.getElementById("categoryStats").style.display = isSupCacReport ? "none" : "contents";
-      document.getElementById("supPrimeCard").classList.toggle("hidden", !isSupCacReport);
-      document.getElementById("supCampaignCard").classList.toggle("hidden", !isSupCacReport);
-      document.getElementById("supPrimeCount").textContent = counts.supPrimeSubmitted;
-      document.getElementById("supCampaignCount").textContent = counts.supCampaignSubmitted;
       document.getElementById("primeCampaignSubmittedCount").textContent = counts.totalCarton + " Ctn / " + counts.totalPcs + " Pcs";
       document.getElementById("urbanRuralSubmittedCount").textContent = formatTaka_(counts.totalAmount);
       var statTg = getTargetStatsForFilter_(selectedSP, filteredList);
@@ -3863,37 +4011,12 @@
       if (statTgPctEl) statTgPctEl.textContent = statTg.achPct + "%";
       updateDailyDashboardCards_(filteredList, counts);
       document.getElementById("statTotalBox").classList.toggle("hidden", isSupCacReport);
-      ["supSummaryGroup", "cacSummaryGroup"].forEach(function(id) {
-        document.getElementById(id).classList.toggle("hidden", !isSupCacReport);
-      });
-
-      var supVisitQty = 0, cacVisitQty = 0, supUniqueBaIDs = new Set(), cacUniqueBaIDs = new Set(), supVisitCountByUser = {};
-      filteredList.forEach(function(row) {
-        var designation = String(row.designation || "").trim().toUpperCase();
-        var staffId = String(row.vaoType || "").trim().toLowerCase();
-        if (designation === "SUP" || designation === "TSO" || designation === "ASM") {
-          supVisitQty++;
-          if (staffId) {
-            supUniqueBaIDs.add(staffId);
-            var supIdentity = String(row.loginID || row.uniqueID || row.userName || "").trim().toLowerCase();
-            if (supIdentity) supVisitCountByUser[supIdentity] = (supVisitCountByUser[supIdentity] || 0) + 1;
-          }
-        }
-        if (designation === "CAC") {
-          cacVisitQty++;
-          if (staffId) cacUniqueBaIDs.add(staffId);
-        }
-      });
-      var supQualifiedCount = Object.keys(supVisitCountByUser).filter(function(identity) { return supVisitCountByUser[identity] >= 3; }).length;
-      var supMetroVisitQty = filteredList.reduce(function(total, row) {
-        return total + ((String(row.designation || "").trim().toUpperCase() === "SUP") && String(row.baCategory || "").trim().toLowerCase() === "metro" ? 1 : 0);
-      }, 0);
-      document.getElementById("supQualifiedCount").innerText = supQualifiedCount;
-      document.getElementById("supVisitQty").innerText = supVisitQty;
-      document.getElementById("supUniqueBaVisit").innerText = supUniqueBaIDs.size;
-      document.getElementById("supMetroVisitQty").innerText = supMetroVisitQty;
-      document.getElementById("cacVisitQty").innerText = cacVisitQty;
-      document.getElementById("cacUniqueBaVisit").innerText = cacUniqueBaIDs.size;
+      document.getElementById("supSummaryGroup").classList.toggle("hidden", !isSupCacReport);
+      if (isSupCacReport) {
+        renderDynamicSupSummaryCards_(filteredList);
+      } else {
+        document.getElementById("cacSummaryGroup").classList.add("hidden");
+      }
 
       updateExcelDashboardCards(counts);
       updateVisualCharts(counts, filteredList);
@@ -4090,16 +4213,14 @@
     }
 
     function renderActiveAttritionComparison(year, month, selectedCampaign, allActivityDates) {
-      var roleKeys = ["BA", "SUP", "CAC"];
-      var cardIDs = {
-        BA: ["baAttritionCount", "baAttritionRate"],
-        SUP: ["supAttritionCount", "supAttritionRate"],
-        CAC: ["cacAttritionCount", "cacAttritionRate"]
-      };
+      var roleKeys = getMasterRoleGroups_().allStaffRoles;
+      var getCountNode = function(r) { return document.querySelector('[data-attrition-count="' + r + '"]'); };
+      var getRateNode = function(r) { return document.querySelector('[data-attrition-rate="' + r + '"]'); };
       if (allActivityDates || !Number.isFinite(year) || !Number.isFinite(month)) {
         roleKeys.forEach(function(role) {
-          document.getElementById(cardIDs[role][0]).textContent = "—";
-          document.getElementById(cardIDs[role][1]).textContent = "Select a month";
+          var cn = getCountNode(role), rn = getRateNode(role);
+          if (cn) cn.textContent = "—";
+          if (rn) rn.textContent = "Select a month";
         });
         if (Number.isFinite(year)) renderYearlyAttritionChart(year, selectedCampaign, null);
         else drawActiveAttritionComboChart_([]);
@@ -4109,23 +4230,24 @@
       var bounds = getActivityPeriodBounds_(year, month);
       if (!bounds.cutoff) {
         roleKeys.forEach(function(role) {
-          document.getElementById(cardIDs[role][0]).textContent = "—";
-          document.getElementById(cardIDs[role][1]).textContent = "Month has not started";
+          var cn = getCountNode(role), rn = getRateNode(role);
+          if (cn) cn.textContent = "—";
+          if (rn) rn.textContent = "Month has not started";
         });
         return;
       }
-      var periodSets = { BA: {}, SUP: {}, CAC: {} };
-      var checkpointSets = { BA: {}, SUP: {}, CAC: {} };
+      var periodSets = {};
+      var checkpointSets = {};
+      roleKeys.forEach(function(r) { periodSets[r] = {}; checkpointSets[r] = {}; });
 
       (adminDataCache.activeEmployeeList || []).forEach(function(row) {
-        var rawRole = String(row.designation || "").trim().toUpperCase();
-        var role = isFieldRole_(rawRole) ? "BA" : (isSupRole_(rawRole) ? (rawRole === "CAC" ? "CAC" : "SUP") : rawRole);
+        var role = String(row.designation || "").trim().toUpperCase();
         if (!periodSets[role]) return;
         var uniqueCode = String(row.uniqueCode || "").trim().toLowerCase();
         var loginID = String(row.loginID || "").trim().toLowerCase();
         if (!uniqueCode || !loginID) return;
         var identity = uniqueCode + "|" + loginID;
-        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
+        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly }; });
         details.forEach(function(detail) {
           var dateOnly = String(detail.dateOnly || "");
           if (dateOnly >= bounds.start && dateOnly <= bounds.cutoff) {
@@ -4136,12 +4258,13 @@
       });
 
       roleKeys.forEach(function(role) {
-        var periodTotal = Object.keys(periodSets[role]).length;
-        var checkpointCount = Object.keys(checkpointSets[role]).length;
+        var periodTotal = Object.keys(periodSets[role] || {}).length;
+        var checkpointCount = Object.keys(checkpointSets[role] || {}).length;
         var attritionCount = Math.max(0, periodTotal - checkpointCount);
         var rate = periodTotal ? (attritionCount / periodTotal) * 100 : 0;
-        document.getElementById(cardIDs[role][0]).textContent = String(attritionCount);
-        document.getElementById(cardIDs[role][1]).textContent = Math.round(rate) + "% · Month total: " + periodTotal + " · Active on " + bounds.cutoff;
+        var cn = getCountNode(role), rn = getRateNode(role);
+        if (cn) cn.textContent = String(attritionCount);
+        if (rn) rn.textContent = Math.round(rate) + "% · Month total: " + periodTotal + " · Active on " + bounds.cutoff;
       });
 
       document.getElementById("activeAttritionPeriodLabel").textContent = "Month unique submitters − unique submitters on " + bounds.cutoff;
@@ -4331,36 +4454,130 @@
     function updateVisualCharts(counts, filteredList) {
       var selectedType = document.getElementById("adminReportFilter").value;
       var isSupCacReport = selectedType === "SUP_CAC";
+      var isSkuReport = selectedType === "sku_report";
+      var rolesInfo = getMasterRoleGroups_();
       var designationTotals = adminDataCache.designationTotals || {};
-      var designationKeys = isSupCacReport ? ["SUP", "CAC"] : ["SR"];
       var designationWrap = document.getElementById("designationBarWrap");
       var pieWrap = document.getElementById("pieChartWrap");
-      document.getElementById("designationChartTitle").innerText = isSupCacReport
-        ? "SUP / TSO Submitted / Total"
-        : "Active SRs / Total SRs";
-      document.getElementById("salesChartTitle").innerText = isSupCacReport
-        ? "Sales Point-wise SUP/TSO Logins (Submitted / Total)"
-        : "Sales Point-wise SR Submissions";
+      var barContainer = document.getElementById("salesPointBarChart");
       var barLegend = document.getElementById("salesPointBarLegend");
+      var pieLegendEl = document.getElementById("pieSubmissionSummary");
+
+      if (isSkuReport) {
+        designationWrap.style.display = "none";
+        pieWrap.style.display = "grid";
+        if (pieLegendEl) {
+          pieLegendEl.style.display = "block";
+          pieLegendEl.innerHTML = '<span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Ordered <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Unordered <b id="pieRemainingLegend">0</b></span>';
+        }
+        document.getElementById("designationChartTitle").innerText = "Ordered SKUs / Total SKUs";
+        document.getElementById("salesChartTitle").innerText = "Brand-wise SKUs & Orders";
+        if (barLegend) {
+          barLegend.innerHTML = '<span><i class="sp-bar-swatch submitted"></i>Ordered SKUs</span><span><i class="sp-bar-swatch remaining"></i>Unordered SKUs</span>';
+        }
+
+        var brandMap = {};
+        var totalSkusAll = new Set();
+        var orderedSkusAll = new Set();
+        var ensureBrand_ = function(bName) {
+          var clean = String(bName || "Other").trim() || "Other";
+          var k = clean.toLowerCase();
+          if (!brandMap[k]) brandMap[k] = { name: clean, allSkus: new Set(), orderedSkus: new Set(), orders: 0, totalPcs: 0, amount: 0 };
+          return brandMap[k];
+        };
+        (adminDataCache.products || []).forEach(function(p) {
+          var b = ensureBrand_(p.brand);
+          var s = String(p.sku || "").trim().toLowerCase();
+          if (s) {
+            b.allSkus.add(s);
+            totalSkusAll.add(b.name.toLowerCase() + "|" + s);
+          }
+        });
+        getFilteredOrderDetails_().forEach(function(d) {
+          var b = ensureBrand_(d.brand);
+          var s = String(d.sku || "").trim().toLowerCase();
+          if (s) {
+            b.allSkus.add(s);
+            b.orderedSkus.add(s);
+            totalSkusAll.add(b.name.toLowerCase() + "|" + s);
+            orderedSkusAll.add(b.name.toLowerCase() + "|" + s);
+          }
+          b.orders++;
+          b.totalPcs += Number(d.totalPcs || 0);
+          b.amount += Number(d.lineTotal || 0);
+        });
+
+        drawBaSubmissionPie_(orderedSkusAll.size, totalSkusAll.size);
+
+        barContainer.innerHTML = "";
+        barContainer.style.height = "210px";
+        var brandRows = Object.keys(brandMap).map(function(k) {
+          var bm = brandMap[k];
+          var total = bm.allSkus.size;
+          var ordered = bm.orderedSkus.size;
+          return { name: bm.name, ordered: ordered, total: total, remaining: Math.max(0, total - ordered), orders: bm.orders, totalPcs: bm.totalPcs, amount: Math.round(bm.amount) };
+        }).sort(function(a, b) { return (b.orders - a.orders) || (b.total - a.total) || a.name.localeCompare(b.name); });
+
+        if (!brandRows.length) {
+          barContainer.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px;width:100%;">No Products / Brands found yet. Add SKUs to Products sheet.</div>';
+          return;
+        }
+        var maxBrandSkus = Math.max.apply(null, brandRows.map(function(r) { return r.total; })) || 1;
+        brandRows.forEach(function(row) {
+          var barItem = document.createElement("div"); barItem.className = "bar-item";
+          barItem.title = row.name + ": " + row.ordered + "/" + row.total + " SKUs ordered · " + row.orders + " Orders · " + row.totalPcs + " Pcs · " + formatTaka_(row.amount);
+          var value = document.createElement("div"); value.className = "bar-value";
+          value.innerHTML = row.ordered + "/" + row.total + "<br><span style='font-size:10px;opacity:.85;'>" + row.orders + " Ord</span>";
+          var column = document.createElement("div"); column.className = "bar-column";
+          column.style.cssText = "height:135px;width:44px;align-items:flex-end;";
+          var stack = document.createElement("div"); stack.className = "sp-bar-stack";
+          stack.style.height = Math.max(row.total ? 8 : 0, Math.round(row.total / maxBrandSkus * 125)) + "px";
+          if (row.total) {
+            var remSeg = document.createElement("div"); remSeg.className = "sp-bar-remaining";
+            remSeg.style.height = (row.remaining / row.total * 100) + "%";
+            var ordSeg = document.createElement("div"); ordSeg.className = "sp-bar-submitted";
+            ordSeg.style.height = (row.ordered / row.total * 100) + "%";
+            stack.appendChild(remSeg); stack.appendChild(ordSeg);
+          }
+          column.appendChild(stack);
+          var label = document.createElement("div"); label.className = "bar-label"; label.textContent = row.name; label.title = row.name;
+          barItem.appendChild(value); barItem.appendChild(column); barItem.appendChild(label); barContainer.appendChild(barItem);
+        });
+        return;
+      }
+
+      var supLabel = rolesInfo.supRoles.join(" / ") || "SUP / TSO";
+      var fieldLabel = rolesInfo.fieldRoles.join(" / ") || "SR";
+      var designationKeys = isSupCacReport ? rolesInfo.supRoles : [fieldLabel];
+      if (pieLegendEl) {
+        pieLegendEl.innerHTML = '<span class="pie-legend-item"><i class="pie-legend-swatch submitted"></i>Active <b id="pieSubmittedLegend">0</b></span><span class="pie-legend-item"><i class="pie-legend-swatch remaining"></i>Remaining <b id="pieRemainingLegend">0</b></span>';
+      }
+      document.getElementById("designationChartTitle").innerText = isSupCacReport
+        ? (supLabel + " Submitted / Total")
+        : ("Active " + fieldLabel + " / Total " + fieldLabel);
+      document.getElementById("salesChartTitle").innerText = isSupCacReport
+        ? ("Sales Point-wise " + supLabel + " Logins (Submitted / Total)")
+        : ("Sales Point-wise " + fieldLabel + " Submissions");
       if (barLegend) {
         barLegend.innerHTML = isSupCacReport
-          ? '<span><i class="sp-bar-swatch submitted"></i>Unique SUP/TSO submitted</span><span><i class="sp-bar-swatch remaining"></i>Unique SUP/TSO remaining</span>'
-          : '<span><i class="sp-bar-swatch submitted"></i>Active SRs</span><span><i class="sp-bar-swatch remaining"></i>Remaining SRs</span>';
+          ? '<span><i class="sp-bar-swatch submitted"></i>Unique ' + escapeHtml_(supLabel) + ' submitted</span><span><i class="sp-bar-swatch remaining"></i>Unique ' + escapeHtml_(supLabel) + ' remaining</span>'
+          : '<span><i class="sp-bar-swatch submitted"></i>Active ' + escapeHtml_(fieldLabel) + '</span><span><i class="sp-bar-swatch remaining"></i>Remaining ' + escapeHtml_(fieldLabel) + '</span>';
       }
 
       var chartData = designationKeys.map(function(key) {
         var submittedIds = new Set();
         filteredList.forEach(function(row, index) {
           var r = String(row.designation || "").trim().toUpperCase();
-          var match = isSupCacReport ? (r === key || (key === "SUP" && isSupRole_(r) && r !== "CAC")) : isFieldRole_(r);
+          var match = isSupCacReport ? (r === key) : isFieldRole_(r);
           if (!match) return;
           var identity = String(row.loginID || row.uniqueID || ("record-" + index)).trim().toLowerCase();
           if (identity) submittedIds.add(identity);
         });
         var submitted = submittedIds.size;
-        var rosterTotal = key === "SR"
-          ? (Number(designationTotals.SR || 0) + Number(designationTotals.BA || 0) || Number(adminDataCache.totalRegisteredBA || 0))
-          : (key === "SUP" ? (Number(designationTotals.SUP || 0) + Number(designationTotals.TSO || 0) + Number(designationTotals.ASM || 0)) : Number(designationTotals[key] || 0));
+        var rosterTotal = isSupCacReport
+          ? Number(designationTotals[key] || 0)
+          : rolesInfo.fieldRoles.reduce(function(s, fr) { return s + Number(designationTotals[fr] || 0); }, 0);
+        if (!isSupCacReport && !rosterTotal) rosterTotal = Number(designationTotals.BA || adminDataCache.totalRegisteredBA || 0);
         var total = Math.max(rosterTotal, submitted);
         return { designation: key, total: total, submitted: submitted, remaining: Math.max(0, total - submitted) };
       });
@@ -4407,7 +4624,6 @@
         if (!isSupCacReport) point.achievedAmt += Number(row.orderAmount || 0);
       });
 
-      var barContainer = document.getElementById("salesPointBarChart");
       barContainer.innerHTML = "";
       barContainer.style.height = "210px";
       var showMoneyBars = !isSupCacReport && hasAnyTarget;
@@ -4430,7 +4646,7 @@
         return { name: point.name, submitted: submitted, total: total, target: total, remaining: Math.max(0, total - submitted), isMoney: false };
       }).sort(function(a, b) { return a.name.localeCompare(b.name); });
       if (!pointRows.length) {
-        var empty = document.createElement("div"); empty.textContent = isSupCacReport ? "No SUP/TSO roster found for this filter." : "No SR roster found for this filter.";
+        var empty = document.createElement("div"); empty.textContent = isSupCacReport ? ("No " + supLabel + " roster found for this filter.") : ("No " + fieldLabel + " roster found for this filter.");
         empty.style.cssText = "text-align:center;color:#94a3b8;padding:20px;width:100%;"; barContainer.appendChild(empty); return;
       }
       var maxTotal = Math.max.apply(null, pointRows.map(function(row) { return row.total; })) || 1;
@@ -4473,7 +4689,9 @@
       var ctx = canvas.getContext("2d");
       ctx.setTransform(dpr * cssScale, 0, 0, dpr * cssScale, 0, 0);
       ctx.clearRect(0, 0, logicalWidth, logicalHeight);
-      var base = 174, chartHeight = 118, barWidth = 62, depth = 12;
+      var base = 174, chartHeight = 118;
+      var count = Math.max(1, chartData.length);
+      var barWidth = Math.min(62, Math.max(28, Math.floor(240 / count))), depth = Math.min(12, Math.max(6, Math.round(barWidth * 0.2)));
       var maxTotal = Math.max.apply(null, chartData.map(function(d) { return d.total; }).concat([1]));
       var themeStyle = getComputedStyle(document.body);
       var submittedMain = themeStyle.getPropertyValue("--submitted-main").trim() || "#34d399";
@@ -4484,26 +4702,18 @@
       var remainingLight = themeStyle.getPropertyValue("--remaining-light").trim() || "#fde68a";
       var chartTextColor = themeStyle.getPropertyValue("--portal-font-color").trim() || themeStyle.getPropertyValue("--theme-text").trim() || "#1f2937";
       var chartAxisColor = themeStyle.getPropertyValue("--theme-border").trim() || "rgba(148,163,184,.5)";
-      var designationColors = {
-        SUP: {
-          submitted: submittedMain,
-          submittedDark: submittedDark,
-          remaining: submittedLight,
-          remainingDark: submittedDark
-        },
-        CAC: {
-          submitted: remainingMain,
-          submittedDark: remainingDark,
-          remaining: remainingLight,
-          remainingDark: remainingDark
-        }
-      };
+      var paletteList = [
+        { submitted: submittedMain, submittedDark: submittedDark, remaining: submittedLight, remainingDark: submittedDark },
+        { submitted: remainingMain, submittedDark: remainingDark, remaining: remainingLight, remainingDark: remainingDark },
+        { submitted: "#38bdf8", submittedDark: "#0369a1", remaining: "#bae6fd", remainingDark: "#0369a1" },
+        { submitted: "#c084fc", submittedDark: "#7e22ce", remaining: "#e9d5ff", remainingDark: "#7e22ce" }
+      ];
       ctx.font = "12px Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = chartTextColor;
       chartData.forEach(function(item, index) {
-        var colors = designationColors[String(item.designation || "").toUpperCase()] || designationColors.SUP;
-        var centerX = index === 0 ? 135 : 265;
+        var colors = paletteList[index % paletteList.length];
+        var centerX = 40 + (320 / count) * (index + 0.5);
         var x = centerX - barWidth / 2;
         var submittedH = item.total ? (item.submitted / maxTotal) * chartHeight : 0;
         var remainingH = item.total ? (item.remaining / maxTotal) * chartHeight : 0;
@@ -4515,7 +4725,7 @@
           ctx.fillStyle = submittedGrad; ctx.fillRect(x, ySubmitted, barWidth, submittedH);
           ctx.fillStyle = colors.submittedDark;
           ctx.beginPath(); ctx.moveTo(x + barWidth, ySubmitted); ctx.lineTo(x + barWidth + depth, ySubmitted - 9); ctx.lineTo(x + barWidth + depth, base - 9); ctx.lineTo(x + barWidth, base); ctx.closePath(); ctx.fill();
-          if (submittedH >= 20) { ctx.fillStyle = "#07111f"; ctx.font = "bold 15px Arial"; ctx.fillText(item.submitted, centerX, ySubmitted + submittedH / 2 + 5); }
+          if (submittedH >= 20) { ctx.fillStyle = "#07111f"; ctx.font = "bold 14px Arial"; ctx.fillText(item.submitted, centerX, ySubmitted + submittedH / 2 + 5); }
         }
         if (remainingH > 0) {
           var remainingGrad = ctx.createLinearGradient(x, 0, x + barWidth, 0);
@@ -4523,20 +4733,20 @@
           ctx.fillStyle = remainingGrad; ctx.fillRect(x, yRemaining, barWidth, remainingH);
           ctx.fillStyle = colors.remainingDark;
           ctx.beginPath(); ctx.moveTo(x + barWidth, yRemaining); ctx.lineTo(x + barWidth + depth, yRemaining - 9); ctx.lineTo(x + barWidth + depth, ySubmitted - 9); ctx.lineTo(x + barWidth, ySubmitted); ctx.closePath(); ctx.fill();
-          if (remainingH >= 20) { ctx.fillStyle = "#07111f"; ctx.font = "bold 15px Arial"; ctx.fillText(item.remaining, centerX, yRemaining + remainingH / 2 + 5); }
+          if (remainingH >= 20) { ctx.fillStyle = "#07111f"; ctx.font = "bold 14px Arial"; ctx.fillText(item.remaining, centerX, yRemaining + remainingH / 2 + 5); }
         }
         var totalHeight = submittedH + remainingH;
         if (totalHeight > 0) {
-          var statusText = uniqueOnly ? "Submitted: " + item.submitted + " / " + item.total : item.submitted + " submitted · " + item.remaining + " remaining";
+          var statusText = uniqueOnly ? item.submitted + " / " + item.total : item.submitted + " / " + item.remaining;
           var statusY = Math.max(20, yRemaining - 12);
-          ctx.font = "12px Arial, sans-serif";
+          ctx.font = "11px Arial, sans-serif";
           ctx.fillStyle = chartTextColor;
           ctx.fillText(statusText, centerX, statusY);
         } else {
-          ctx.fillStyle = chartTextColor; ctx.font = "12px Arial, sans-serif";
-          ctx.fillText(uniqueOnly ? "Submitted: 0 / 0" : "0 submitted · 0 remaining", centerX, base - 16);
+          ctx.fillStyle = chartTextColor; ctx.font = "11px Arial, sans-serif";
+          ctx.fillText("0 / 0", centerX, base - 16);
         }
-        ctx.fillStyle = chartTextColor; ctx.font = "12px Arial, sans-serif"; ctx.fillText(item.designation, centerX, base + 24);
+        ctx.fillStyle = chartTextColor; ctx.font = "bold 12px Arial, sans-serif"; ctx.fillText(item.designation, centerX, base + 24);
       });
       ctx.strokeStyle = chartAxisColor; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(35, base); ctx.lineTo(365, base); ctx.stroke();
