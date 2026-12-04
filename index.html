@@ -863,12 +863,13 @@
     }
     #adminSection .sr-note-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:9px; padding-bottom:6px; border-bottom:1px solid color-mix(in srgb,var(--theme-border) 50%,transparent); }
     #adminSection .sr-note-head h4 { margin:0; font-size:13px; font-weight:800; color:var(--portal-heading-color,var(--theme-accent,#e5c158)); display:inline-flex; align-items:center; gap:6px; }
-    #adminSection .sr-note-pills { display:inline-flex; gap:5px; flex-wrap:wrap; }
+    #adminSection .sr-note-pills { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
     #adminSection .sr-note-pill {
-      padding:3px 9px; border-radius:999px; border:1px solid var(--theme-border); background:transparent;
-      color:var(--portal-muted-color,var(--theme-muted,#9aa7b8)); font-size:11px; font-weight:700; cursor:pointer;
+      width:auto !important; min-width:max-content; margin:0 !important; flex:0 0 auto; white-space:nowrap;
+      padding:4px 10px !important; border-radius:999px !important; border:1px solid var(--theme-border) !important; background:transparent !important;
+      color:var(--portal-muted-color,var(--theme-muted,#9aa7b8)) !important; font-size:11px !important; font-weight:700 !important; cursor:pointer; box-shadow:none !important;
     }
-    #adminSection .sr-note-pill.active { background:color-mix(in srgb,var(--theme-accent,#e5c158) 18%,transparent); border-color:var(--theme-accent,#e5c158); color:var(--portal-heading-color,var(--theme-accent,#e5c158)); }
+    #adminSection .sr-note-pill.active { background:color-mix(in srgb,var(--theme-accent,#e5c158) 18%,transparent) !important; border-color:var(--theme-accent,#e5c158) !important; color:var(--portal-heading-color,var(--theme-accent,#e5c158)) !important; }
     #adminSection .sr-insight-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:9px; }
     @media(max-width:720px) { #adminSection .sr-insight-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     #adminSection .sr-insight-kpi { padding:7px 9px; border-radius:8px; border:1px solid color-mix(in srgb,var(--theme-border) 60%,transparent); background:rgba(255,255,255,.03); }
@@ -1912,7 +1913,7 @@
               <h3>🏷️ BRAND TOTALS</h3>
               <div class="summary-subtitle" style="margin-bottom:0;">Order quantity, SKUs &amp; value by brand (filtered selection)</div>
             </div>
-            <div id="srOrderFilteredTotal" class="sr-order-total-pill">মোট: 0 Orders · 0 Ctn · 0 Pcs · ৳0</div>
+            <div id="srOrderFilteredTotal" class="sr-order-total-pill">Total: 0 Orders · 0 Ctn · 0 Pcs · ৳0</div>
           </div>
           <div id="dailyVaoCards" class="brand-pairs-list"></div>
         </section>
@@ -4890,7 +4891,7 @@
 
       var totalPillEl = document.getElementById("srOrderFilteredTotal");
       if (totalPillEl) {
-        totalPillEl.textContent = "মোট: " + Number((counts && counts.total) || filteredList.length || 0) +
+        totalPillEl.textContent = "Total: " + Number((counts && counts.total) || filteredList.length || 0) +
           " Orders · " + sumCarton + " Ctn · " + sumPcs + " Pcs · " + formatTaka_(sumAmount);
       }
 
@@ -4968,7 +4969,7 @@
       if (!brandList.length) {
         var emptyDiv = document.createElement("div");
         emptyDiv.style.cssText = "padding:18px 12px;text-align:center;border:1px dashed var(--theme-border,#3a3f4a);border-radius:9px;color:var(--portal-muted-color,var(--theme-muted,#94a3b8));font-size:12.5px;font-weight:600;";
-        emptyDiv.textContent = "এই ফিল্টারে কোনো Brand / SKU অর্ডার নেই";
+        emptyDiv.textContent = "No Brand / SKU orders found for this filter.";
         brandRoot.appendChild(emptyDiv);
         return;
       }
@@ -5063,8 +5064,8 @@
       tbody.innerHTML = "";
       if (!list.length) {
         var emptyMsg = mode === "last"
-          ? "গত মাসে কোনো SR ড্রপআউট পাওয়া যায়নি।"
-          : (mode === "risk" ? "এই মুহূর্তে ৭+ দিন অনুপস্থিত কোনো At-Risk SR নেই।" : "নির্বাচিত মাসে কোনো SR ড্রপআউট / ইনঅ্যাক্টিভ নেই।");
+          ? "No SR dropout recorded in last month."
+          : (mode === "risk" ? "No At-Risk SRs (inactive 7+ days) at the moment." : "No SR dropout / inactive records in the selected month.");
         tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;padding:16px;opacity:.8;'>" + escapeHtml_(emptyMsg) + "</td></tr>";
         return;
       }
@@ -5303,29 +5304,29 @@
       noteBoard.className = "sr-note-board";
       var insightMsg = "<strong>Analytical Insight:</strong> ";
       if (topDropSp) {
-        insightMsg += "সবচেয়ে বেশি SR ইনঅ্যাক্টিভ/ড্রপআউট হয়েছে <b>" + escapeHtml_(topDropSp) + "</b> পয়েন্টে (" + topDropSpCnt + " জন)। ";
+        insightMsg += "Highest SR dropout / inactivity is in <b>" + escapeHtml_(topDropSp) + "</b> (" + topDropSpCnt + " SRs). ";
       }
       if (earlyChurnCount > 0) {
-        insightMsg += "জয়েনিংয়ের ৬০ দিনের ভেতর কাজ ছেড়েছে/ইনঅ্যাক্টিভ <b>" + earlyChurnCount + "</b> জন SR। ";
+        insightMsg += "<b>" + earlyChurnCount + "</b> SRs became inactive within 60 days of joining (Early Churn). ";
       }
       insightMsg += riskRows.length
-        ? ("বর্তমানে <b>" + riskRows.length + "</b> জন At-Risk SR-এর শেষ ৭+ দিন অর্ডার নেই — দ্রুত ফলো-আপ প্রয়োজন।")
-        : "সব অ্যাক্টিভ SR নিয়মিত অর্ডার দিচ্ছেন।";
+        ? ("Currently <b>" + riskRows.length + "</b> At-Risk SRs have had no orders in 7+ days — immediate TSO follow-up recommended.")
+        : "All active SRs are submitting orders regularly.";
 
       noteBoard.innerHTML =
         '<div class="sr-note-head">' +
-          '<h4><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> SR Retention &amp; Dropout Note (চলে যাওয়া ও ঝুঁকিতে থাকা SR)</h4>' +
+          '<h4><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> SR Retention &amp; Dropout Note (Inactive &amp; At-Risk SRs)</h4>' +
           '<div class="sr-note-pills">' +
-            '<button type="button" class="sr-note-pill ' + (thisMonthDropRows.length >= lastMonthDropRows.length ? "active" : "") + '" onclick="switchSrRetentionTab_(\'this\', this)">এই মাস (' + thisMonthDropRows.length + ')</button>' +
-            '<button type="button" class="sr-note-pill ' + (thisMonthDropRows.length < lastMonthDropRows.length ? "active" : "") + '" onclick="switchSrRetentionTab_(\'last\', this)">গত মাস (' + lastMonthDropRows.length + ')</button>' +
+            '<button type="button" class="sr-note-pill ' + (thisMonthDropRows.length >= lastMonthDropRows.length ? "active" : "") + '" onclick="switchSrRetentionTab_(\'this\', this)">This Month (' + thisMonthDropRows.length + ')</button>' +
+            '<button type="button" class="sr-note-pill ' + (thisMonthDropRows.length < lastMonthDropRows.length ? "active" : "") + '" onclick="switchSrRetentionTab_(\'last\', this)">Last Month (' + lastMonthDropRows.length + ')</button>' +
             '<button type="button" class="sr-note-pill" onclick="switchSrRetentionTab_(\'risk\', this)">At-Risk 7d+ (' + riskRows.length + ')</button>' +
           '</div>' +
         '</div>' +
         '<div class="sr-insight-kpis">' +
-          '<div class="sr-insight-kpi warn"><small>চলে গেছে / ইনঅ্যাক্টিভ</small><strong>' + thisMonthDropRows.length + ' SRs</strong><span>গত মাসে: ' + lastMonthDropRows.length + ' জন</span></div>' +
-          '<div class="sr-insight-kpi"><small>Avg Tenure (গড় স্থায়িত্ব)</small><strong>' + escapeHtml_(formatTenureShort_(avgTenureDays)) + '</strong><span>Joining Date অনুযায়ী গড়</span></div>' +
-          '<div class="sr-insight-kpi"><small>New Joiners (' + escapeHtml_(thisMonthPrefix) + ')</small><strong>' + newJoinersCount + ' SRs</strong><span>নতুন জয়েনিং SR</span></div>' +
-          '<div class="sr-insight-kpi warn"><small>At-Risk (৭+ দিন অর্ডার নেই)</small><strong>' + riskRows.length + ' SRs</strong><span>' + escapeHtml_(topDropSp ? ("টপ ড্রপ: " + topDropSp + " (" + topDropSpCnt + ")") : "ফলো-আপ প্রয়োজন") + '</span></div>' +
+          '<div class="sr-insight-kpi warn"><small>Left / Inactive SRs</small><strong>' + thisMonthDropRows.length + ' SRs</strong><span>Last Month: ' + lastMonthDropRows.length + ' SRs</span></div>' +
+          '<div class="sr-insight-kpi"><small>Avg Tenure (Retention)</small><strong>' + escapeHtml_(formatTenureShort_(avgTenureDays)) + '</strong><span>Calculated from Joining Date</span></div>' +
+          '<div class="sr-insight-kpi"><small>New Joiners (' + escapeHtml_(thisMonthPrefix) + ')</small><strong>' + newJoinersCount + ' SRs</strong><span>Joined this month</span></div>' +
+          '<div class="sr-insight-kpi warn"><small>At-Risk (7+ Days No Order)</small><strong>' + riskRows.length + ' SRs</strong><span>' + escapeHtml_(topDropSp ? ("Top Drop: " + topDropSp + " (" + topDropSpCnt + ")") : "Follow-up needed") + '</span></div>' +
         '</div>' +
         '<div class="sr-note-table-wrap">' +
           '<table class="sr-note-table">' +
