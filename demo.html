@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="icon-192.png?v=zur1">
+  <title>ZRS Field Portal Pro — Complete All-Interface Demo &amp; Sales Presentation</title>
+  <style>
+    :root {
+      --bg: #070b10;
+      --panel: #101722;
+      --panel-2: #161f2d;
+      --border: rgba(229, 193, 88, 0.36);
+      --border-strong: rgba(229, 193, 88, 0.78);
+      --accent: #e5c158;
+      --accent-soft: rgba(229, 193, 88, 0.13);
+      --text: #eef3f8;
+      --muted: #9aa7b8;
+      --green: #34d399;
+      --amber: #f59e0b;
+      --red: #fb7185;
+      --blue: #38bdf8;
+    }
+    body[data-demo-theme="carbon"] {
+      --bg: #070c0e; --panel: #10191c; --panel-2: #162225;
+      --border: rgba(9, 230, 166, 0.36); --border-strong: rgba(9, 230, 166, 0.78);
+      --accent: #09e6a6; --accent-soft: rgba(9, 230, 166, 0.12);
+    }
+    body[data-demo-theme="ocean"] {
+      --bg: #061320; --panel: #0b2236; --panel-2: #102b43;
+      --border: rgba(125, 211, 252, 0.36); --border-strong: rgba(125, 211, 252, 0.78);
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14);
+    }
+    body[data-demo-theme="white"] {
+      --bg: #f1f5f9; --panel: #ffffff; --panel-2: #f8fafc;
+      --border: #cbd5e1; --border-strong: #0f766e;
+      --accent: #0f766e; --accent-soft: rgba(15, 118, 110, 0.1);
+      --text: #0f172a; --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.48;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Top Presentation Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 950;
+      background: rgba(10, 14, 20, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 9px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    body[data-demo-theme="white"] .topbar { background: rgba(255, 255, 255, 0.96); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .zrs-logo {
+      width: 32px; height: 32px; border-radius: 7px; overflow: hidden;
+      border: 1.5px solid var(--border-strong); background: #0b0f14; flex: none;
+    }
+    .zrs-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand h1 { margin: 0; font-size: 14.5px; color: var(--accent); font-weight: 800; }
+    .brand small { display: block; font-size: 10.5px; color: var(--muted); }
+    .top-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 30px;
+      padding: 0 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #0a0f14; border-color: var(--accent); }
+    body[data-demo-theme="white"] .btn.primary { color: #fff; }
+    .btn.playing { background: #34d399; color: #071318; border-color: #34d399; animation: pulseBtn 1.4s infinite; }
+    @keyframes pulseBtn { 0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)} 50%{box-shadow:0 0 0 7px rgba(52,211,153,0)} }
+    .theme-sel {
+      height: 30px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); font-size: 11.5px; font-weight: 700;
+    }
+
+    .container { max-width: 1420px; margin: 0 auto; padding: 14px 16px 40px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border); border-radius: 13px; padding: 15px 18px; margin-bottom: 13px;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr); gap: 14px; align-items: center;
+    }
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+    .hero-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--border);
+      color: var(--accent); font-size: 10.5px; font-weight: 800; margin-bottom: 6px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; }
+    .hero p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .hstat { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .hstat strong { display: block; font-size: 13.5px; color: var(--accent); }
+    .hstat span { font-size: 11px; color: var(--muted); }
+
+    /* Tour Bar */
+    #tourOverlayBar {
+      display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px;
+      border: 1.5px solid var(--green); background: rgba(52, 211, 153, 0.1);
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    #tourOverlayBar.visible { display: flex; }
+    #tourOverlayBar b { color: var(--green); font-size: 13px; }
+    #tourOverlayBar p { margin: 2px 0 0; font-size: 12px; }
+
+    /* 6-Interface Main Nav */
+    .mod-tabs {
+      display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 13px;
+      background: var(--panel); padding: 7px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .mod-tab {
+      flex: 1 1 auto; min-width: max-content; padding: 7px 10px; border-radius: 7px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .mod-tab.active { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent); }
+    .mod-panel { display: none; animation: fadeIn 0.2s ease; }
+    .mod-panel.active { display: block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(3px)} to{opacity:1;transform:none} }
+
+    .card-box {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px 15px; margin-bottom: 13px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; padding-bottom: 7px; margin-bottom: 11px; border-bottom: 1px solid var(--border);
+    }
+    .card-head h3 { margin: 0; font-size: 14px; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+    .card-head span { font-size: 11px; color: var(--muted); }
+
+    /* Interface 1: Login & Roles */
+    .login-role-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 880px) { .login-role-grid { grid-template-columns: 1fr; } }
+    .login-card-mock {
+      background: var(--panel-2); border: 1.5px solid var(--border-strong); border-radius: 14px;
+      padding: 18px 16px; box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+    .mock-inp {
+      width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 12px; margin: 4px 0 9px;
+    }
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 9px; }
+    .role-card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .role-card .r-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px;
+      font-weight: 800; background: var(--accent-soft); color: var(--accent); margin-bottom: 5px;
+    }
+    .role-card h4 { margin: 0 0 4px; font-size: 13px; color: var(--text); }
+    .role-card ul { margin: 0; padding-left: 16px; color: var(--muted); font-size: 11.5px; }
+
+    /* Interface 2: SR 3-Tab Mobile Workspace */
+    .sr-demo-grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 920px) { .sr-demo-grid { grid-template-columns: 1fr; } }
+    .phone-frame {
+      background: var(--panel-2); border: 2px solid var(--border-strong); border-radius: 20px;
+      padding: 14px; box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+    }
+    .phone-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 9px 0 11px; }
+    .ptab {
+      padding: 7px 4px; border-radius: 7px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .ptab.active { background: var(--accent); color: #0a0f14; border-color: var(--accent); }
+    body[data-demo-theme="white"] .ptab.active { color: #fff; }
+    .p-screen { display: none; }
+    .p-screen.active { display: block; }
+    .p-field label { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel); margin: 8px 0;
+    }
+
+    /* Admin Portal Shell (Authentic 2-Row Header + 5 Live Sub-Tabs) */
+    .portal-shell {
+      border: 1px solid var(--border-strong); border-radius: 12px; padding: 11px 13px;
+      background: rgba(11, 15, 22, 0.85);
+    }
+    body[data-demo-theme="white"] .portal-shell { background: #fff; }
+    .portal-row1 {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .admin-subtabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .asub {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .asub.active { border-color: var(--border-strong); background: var(--accent-soft); color: var(--accent); }
+    .portal-row2 {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--panel-2); margin-bottom: 11px; font-size: 11px;
+    }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+      border-radius: 5px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 600;
+    }
+    .admin-view { display: none; }
+    .admin-view.active { display: block; }
+
+    /* KPIs & Charts */
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 11px; }
+    .kpi-tile {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    }
+    .kpi-tile small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .kpi-tile b { font-size: 17px; color: var(--accent); }
+
+    .chart-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(245px, 0.75fr); gap: 11px; margin-bottom: 11px; }
+    @media (max-width: 900px) { .chart-row { grid-template-columns: 1fr; } }
+    .sp-bars { display: flex; align-items: flex-end; gap: 12px; height: 155px; padding: 10px 6px 0; overflow-x: auto; }
+    .sp-bar { flex: 1; min-width: 58px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; cursor: pointer; }
+    .sp-stack { width: 32px; border-radius: 5px 5px 0 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+    .sp-rem { background: linear-gradient(90deg, #b45309, #fbbf24); }
+    .sp-ach { background: linear-gradient(90deg, #047857, #34d399); }
+
+    .donut {
+      width: 142px; height: 142px; border-radius: 50%; margin: 4px auto; display: grid; place-items: center;
+      position: relative; cursor: pointer;
+    }
+    .donut::before {
+      content: ""; position: absolute; inset: 14px; border-radius: 50%;
+      background: var(--panel); border: 1px solid var(--border);
+    }
+    .donut-in { position: relative; z-index: 2; text-align: center; line-height: 1.15; }
+    .donut-in small { display: block; font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .donut-in strong { display: block; font-size: 16px; color: var(--green); }
+    .donut-in em { display: block; font-style: normal; font-size: 9.5px; color: var(--accent); font-weight: 700; }
+
+    /* Daily Summary Split: Target Donut + Expanded Brand Totals */
+    .daily-bottom-grid { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 11px; margin-bottom: 11px; align-items: start; }
+    @media (max-width: 900px) { .daily-bottom-grid { grid-template-columns: 1fr; } }
+    .brand-pair { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--border); border-radius: 9px; background: var(--panel-2); margin-bottom: 8px; }
+    @media (max-width: 650px) { .brand-pair { grid-template-columns: 1fr; } }
+    .bcol { padding: 9px 11px; }
+    .bcol:first-child { border-right: 1px dashed var(--border); box-shadow: inset -12px 0 14px -12px rgba(0,0,0,0.45); }
+    .bhead { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 4px; margin-bottom: 5px; font-weight: 800; }
+    .bsku { display: flex; justify-content: space-between; font-size: 11.5px; line-height: 1.48; }
+
+    /* Active Staff SR Only + Retention Board */
+    .sr-ret-grid { display: grid; grid-template-columns: minmax(250px, 305px) minmax(0, 1fr); gap: 11px; margin-bottom: 11px; }
+    @media (max-width: 900px) { .sr-ret-grid { grid-template-columns: 1fr; } }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-tab { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .pill-tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th { text-align: left; padding: 6.5px 8px; background: var(--accent-soft); color: var(--accent); border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 6px 8px; border-bottom: 1px solid rgba(148,163,184,0.16); white-space: nowrap; }
+    .chip { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .chip.ok { background: rgba(52,211,153,0.14); color: var(--green); border: 1px solid rgba(52,211,153,0.35); }
+    .chip.warn { background: rgba(245,158,11,0.14); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+    .chip.bad { background: rgba(251,113,133,0.14); color: var(--red); border: 1px solid rgba(251,113,133,0.35); }
+
+    /* Memo Preview */
+    .memo-box {
+      background: #fff; color: #111; border: 1.5px solid #1e293b; border-radius: 5px;
+      padding: 14px; font-size: 11.5px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      transition: max-width 0.2s ease;
+    }
+    .memo-box th { background: #e2e8f0; color: #111; border: 1px solid #334155; }
+    .memo-box td { color: #111; border: 1px solid #334155; }
+
+    /* Grid 2 helper */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 11px; }
+    .roi-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .roi-card h4 { margin: 0 0 5px; color: var(--accent); font-size: 13.5px; }
+    .roi-card p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    #demoTip {
+      position: fixed; z-index: 99999; pointer-events: none; display: none; min-width: 190px;
+      padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: rgba(9, 14, 22, 0.96); color: #fff; font-size: 11.5px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+    }
+    #demoTip .t { font-weight: 800; color: var(--accent); margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 3px; }
+    #demoTip .r { display: flex; justify-content: space-between; gap: 12px; }
+
+    @media print {
+      .topbar, .mod-tabs, .btn, #tourOverlayBar, .admin-subtabs { display: none !important; }
+      .mod-panel, .admin-view { display: block !important; page-break-inside: avoid; }
+      body { background: #fff !important; color: #111 !important; }
+      .card-box, .hero, .role-card, .roi-card, .portal-shell { border-color: #cbd5e1 !important; background: #fff !important; color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="zrs-logo"><img src="icon-192.png?v=zur1" alt="ZRS"></div>
+      <div>
+        <h1>ZRS Field Portal Pro — All-Interface Live Demo &amp; Client Presentation</h1>
+        <small>Complete System Walkthrough: Login Roles · SR Mobile App · TSO Dashboard · 5 Admin Dashboards · Depot Inventory · Memo Print · Portal Settings</small>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button id="tourBtn" class="btn primary" onclick="toggleAutoTour()">▶ Auto Guided Tour (ভিডিও স্টাইল)</button>
+      <select class="theme-sel" onchange="setDemoTheme(this.value)" title="Switch Theme">
+        <option value="gold">Theme: Dark / Gold</option>
+        <option value="carbon">Theme: Carbon Mint</option>
+        <option value="ocean">Theme: Ocean Gradient</option>
+        <option value="white">Theme: Light / White</option>
+      </select>
+      <button class="btn" onclick="window.print()">Print / Save PDF Brochure</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="hero-badge">All-In-One Sales, Distribution &amp; Inventory Suite · Zero Monthly Server Fee</span>
+        <h2>ক্লায়েন্টের পুরো ফিল্ড সেলস, অর্ডার, ডিপো স্টক ও টিম মনিটরিং এখন এক পোর্টালে</h2>
+        <p>নিচের ৬টি ইন্টারফেস ট্যাব (এবং Admin ড্যাশবোর্ডের ভেতরের **৫টি পূর্ণাঙ্গ রিপোর্ট ট্যাব**) সরাসরি ক্লিক করে ক্লায়েন্টকে লাইভ দেখাতে পারবেন—কোনো লগইন বা ইন্টারনেট সেটআপ ছাড়াই সব বাটন, চার্ট হোভার এবং ক্যালকুলেশন কাজ করবে।</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong>৬টি সম্পূর্ণ ইন্টারফেস</strong><span>Login, SR App, TSO Portal, Admin 5 Tabs, Inventory, Memo &amp; Settings</span></div>
+        <div class="hstat"><strong>রিয়েল-টাইম স্টক ও মেমো</strong><span>SR অর্ডার দিলেই ডিপো স্টক মাইনাস হয় ও ৩ সাইজে মেমো প্রিন্ট রেডি হয়</span></div>
+        <div class="hstat"><strong>স্মার্ট চার্ট ও Hover Detail</strong><span>Target vs AVG, TSO Bar, SKU Chart ও Attrition চার্টে মাউস হোভার হিসাব</span></div>
+        <div class="hstat"><strong>SR Retention Analytics</strong><span>কোন SR কবে জয়েন/ড্রপ করেছে ও ৭+ দিন নিষ্ক্রিয়দের অটোমেটিক নোট</span></div>
+      </div>
+    </section>
+
+    <!-- Tour Bar -->
+    <div id="tourOverlayBar">
+      <div>
+        <b id="tourStepTitle">Step 1</b>
+        <p id="tourStepDesc">Presentation starting...</p>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" onclick="prevTourStep()">◀ Prev</button>
+        <button class="btn" onclick="nextTourStep()">Next ▶</button>
+        <button class="btn" onclick="stopAutoTour()">⏹ Stop</button>
+      </div>
+    </div>
+
+    <!-- 6 Interfaces Navigation -->
+    <nav class="mod-tabs" role="tablist">
+      <button class="mod-tab active" data-mod="login" onclick="openModule('login', this)">১. লগইন ও ৭ রোল সিকিউরিটি</button>
+      <button class="mod-tab" data-mod="srapp" onclick="openModule('srapp', this)">২. SR ৩-ট্যাব মোবাইল অ্যাপ</button>
+      <button class="mod-tab" data-mod="tsodash" onclick="openModule('tsodash', this)">৩. TSO / ASM প্যানেল</button>
+      <button class="mod-tab" data-mod="admin" onclick="openModule('admin', this)">৪. Admin ড্যাশবোর্ড (৫টি ট্যাব)</button>
+      <button class="mod-tab" data-mod="inventory" onclick="openModule('inventory', this)">৫. ডিপো ইনভেন্টরি কন্ট্রোল</button>
+      <button class="mod-tab" data-mod="memo" onclick="openModule('memo', this)">৬. মেমো প্রিন্ট, সেটিংস ও সেলস পিচ</button>
+    </nav>
+
+    <!-- INTERFACE 1: LOGIN & ROLE ARCHITECTURE -->
+    <section id="mod-login" class="mod-panel active">
+      <div class="card-box">
+        <div class="card-head">
+          <h3>Interface 1: Branded PWA Login Portal &amp; Role-Based Security</h3>
+          <span>যেকোনো রোলে ক্লিক করে সেই রোলের ইন্টারফেস সরাসরি দেখুন</span>
+        </div>
+        <div class="login-role-grid">
+          <div class="login-card-mock">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <div class="zrs-logo" style="width:42px;height:42px;"><img src="icon-192.png?v=zur1" alt="ZRS"></div>
+              <div>
+                <h3 style="margin:0;color:var(--accent);font-size:16px;">ZRS Login Portal</h3>
+                <small style="color:var(--muted);">Single-Device Session Lock Protected</small>
+              </div>
+            </div>
+            <label style="font-size:11px;font-weight:700;color:var(--accent);">User ID:</label>
+            <input class="mock-inp" value="SR1015 / TSO-01 / ADMIN" readonly>
+            <label style="font-size:11px;font-weight:700;color:var(--accent);">Password:</label>
+            <input class="mock-inp" type="password" value="••••••••" readonly>
+            <button class="btn primary" style="width:100%;" onclick="openModule('admin')">Demo Admin Login খুলুন →</button>
+            <p style="margin:8px 0 0;font-size:11px;color:var(--muted);">এক আইডিতে একসাথে দুই ডিভাইসে লগইন প্রতিরোধ ও অটো-রোল রাউটিং।</p>
+          </div>
+
+          <div class="roles-grid">
+            <div class="role-card">
+              <div><span class="r-tag">Field Force</span><h4>SR (Sales Rep)</h4><ul><li>প্রোফাইল + আজকের সামারি + নোটিশ</li><li>রুট অনুযায়ী শপ লিস্ট ও অটো নতুন দোকান</li><li>ডিপো স্টক চেকসহ অর্ডার এন্ট্রি</li></ul></div>
+              <button class="btn" onclick="openModule('srapp')">SR ইন্টারফেস দেখুন →</button>
+            </div>
+            <div class="role-card">
+              <div><span class="r-tag">Supervision</span><h4>TSO / ASM / SUP</h4><ul><li>নিজের Area / Sales Point টিম ডাটা</li><li>টিমের Target vs Achievement %</li><li>SR-wise Retail Coverage ও Excel</li></ul></div>
+              <button class="btn" onclick="openModule('tsodash')">TSO প্যানেল দেখুন →</button>
+            </div>
+            <div class="role-card">
+              <div><span class="r-tag">Warehouse</span><h4>Inventory Manager</h4><ul><li>শুধুমাত্র স্টক ও প্রোডাক্ট প্যানেল</li><li>ডিপো ভিত্তিক Stock In / Damage / Adjust</li><li>SKU, Carton কনফিগ ও দাম আপডেট</li></ul></div>
+              <button class="btn" onclick="openModule('inventory')">Inventory প্যানেল দেখুন →</button>
+            </div>
+            <div class="role-card">
+              <div><span class="r-tag">Management &amp; IT</span><h4>Full Admin / Area Admin / IT</h4><ul><li>৫টি অ্যাডমিন ড্যাশবোর্ড ট্যাব</li><li>Multi-Format মেমো প্রিন্ট (IT/Admin)</li><li>Portal Settings, Theme ও নোটিশ আপলোড</li></ul></div>
+              <button class="btn" onclick="openModule('admin')">Admin ড্যাশবোর্ড দেখুন →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFACE 2: SR 3-TAB MOBILE APP -->
+    <section id="mod-srapp" class="mod-panel">
+      <div class="card-box">
+        <div class="card-head">
+          <h3>Interface 2: Field SR 3-Tab Mobile App (User Profile · Retail Profile · Order Data)</h3>
+          <span>মোবাইলে সহজ ৩ ধাপের অর্ডার প্রসেস — ক্যাম্পেইন/টেরিটরি ক্ল্যাটারমুক্ত</span>
+        </div>
+        <div class="sr-demo-grid">
+          <div class="phone-frame">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="zrs-logo" style="width:24px;height:24px;"><img src="icon-192.png?v=zur1" alt="ZRS"></div>
+                <strong style="color:var(--accent);font-size:12.5px;">SR Order &amp; Shop Visit</strong>
+              </div>
+              <span class="chip ok">GPS Active</span>
+            </div>
+            <div class="phone-tabs">
+              <button class="ptab active" onclick="openPhoneTab('p1', this)">1. User Profile</button>
+              <button class="ptab" onclick="openPhoneTab('p2', this)">2. Retail Profile</button>
+              <button class="ptab" onclick="openPhoneTab('p3', this)">3. Order Data</button>
+            </div>
+            <div id="p1" class="p-screen active">
+              <div style="padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--panel);margin-bottom:8px;">
+                <b style="color:var(--accent);">Md. Shakil Ahmed (SR-1015)</b><br>
+                <span style="color:var(--muted);">Depot: Dhaka North · Mobile: 01711-000111</span><br>
+                <span style="color:var(--green);font-weight:700;">Today: 8 Shops · ৳42,600 (85% Target)</span>
+              </div>
+              <button class="btn" style="width:100%;margin-bottom:6px;" onclick="alert('Today Summary: 8 Orders, 24 Carton 12 Pcs, Achieved ৳42,600 / Daily Target ৳50,000')">Today's Summary &amp; Target দেখুন</button>
+              <button class="btn" style="width:100%;" onclick="alert('Admin-uploaded PDF/Image Notice opens directly here!')">Company Notice / Offer দেখুন</button>
+            </div>
+            <div id="p2" class="p-screen">
+              <div class="p-field"><label>Sales Point (Locked):</label><input class="mock-inp" value="Dhaka North" readonly></div>
+              <div class="p-field"><label>Assigned Route Name:</label>
+                <select class="mock-inp"><option>Mirpur 10 Bazar Route</option><option>Kazipara Main Road</option></select>
+              </div>
+              <div class="p-field"><label>Outlet / Shop Name &amp; Code:</label>
+                <select class="mock-inp"><option>Bismillah Enterprise (SHP-104)</option><option>Mayer Doa Store (SHP-109)</option><option>+ Add New Shop (Auto SHP-142)</option></select>
+              </div>
+              <div style="padding:8px;border:1px dashed var(--border);border-radius:7px;text-align:center;color:var(--muted);">Live Shop Camera Photo + GPS (23.8103, 90.4125) Ready</div>
+            </div>
+            <div id="p3" class="p-screen">
+              <div class="p-field"><label>Brand &amp; SKU (Depot Stock Live):</label>
+                <select id="demoSkuSel" class="mock-inp" onchange="updateDemoOrderCalc()">
+                  <option value="24|45|180">Fresh Beverage · 500ml Bottle (Stock: 180 Ctn)</option>
+                  <option value="12|85|95">Fresh Beverage · 1L Pack (Stock: 95 Ctn)</option>
+                  <option value="30|25|240">Spark Chips · Classic 20g (Stock: 240 Ctn)</option>
+                </select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div class="p-field"><label>Carton Qty:</label><input id="demoCtnQty" class="mock-inp" type="number" min="0" value="4" oninput="updateDemoOrderCalc()"></div>
+                <div class="p-field"><label>Loose Pcs:</label><input id="demoPcsQty" class="mock-inp" type="number" min="0" value="6" oninput="updateDemoOrderCalc()"></div>
+              </div>
+              <div class="cart-row">
+                <div><b>Order Line Total</b><br><small id="demoCalcDetail" style="color:var(--muted);">102 Pcs × ৳45</small></div>
+                <b id="demoCalcAmt" style="color:var(--green);font-size:15px;">৳4,590</b>
+              </div>
+              <button class="btn primary" style="width:100%;" onclick="alert('Order Saved! Depot Stock Deducted & Invoice Generated!')">Submit Order &amp; Deduct Stock</button>
+            </div>
+          </div>
+
+          <div class="roi-grid" style="grid-template-columns:1fr;">
+            <div class="roi-card"><h4>১. Campaign / Area / Territory হাইড করা UI</h4><p>ব্যবহারকারীর মোবাইল স্ক্রিন ছোট ও দ্রুত রাখতে অপ্রয়োজনীয় ফিল্ড লুকানো থাকে, কিন্তু রিপোর্টের জন্য ব্যাকএন্ড থেকে অটো-ম্যাপিং হয়।</p></div>
+            <div class="roi-card"><h4>২. রুট ভিত্তিক দোকান ড্রপডাউন ও অটো শপ কোড</h4><p>SR যে রুট সিলেক্ট করবে, কেবল সেই রুটের দোকানগুলো দেখাবে। নতুন দোকান যোগ করলে সিস্টেম নিজেই পরের ইউনিক শপ কোড (`SHP-###`) তৈরি করে নেবে।</p></div>
+            <div class="roi-card"><h4>৩. ডিপো স্টক অটো-চেক + ডুপ্লিকেট প্রটেকশন</h4><p>স্টকে থাকা পরিমাণের চেয়ে বেশি অর্ডার নেয়া যাবে না এবং দুর্বল নেটওয়ার্কে ডাবল ক্লিক হলেও ডুপ্লিকেট অর্ডার সেভ হবে না।</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFACE 3: TSO / ASM SELF-SERVICE DASHBOARD -->
+    <section id="mod-tsodash" class="mod-panel">
+      <div class="card-box">
+        <div class="card-head">
+          <h3>Interface 3: TSO / ASM Self-Service Team Portal</h3>
+          <span>টিএসও/এএসএম লগইন করলেই শুধু নিজের এরিয়ার টিম টার্গেট ও SR রিপোর্ট দেখবে</span>
+        </div>
+        <div class="portal-shell">
+          <div class="portal-row1">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="zrs-logo" style="width:28px;height:28px;"><img src="icon-192.png?v=zur1" alt="ZRS"></div>
+              <strong style="color:var(--accent);">Supervisor Team Target &amp; SR Dashboard</strong>
+              <span class="chip ok">TSO · Sylhet</span>
+            </div>
+            <div style="display:flex;gap:6px;"><span class="btn">Announcement</span><span class="btn">Refresh</span><span class="btn">⬇ Team Excel</span></div>
+          </div>
+          <div class="kpi-row" style="grid-template-columns:repeat(5,1fr);">
+            <div class="kpi-tile"><small>Team Target (৳)</small><b>৳12,50,000</b></div>
+            <div class="kpi-tile"><small>Achieved (৳)</small><b style="color:var(--green);">৳9,85,000</b></div>
+            <div class="kpi-tile"><small>Remaining (৳)</small><b style="color:var(--amber);">৳2,65,000</b></div>
+            <div class="kpi-tile"><small>Achievement %</small><b>78.8%</b></div>
+            <div class="kpi-tile"><small>Active SRs / Retails</small><b>21 / 148</b></div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>SR ID</th><th>SR Name</th><th>Sales Point</th><th>Retails Ordered</th><th>Orders</th><th>Carton</th><th>Total Pcs</th><th>Target (৳)</th><th>Achieved (৳)</th><th>Remaining (৳)</th><th>Ach %</th></tr></thead>
+              <tbody>
+                <tr><td><b>CPS-SR01</b></td><td>Mohiuddin Rahul</td><td>Sylhet</td><td>18</td><td>22</td><td>78</td><td>1,872</td><td>৳2,50,000</td><td style="color:var(--green);font-weight:700;">৳2,15,000</td><td>৳35,000</td><td><b>86%</b></td></tr>
+                <tr><td><b>CPS-SR04</b></td><td>Sabbir Ahmed</td><td>Habiganj</td><td>14</td><td>16</td><td>52</td><td>1,248</td><td>৳2,00,000</td><td style="color:var(--green);font-weight:700;">৳1,48,000</td><td>৳52,000</td><td><b>74%</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFACE 4: ADMIN COMMAND CENTER (ALL 5 REAL TABS INTERACTIVE!) -->
+    <section id="mod-admin" class="mod-panel">
+      <div class="card-box">
+        <div class="card-head">
+          <h3>Interface 4: Admin Command Center — সম্পূর্ণ ৫টি ড্যাশবোর্ড ট্যাব (ক্লিক করে সবগুলো দেখুন)</h3>
+          <span>সব চার্টে মাউস নিলে Hover Detail দেখাবে</span>
+        </div>
+
+        <div class="portal-shell">
+          <!-- Row 1 -->
+          <div class="portal-row1">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="zrs-logo" style="width:28px;height:28px;"><img src="icon-192.png?v=zur1" alt="ZRS"></div>
+              <strong style="color:var(--accent);font-size:13.5px;">Admin Dashboard &amp; Reports Portal</strong>
+              <div class="admin-subtabs">
+                <button class="asub active" data-av="daily" onclick="openAdminTab('daily', this)">Daily Orders</button>
+                <button class="asub" data-av="srsummary" onclick="openAdminTab('srsummary', this)">SR Summary</button>
+                <button class="asub" data-av="skubrand" onclick="openAdminTab('skubrand', this)">SKU / Brand</button>
+                <button class="asub" data-av="tsoasm" onclick="openAdminTab('tsoasm', this)">TSO / ASM</button>
+                <button class="asub" data-av="activestaff" onclick="openAdminTab('activestaff', this)">Active Staff</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:11px;color:var(--muted);">Welcome, <b style="color:var(--text);">Admin</b></span><span class="btn">Log out</span></div>
+          </div>
+
+          <!-- Row 2 Unified Toolbar -->
+          <div class="portal-row2">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="filter-pill">Date: 2026-12-04</span>
+              <span class="filter-pill">All Dates</span>
+              <span class="filter-pill">Sales Point: All Depots ▾</span>
+              <span class="filter-pill">Month: December ▾</span>
+              <span class="filter-pill">Data Refresh</span>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="filter-pill">Notice Upload</span>
+              <span class="filter-pill">Staff ID: SR1015</span>
+              <span class="filter-pill">Target vs Ach</span>
+              <span class="filter-pill">7-Day Report</span>
+              <span class="filter-pill">Portal Settings</span>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 1: DAILY ORDERS -->
+          <div id="av-daily" class="admin-view active">
+            <div class="chart-row">
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>Sales Point-wise Target vs Achievement</h3><span>বারে মাউস নিন</span></div>
+                <div class="sp-bars" id="demoSpBars"></div>
+              </div>
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>Total Target vs AVG</h3><span>রিংয়ে মাউস নিন (% ছাড়া AVG)</span></div>
+                <div class="donut" style="background:conic-gradient(#34d399 0deg 270deg, #f59e0b 270deg 360deg);"
+                     onmousemove="showDemoTip(event, 'Total Target vs AVG', [['Total Target', '৳12,50,000'], ['Total Achieved', '৳9,37,500'], ['Remaining', '৳3,12,500'], ['Daily Avg Sales', '৳1,87,500'], ['Avg / Active SR', '৳19,531']])"
+                     onmouseleave="hideDemoTip()">
+                  <div class="donut-in"><small>DAILY AVG</small><strong>৳1,87,500</strong><em>Tot: ৳12,50,000</em></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="daily-bottom-grid">
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>TARGET VS ACHIEVEMENT</h3><span>হোভারে বিস্তারিত</span></div>
+                <div class="donut" style="background:conic-gradient(#34d399 0deg 270deg, #f59e0b 270deg 360deg);"
+                     onmousemove="showDemoTip(event, 'Daily Target vs Achievement', [['Target (৳)', '৳12,50,000'], ['Achieved (৳)', '৳9,37,500'], ['Achievement %', '75%'], ['Avg / SR', '৳19,531']])"
+                     onmouseleave="hideDemoTip()">
+                  <div class="donut-in"><small>ACHIEVEMENT</small><strong style="font-size:21px;">75%</strong></div>
+                </div>
+              </div>
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>BRAND TOTALS (SKU Breakdown)</h3><span class="chip ok">Total: 142 Orders · 380 Ctn · 9,240 Pcs · ৳9,37,500</span></div>
+                <div class="brand-pair">
+                  <div class="bcol">
+                    <div class="bhead"><span style="color:var(--accent);">Fresh Beverage</span><span style="color:var(--green);">৳5,42,000 · 185 Ctn</span></div>
+                    <div class="bsku"><span>• 500ml Bottle</span><span>110 Ctn 12 Pcs · ৳2,94,000</span></div>
+                    <div class="bsku"><span>• 1L Family Pack</span><span>75 Ctn · ৳2,48,000</span></div>
+                  </div>
+                  <div class="bcol">
+                    <div class="bhead"><span style="color:var(--accent);">Spark Snacks</span><span style="color:var(--green);">৳3,95,500 · 195 Ctn</span></div>
+                    <div class="bsku"><span>• Classic Chips 20g</span><span>120 Ctn · ৳2,35,000</span></div>
+                    <div class="bsku"><span>• Masala Twist 35g</span><span>75 Ctn · ৳1,60,500</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>SR ID</th><th>Name</th><th>Sales Point</th><th>Route / Shop</th><th>Carton</th><th>Pcs</th><th>Order Amount</th><th>Memo Action</th></tr></thead>
+                <tbody>
+                  <tr><td>SR1015</td><td>Md. Shakil</td><td>Dhaka North</td><td>Mirpur · Bismillah Ent. (SHP-104)</td><td>6</td><td>150</td><td><b>৳6,090</b></td><td><button class="btn" style="height:22px;font-size:10.5px;" onclick="openModule('memo')">Memo Print</button></td></tr>
+                  <tr><td>SR1028</td><td>Ariful Islam</td><td>Sylhet</td><td>Zindabazar · Al-Madina Store</td><td>10</td><td>240</td><td><b>৳10,800</b></td><td><button class="btn" style="height:22px;font-size:10.5px;" onclick="openModule('memo')">Memo Print</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 2: SR SUMMARY -->
+          <div id="av-srsummary" class="admin-view">
+            <div class="card-head"><h3>SR-wise Order &amp; Target vs Achievement Summary</h3><span class="btn">⬇ SR Summary Excel Download</span></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Area</th><th>Sales Point</th><th>SR ID</th><th>SR Name</th><th>Shops Visited</th><th>Orders</th><th>Carton</th><th>Total Pcs</th><th>Target (৳)</th><th>Achieved (৳)</th><th>Remaining (৳)</th><th>Ach %</th></tr></thead>
+                <tbody>
+                  <tr><td>Dhaka</td><td>Dhaka North</td><td>SR1015</td><td>Md. Shakil Ahmed</td><td>16</td><td>18</td><td>64</td><td>1,540</td><td>৳1,80,000</td><td style="color:var(--green);">৳1,56,000</td><td>৳24,000</td><td><b>86.7%</b></td></tr>
+                  <tr><td>Sylhet</td><td>Sylhet</td><td>SR1028</td><td>Ariful Islam</td><td>12</td><td>14</td><td>48</td><td>1,152</td><td>৳1,50,000</td><td style="color:var(--green);">৳1,18,500</td><td>৳31,500</td><td><b>79.0%</b></td></tr>
+                  <tr><td>Mymensingh</td><td>Mymensingh</td><td>SR1042</td><td>Rashedul Islam</td><td>9</td><td>10</td><td>32</td><td>768</td><td>৳1,40,000</td><td style="color:var(--amber);">৳84,000</td><td>৳56,000</td><td><b>60.0%</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 3: SKU / BRAND -->
+          <div id="av-skubrand" class="admin-view">
+            <div class="chart-row">
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>Brand-wise SKUs &amp; Orders</h3><span>Hover on Bars</span></div>
+                <div class="sp-bars" id="demoBrandBars"></div>
+              </div>
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>Ordered SKUs / Total SKUs</h3><span>AVG / BRAND (No %)</span></div>
+                <div class="donut" style="background:conic-gradient(#34d399 0deg 300deg, #f59e0b 300deg 360deg);"
+                     onmousemove="showDemoTip(event, 'SKU Coverage &amp; Brand Avg', [['Total SKUs', '24 SKUs'], ['Ordered SKUs', '20 SKUs'], ['Active Brands', '4 Brands'], ['Total Value', '৳9,37,500'], ['Avg / Brand', '৳2,34,375']])"
+                     onmouseleave="hideDemoTip()">
+                  <div class="donut-in"><small>AVG / BRAND</small><strong>৳2,34,375</strong><em>20 / 24 SKUs</em></div>
+                </div>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Brand</th><th>SKU Name</th><th>Pcs / Ctn</th><th>Orders</th><th>Carton</th><th>Loose Pcs</th><th>Total Pcs</th><th>Order Amount (৳)</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Fresh Beverage</b></td><td>500ml Bottle</td><td>24</td><td>68</td><td>110</td><td>12</td><td>2,652</td><td><b>৳2,94,000</b></td></tr>
+                  <tr><td><b>Fresh Beverage</b></td><td>1L Family Pack</td><td>12</td><td>42</td><td>75</td><td>0</td><td>900</td><td><b>৳2,48,000</b></td></tr>
+                  <tr><td><b>Spark Snacks</b></td><td>Classic Potato Chips 20g</td><td>30</td><td>55</td><td>120</td><td>0</td><td>3,600</td><td><b>৳2,35,000</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 4: TSO / ASM -->
+          <div id="av-tsoasm" class="admin-view">
+            <div class="kpi-row">
+              <div class="kpi-tile"><small>TSO / ASM Allocated</small><b>33</b></div>
+              <div class="kpi-tile"><small>Team Target (৳)</small><b>৳12,50,000</b></div>
+              <div class="kpi-tile"><small>Team Achieved (৳)</small><b style="color:var(--green);">৳9,37,500</b></div>
+              <div class="kpi-tile"><small>Overall Ach %</small><b>75.0%</b></div>
+            </div>
+            <div class="card-box" style="margin-bottom:10px;">
+              <div class="card-head"><h3>TSO / ASM Target vs Achievement Bar Chart</h3><span>বারে মাউস নিলে টিমের সব হিসাব দেখাবে</span></div>
+              <div class="sp-bars" id="demoTsoBars"></div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>TSO / ASM ID</th><th>Name</th><th>Role</th><th>Area</th><th>Sales Point</th><th>Target (৳)</th><th>Achieved (৳)</th><th>Ach %</th><th>Remaining</th><th>Total SRs</th><th>Active SRs</th><th>Retails Ordered</th></tr></thead>
+                <tbody>
+                  <tr><td><b>CPS1115</b></td><td>Saif Hossain</td><td>TSO</td><td>Mymensingh</td><td>Mymensingh</td><td>৳3,20,000</td><td style="color:var(--green);">৳2,56,000</td><td><b>80%</b></td><td>৳64,000</td><td>21</td><td>18</td><td>112</td></tr>
+                  <tr><td><b>CPS1119</b></td><td>Mohiuddin Rahul</td><td>TSO</td><td>Sylhet</td><td>Sylhet</td><td>৳2,80,000</td><td style="color:var(--green);">৳2,15,000</td><td><b>77%</b></td><td>৳65,000</td><td>23</td><td>20</td><td>98</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 5: ACTIVE STAFF & SR RETENTION -->
+          <div id="av-activestaff" class="admin-view">
+            <div class="sr-ret-grid">
+              <div class="card-box" style="margin:0;">
+                <div class="card-head"><h3>SR WORKFORCE</h3><b>169</b></div>
+                <div class="kpi-row" style="grid-template-columns:1fr 1fr;margin-bottom:8px;">
+                  <div class="kpi-tile"><small>Prime SR</small><b>93</b></div>
+                  <div class="kpi-tile"><small>Campaign SR</small><b>76</b></div>
+                </div>
+                <p style="margin:4px 0;font-size:11.5px;">Allocated: Urban <b>61</b> · Rural <b>64</b> · Metro <b>44</b></p>
+                <p style="margin:4px 0 8px;font-size:11.5px;color:var(--green);">Active: <b>152</b> (90% Retention)</p>
+                <div style="padding:8px 10px;border-radius:8px;border:1px solid rgba(251,113,133,0.45);background:rgba(251,113,133,0.12);display:flex;justify-content:space-between;align-items:center;">
+                  <div><b>SR ATTRITION</b><br><small style="color:var(--muted);">This month inactive</small></div>
+                  <b style="font-size:20px;color:var(--red);">10</b>
+                </div>
+              </div>
+
+              <div class="card-box" style="margin:0;">
+                <div class="card-head">
+                  <h3>SR Retention &amp; Dropout Note (Inactive &amp; At-Risk SRs)</h3>
+                  <div class="pill-row">
+                    <button class="pill-tab active" onclick="switchShowcaseRet('this', this)">This Month (10)</button>
+                    <button class="pill-tab" onclick="switchShowcaseRet('last', this)">Last Month (12)</button>
+                    <button class="pill-tab" onclick="switchShowcaseRet('risk', this)">At-Risk 7d+ (9)</button>
+                  </div>
+                </div>
+                <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);">
+                  <div class="kpi-tile"><small>Left / Inactive</small><b style="color:var(--amber);">10 SRs</b></div>
+                  <div class="kpi-tile"><small>Avg Tenure</small><b>4.8 Months</b></div>
+                  <div class="kpi-tile"><small>New Joiners</small><b>14 SRs</b></div>
+                  <div class="kpi-tile"><small>At-Risk (7+ Days)</small><b style="color:var(--red);">9 SRs</b></div>
+                </div>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>SR ID &amp; Name</th><th>Sales Point</th><th>Joining Date</th><th>Last Working Day</th><th>Tenure</th><th>Note / Status</th></tr></thead>
+                    <tbody id="retTblBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-box" style="margin:0;">
+              <div class="card-head"><h3>Monthly Activity Attrition Combo Chart (2026)</h3><span>Hover on Any Month Bar / Point</span></div>
+              <svg viewBox="0 0 680 135" style="width:100%;height:135px;display:block;" id="demoAttritionSvg"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFACE 5: DEPOT STOCK & INVENTORY CONTROL -->
+    <section id="mod-inventory" class="mod-panel">
+      <div class="card-box">
+        <div class="card-head">
+          <h3>Interface 5: Depot Stock &amp; Inventory Control (Inventory Manager &amp; Admin View)</h3>
+          <span>প্রতিটি ডিপোর আলাদা স্টক, নতুন প্রোডাক্ট ও অটো-ডিডাক্ট লেজার</span>
+        </div>
+        <div class="portal-shell">
+          <div class="portal-row1">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="zrs-logo" style="width:28px;height:28px;"><img src="icon-192.png?v=zur1" alt="ZRS"></div>
+              <strong style="color:var(--accent);">Depot Stock &amp; Inventory Control</strong>
+              <span class="chip ok">Inventory Manager</span>
+            </div>
+            <div style="display:flex;gap:6px;"><span class="btn">← Admin Dashboard</span><span class="btn">Refresh Stock</span><span class="btn">Log out</span></div>
+          </div>
+          <div class="kpi-row" style="grid-template-columns:repeat(5,1fr);">
+            <div class="kpi-tile"><small>Active SKUs</small><b>24</b></div>
+            <div class="kpi-tile"><small>Depots Active</small><b>8</b></div>
+            <div class="kpi-tile"><small>Total Stock (Pcs)</small><b>48,250</b></div>
+            <div class="kpi-tile"><small>Low Stock Alerts</small><b style="color:var(--amber);">3 SKUs</b></div>
+            <div class="kpi-tile"><small>Stock Value (৳)</small><b style="color:var(--green);">৳28,45,000</b></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="card-box" style="margin:0;">
+              <div class="card-head"><h3>Depot Stock In / Damage / Set Stock</h3></div>
+              <p style="font-size:12px;color:var(--muted);margin:0;">• Action Modes: <b>Stock In (+), Damage/Adjust Out (-), Set Exact Stock (=)</b><br>• Sales Point + Brand + SKU + Carton + Loose Pcs + Challan Ref<br>• Save দিলেই ব্যাকএন্ড স্টক সাথে সাথে আপডেট হয় ও Ledger-এ রেকর্ড থাকে।</p>
+            </div>
+            <div class="card-box" style="margin:0;">
+              <div class="card-head"><h3>Add / Update SKU Catalog &amp; Pricing</h3></div>
+              <p style="font-size:12px;color:var(--muted);margin:0;">• Brand, SKU Name, Pcs Per Carton, Pcs Rate (৳), Carton Price, Active Status.<br>• নতুন SKU যোগ করলে সাথে সাথে SR অ্যাপ ও Admin রিপোর্টে চলে আসে।</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Type</th><th>Depot / Sales Point</th><th>Brand &amp; SKU</th><th>Change Pcs</th><th>New Balance</th><th>Memo / Challan</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>2026-12-04 14:22</td><td><span class="chip warn">ORDER_OUT</span></td><td>Dhaka North</td><td>Fresh Beverage · 500ml</td><td>-150 Pcs</td><td>3,372 Pcs</td><td>#INV-261204-08</td><td><span class="chip ok">OK</span></td></tr>
+                <tr><td>2026-12-04 10:05</td><td><span class="chip ok">STOCK_IN</span></td><td>Sylhet</td><td>Fresh Beverage · 1L Pack</td><td>+600 Pcs</td><td>744 Pcs</td><td>CH-2091</td><td><span class="chip ok">Verified</span></td></tr>
+                <tr><td>2026-12-03 18:10</td><td><span class="chip bad">LOW_ALERT</span></td><td>Mymensingh</td><td>Spark Snacks · Chips 20g</td><td>-90 Pcs</td><td>45 Pcs</td><td>#INV-261203-41</td><td><span class="chip warn">Reorder Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFACE 6: MEMO PRINT, PORTAL SETTINGS & SALES PITCH -->
+    <section id="mod-memo" class="mod-panel">
+      <div class="grid-2" style="margin-bottom:13px;">
+        <div class="card-box" style="margin:0;">
+          <div class="card-head">
+            <h3>Interface 6A: Multi-Format Sales Memo Invoice</h3>
+            <div class="pill-row">
+              <button class="pill-tab active" onclick="setMemoSize('520px', 'Half-A4 (2/Page)', this)">Half-A4</button>
+              <button class="pill-tab" onclick="setMemoSize('100%', 'Full A4', this)">Full A4</button>
+              <button class="pill-tab" onclick="setMemoSize('280px', 'Thermal 80mm POS', this)">80mm POS</button>
+            </div>
+          </div>
+          <div id="demoMemoWrap" class="memo-box" style="max-width:520px;">
+            <div style="text-align:center;border-bottom:2px solid #111;padding-bottom:4px;margin-bottom:6px;">
+              <strong style="font-size:15px;">ZRS SALES &amp; DISTRIBUTION</strong><br>
+              <span id="demoMemoSub" style="font-size:10px;">Print Mode: Half-A4 (2/Page) · Bulk Print Supported</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:6px;">
+              <span><b>Outlet:</b> Bismillah Enterprise (SHP-104)</span>
+              <span><b>Memo:</b> #INV-261204-08</span>
+            </div>
+            <table>
+              <thead><tr><th>Brand - SKU</th><th>Qty</th><th style="text-align:right;">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Fresh Beverage - 500ml</td><td>4 Ctn 6 Pcs</td><td style="text-align:right;">৳4,590</td></tr>
+                <tr><td>Spark Snacks - Chips 20g</td><td>2 Ctn</td><td style="text-align:right;">৳1,500</td></tr>
+              </tbody>
+            </table>
+            <div style="display:flex;justify-content:space-between;font-weight:800;margin-top:7px;">
+              <span>In Words: Six Thousand Ninety Taka Only</span>
+              <span>Total: ৳6,090</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box" style="margin:0;">
+          <div class="card-head"><h3>Interface 6B: Portal Settings &amp; White-Label Control</h3><span>Full Admin Only</span></div>
+          <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.7;">
+            <li><b>Custom Branding:</b> পোর্টাল টাইটেল, লগইন হেডার, অ্যাডমিন হেডার এবং কাস্টম ব্যাজ টেক্সট পরিবর্তন।</li>
+            <li><b>Memo Invoice Header:</b> কোম্পানির নাম, ঠিকানা ও হেল্পলাইন ফোন নম্বর সরাসরি পোর্টাল থেকেই সেট করা যায়।</li>
+            <li><b>11 Built-in Themes:</b> Dark Gold, Carbon Mint, Ocean, Emerald, Purple, Sunset, Rose, Sapphire, Quantum Teal &amp; Light White — PWA উইন্ডো বারসহ পুরো অ্যাপ থিম-ম্যাচড হয়।</li>
+            <li><b>Announcement Broadcaster:</b> ১ ক্লিকে অফার/সার্কুলার PDF বা ইমেজ আপলোড করলে সব SR ও TSO লগইনে দেখতে পায়।</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-box" style="margin:0;">
+        <div class="card-head"><h3>ক্লায়েন্ট কেন এই সফটওয়্যার কিনবে? (ROI &amp; Key Selling Points)</h3><span>Print / Save PDF Brochure দিয়ে শেয়ার করুন</span></div>
+        <div class="roi-grid">
+          <div class="roi-card"><h4>১. মাসিক সার্ভার খরচ শূন্য</h4><p>Google Workspace / Sheets-এ রান হওয়ায় ক্লায়েন্টকে আলাদা VPS বা ইউজার-ভিত্তিক মাসিক সাবস্ক্রিপশন ফি দিতে হয় না।</p></div>
+          <div class="roi-card"><h4>২. ভুয়া ভিজিট ও স্টক লিকেজ বন্ধ</h4><p>GPS + লাইভ ক্যামেরা ও অটো ডিপো স্টক ডিডাকশনের কারণে ভুয়া অর্ডার বা ডিপো স্টকের হিসাব মিল না থাকার সুযোগ নেই।</p></div>
+          <div class="roi-card"><h4>৩. দ্রুত ইনভয়েসিং ও Excel এক্সপোর্ট</h4><p>অর্ডার সাবমিটের পরপরই মেমো প্রিন্ট ও ডেইলি/মাসিক সব রিপোর্ট ১ ক্লিকে Excel-এ ডাউনলোড করা যায়।</p></div>
+          <div class="roi-card"><h4>৪. ২৪ ঘণ্টায় কাস্টম ব্র্যান্ডিং লাইভ</h4><p>কোম্পানির লোগো, মেমো হেডার ও ডিপো তালিকা বসিয়েই অ্যান্ড্রয়েড ও ডেস্কটপে Installable অ্যাপ হিসেবে চালু করা যায়।</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="demoTip"></div>
+
+  <script>
+    function setDemoTheme(t) {
+      if (t === "gold") document.body.removeAttribute("data-demo-theme");
+      else document.body.setAttribute("data-demo-theme", t);
+    }
+
+    function openModule(id, btn) {
+      document.querySelectorAll(".mod-tab").forEach(function(b) { b.classList.remove("active"); });
+      document.querySelectorAll(".mod-panel").forEach(function(p) { p.classList.remove("active"); });
+      if (!btn) btn = document.querySelector('.mod-tab[data-mod="' + id + '"]');
+      if (btn) btn.classList.add("active");
+      var panel = document.getElementById("mod-" + id);
+      if (panel) panel.classList.add("active");
+    }
+
+    function openAdminTab(id, btn) {
+      document.querySelectorAll(".asub").forEach(function(b) { b.classList.remove("active"); });
+      document.querySelectorAll(".admin-view").forEach(function(v) { v.classList.remove("active"); });
+      if (!btn) btn = document.querySelector('.asub[data-av="' + id + '"]');
+      if (btn) btn.classList.add("active");
+      document.getElementById("av-" + id).classList.add("active");
+    }
+
+    function openPhoneTab(id, btn) {
+      document.querySelectorAll(".ptab").forEach(function(b) { b.classList.remove("active"); });
+      document.querySelectorAll(".p-screen").forEach(function(s) { s.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      document.getElementById(id).classList.add("active");
+    }
+
+    function updateDemoOrderCalc() {
+      var parts = document.getElementById("demoSkuSel").value.split("|");
+      var ppc = Number(parts[0]), price = Number(parts[1]);
+      var ctn = Math.max(0, Number(document.getElementById("demoCtnQty").value || 0));
+      var pcs = Math.max(0, Number(document.getElementById("demoPcsQty").value || 0));
+      var totPcs = ctn * ppc + pcs;
+      document.getElementById("demoCalcDetail").textContent = totPcs + " Pcs × ৳" + price;
+      document.getElementById("demoCalcAmt").textContent = "৳" + (totPcs * price).toLocaleString();
+    }
+
+    function setMemoSize(maxW, label, btn) {
+      document.querySelectorAll("#mod-memo .pill-tab").forEach(function(b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      document.getElementById("demoMemoWrap").style.maxWidth = maxW;
+      document.getElementById("demoMemoSub").textContent = "Print Mode: " + label + " · Bulk Print Supported";
+    }
+
+    var tip = document.getElementById("demoTip");
+    function showDemoTip(ev, title, rows) {
+      var h = '<div class="t">' + title + '</div>';
+      rows.forEach(function(r) { h += '<div class="r"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; });
+      tip.innerHTML = h; tip.style.display = "block";
+      var x = ev.clientX + 14, y = ev.clientY - 12;
+      if (x + 210 > window.innerWidth) x = ev.clientX - 210;
+      if (y + 150 > window.innerHeight) y = window.innerHeight - 160;
+      tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+    }
+    function hideDemoTip() { tip.style.display = "none"; }
+
+    // Render Interactive Bars (Sales Point, Brand, TSO)
+    function renderBars_(containerId, rows, labelBuilder) {
+      var wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      var maxT = Math.max.apply(null, rows.map(function(r) { return r.tg; })) || 1;
+      rows.forEach(function(d) {
+        var h = Math.round((d.tg / maxT) * 115);
+        var achH = Math.round((d.ach / d.tg) * h);
+        var remH = Math.max(4, h - achH);
+        var el = document.createElement("div");
+        el.className = "sp-bar";
+        el.innerHTML =
+          '<div style="font-size:10.5px;font-weight:700;color:var(--accent);">' + d.top + '</div>' +
+          '<div class="sp-stack" style="height:' + h + 'px"><div class="sp-rem" style="height:' + remH + 'px"></div><div class="sp-ach" style="height:' + achH + 'px"></div></div>' +
+          '<div style="font-size:10.5px;color:var(--muted);">' + d.n + '</div>';
+        el.onmousemove = function(e) { showDemoTip(e, d.title, labelBuilder(d)); };
+        el.onmouseleave = hideDemoTip;
+        wrap.appendChild(el);
+      });
+    }
+
+    renderBars_("demoSpBars", [
+      { n:"Dhaka", title:"Dhaka North Point", tg:320000, ach:275000, top:"86%", srs:"14 / 15" },
+      { n:"Sylhet", title:"Sylhet Depot", tg:280000, ach:215000, top:"77%", srs:"10 / 12" },
+      { n:"Mymen.", title:"Mymensingh Point", tg:240000, ach:162000, top:"68%", srs:"9 / 11" },
+      { n:"Tangail", title:"Tangail Point", tg:210000, ach:158000, top:"75%", srs:"8 / 9" },
+      { n:"B.Baria", title:"B.Baria Point", tg:200000, ach:127500, top:"64%", srs:"7 / 8" }
+    ], function(d) {
+      return [["Total Target", "৳"+d.tg.toLocaleString()], ["Achieved", "৳"+d.ach.toLocaleString()], ["Remaining", "৳"+(d.tg-d.ach).toLocaleString()], ["Active SRs", d.srs]];
+    });
+
+    renderBars_("demoBrandBars", [
+      { n:"Fresh Bev", title:"Fresh Beverage", tg:10, ach:9, top:"9/10", val:542000, ord:110 },
+      { n:"Spark", title:"Spark Snacks", tg:8, ach:7, top:"7/8", val:395500, ord:82 },
+      { n:"Pure Care", title:"Pure Personal Care", tg:6, ach:4, top:"4/6", val:125000, ord:34 }
+    ], function(d) {
+      return [["Ordered / Total SKUs", d.ach+" / "+d.tg], ["Total Orders", String(d.ord)], ["Order Value", "৳"+d.val.toLocaleString()], ["Avg / Order", "৳"+Math.round(d.val/d.ord).toLocaleString()]];
+    });
+
+    renderBars_("demoTsoBars", [
+      { n:"Saif (TSO)", title:"Saif Hossain · Mymensingh", tg:320000, ach:256000, top:"80%", sr:"18/21" },
+      { n:"Rahul (TSO)", title:"Mohiuddin Rahul · Sylhet", tg:280000, ach:215000, top:"77%", sr:"20/23" },
+      { n:"Shuvo (TSO)", title:"Shuvo Bhuiyan · B.Baria", tg:240000, ach:168000, top:"70%", sr:"10/12" },
+      { n:"Nahid (TSO)", title:"Nahid Hasan · Tangail", tg:210000, ach:165000, top:"79%", sr:"13/15" }
+    ], function(d) {
+      return [["Team Target", "৳"+d.tg.toLocaleString()], ["Team Achieved", "৳"+d.ach.toLocaleString()], ["Remaining", "৳"+(d.tg-d.ach).toLocaleString()], ["Active SRs", d.sr]];
+    });
+
+    // Retention Tab Data
+    var retData = {
+      this: [
+        ["SR-1042 · Rashedul Islam", "Mymensingh", "2026-06-12", "2026-11-28", "5m 16d", "Inactive 6 Days", "warn"],
+        ["SR-1114 · Sohel Rana", "Sylhet", "2026-11-05", "2026-11-27", "22 Days", "Early Churn (<60d)", "bad"],
+        ["SR-1065 · Naim Ahmed", "B.Baria", "2026-07-18", "2026-11-24", "4m 6d", "At-Risk (10d No Order)", "warn"]
+      ],
+      last: [
+        ["SR-1019 · Monir Hossain", "Sylhet", "2026-04-10", "2026-11-20", "7m 10d", "Stopped in Last Month", "bad"],
+        ["SR-1094 · Tanvir Alam", "Tangail", "2026-10-01", "2026-11-18", "1m 17d", "Early Exit (<60d)", "bad"]
+      ],
+      risk: [
+        ["SR-1065 · Naim Ahmed", "B.Baria", "2026-07-18", "2026-11-24", "4m 6d", "No order 10 days", "warn"],
+        ["SR-1012 · Mostafizur Rahman", "Valuka", "2026-08-01", "2026-11-22", "3m 21d", "No order 12 days", "bad"]
+      ]
+    };
+    function switchShowcaseRet(k, btn) {
+      document.querySelectorAll("#av-activestaff .pill-tab").forEach(function(b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      document.getElementById("retTblBody").innerHTML = retData[k].map(function(r) {
+        return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="chip ' + r[6] + '">' + r[5] + '</span></td></tr>';
+      }).join("");
+    }
+    switchShowcaseRet("this", document.querySelector("#av-activestaff .pill-tab.active"));
+
+    // Monthly Attrition SVG with Hover
+    var attSvg = document.getElementById("demoAttritionSvg");
+    var attMonths = [
+      {m:"Jul 2026", left:6, act:158, rate:"3.8%"}, {m:"Aug 2026", left:8, act:160, rate:"4.9%"},
+      {m:"Sep 2026", left:7, act:162, rate:"4.3%"}, {m:"Oct 2026", left:11, act:155, rate:"6.6%"},
+      {m:"Nov 2026", left:12, act:150, rate:"7.4%"}, {m:"Dec 2026", left:10, act:152, rate:"6.2%"}
+    ];
+    var pts = [];
+    attMonths.forEach(function(it, idx) {
+      var x = 70 + idx * 105, bh = it.left * 6.5, yb = 110 - bh, yl = 102 - parseFloat(it.rate) * 9;
+      pts.push(x + "," + yl);
+      var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", x - 16); rect.setAttribute("y", yb); rect.setAttribute("width", 32); rect.setAttribute("height", bh);
+      rect.setAttribute("rx", 4); rect.setAttribute("fill", "rgba(56,189,248,0.55)"); rect.style.cursor = "pointer";
+      rect.onmousemove = function(e) { showDemoTip(e, it.m + " Attrition", [["Month Active SRs", String(it.act)], ["Left / Attrition", it.left+" SRs"], ["Attrition Rate", it.rate]]); };
+      rect.onmouseleave = hideDemoTip;
+      attSvg.appendChild(rect);
+      var txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      txt.setAttribute("x", x); txt.setAttribute("y", 128); txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("fill", "#9aa7b8"); txt.setAttribute("font-size", "11"); txt.textContent = it.m;
+      attSvg.appendChild(txt);
+    });
+    var poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    poly.setAttribute("fill", "none"); poly.setAttribute("stroke", "#e5c158"); poly.setAttribute("stroke-width", "2.5"); poly.setAttribute("points", pts.join(" "));
+    attSvg.appendChild(poly);
+
+    // 10-Step Guided Presentation Tour (cycles through all Interfaces & all 5 Admin Tabs!)
+    var tourSteps = [
+      { mod:"login", title:"Step 1 / 10 — Login Portal & 7 Role Permissions", desc:"লগইন থেকেই SR, TSO/ASM, Inventory Manager, Area Admin ও Full Admin-এর আলাদা সিকিউর ইন্টারফেস।" },
+      { mod:"srapp", phone:"p2", title:"Step 2 / 10 — SR Mobile App: Retail Profile & Camera GPS", desc:"রুট অনুযায়ী দোকান নির্বাচন, অটো শপ কোড (SHP-###) এবং লাইভ ক্যামেরা/GPS ভিজিট।" },
+      { mod:"srapp", phone:"p3", title:"Step 3 / 10 — SR Mobile App: Order & Live Depot Stock", desc:"অর্ডার করার সাথে সাথেই ডিপো স্টক যাচাই ও Carton + Loose Pcs অটো মূল্য হিসাব।" },
+      { mod:"tsodash", title:"Step 4 / 10 — TSO / ASM Self-Service Dashboard", desc:"সুপারভাইজার নিজের এরিয়ার সব SR-এর টার্গেট, অ্যাচিভমেন্ট ও Retail Coverage সরাসরি দেখবে।" },
+      { mod:"admin", av:"daily", title:"Step 5 / 10 — Admin Tab 1: Daily Orders, Target AVG & Brand SKUs", desc:"Daily/Monthly Target vs AVG চার্ট, হোভার ডিটেইল এবং ২-কলাম Brand + SKU কার্ড।" },
+      { mod:"admin", av:"srsummary", title:"Step 6 / 10 — Admin Tab 2: SR-wise Summary & Excel Export", desc:"প্রতিটি SR-এর দোকানের সংখ্যা, অর্ডার, কার্টন, টার্গেট বনাম অ্যাচিভমেন্ট ও বাকি টাকা।" },
+      { mod:"admin", av:"skubrand", title:"Step 7 / 10 — Admin Tab 3: Brand & SKU Sales Report", desc:"কোন ব্র্যান্ডের কয়টি SKU অর্ডার হয়েছে এবং মোট কত টাকার সেলস হয়েছে তার লাইভ রিপোর্ট।" },
+      { mod:"admin", av:"tsoasm", title:"Step 8 / 10 — Admin Tab 4: TSO / ASM Performance Monitoring", desc:"সুপারভাইজারদের আলাদা বার চার্ট, টিম টার্গেট বনাম অ্যাচিভমেন্ট এবং রিটেইল কাভারেজ।" },
+      { mod:"admin", av:"activestaff", title:"Step 9 / 10 — Admin Tab 5: SR Retention, Dropout & Attrition", desc:"চলে যাওয়া SR তালিকা (Joining & Last Working Day), Avg Tenure এবং At-Risk 7d+ সতর্কতা।" },
+      { mod:"inventory", title:"Step 10 / 10 — Depot Inventory Control & Multi-Format Memo", desc:"ডিপো স্টক ইন/ড্যামেজ অ্যাডজাস্ট, লেজার এবং Half-A4 / A4 / Thermal 80mm মেমো প্রিন্ট।" }
+    ];
+    var tourIdx = 0, tourTimer = null;
+    function applyTourStep() {
+      var s = tourSteps[tourIdx];
+      openModule(s.mod);
+      if (s.av) openAdminTab(s.av);
+      if (s.phone) openPhoneTab(s.phone);
+      document.getElementById("tourStepTitle").textContent = s.title;
+      document.getElementById("tourStepDesc").textContent = s.desc;
+    }
+    function toggleAutoTour() {
+      if (tourTimer) { stopAutoTour(); return; }
+      tourIdx = 0;
+      document.getElementById("tourOverlayBar").classList.add("visible");
+      var btn = document.getElementById("tourBtn");
+      btn.classList.remove("primary"); btn.classList.add("playing"); btn.textContent = "⏸ Pause Guided Tour";
+      applyTourStep();
+      tourTimer = setInterval(nextTourStep, 5000);
+    }
+    function nextTourStep() { tourIdx = (tourIdx + 1) % tourSteps.length; applyTourStep(); }
+    function prevTourStep() { tourIdx = (tourIdx - 1 + tourSteps.length) % tourSteps.length; applyTourStep(); }
+    function stopAutoTour() {
+      clearInterval(tourTimer); tourTimer = null;
+      document.getElementById("tourOverlayBar").classList.remove("visible");
+      var btn = document.getElementById("tourBtn");
+      btn.classList.remove("playing"); btn.classList.add("primary"); btn.textContent = "▶ Auto Guided Tour (ভিডিও স্টাইল)";
+    }
+  </script>
+</body>
+</html>
