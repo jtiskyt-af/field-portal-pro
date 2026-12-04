@@ -821,13 +821,13 @@
     #adminSection .admin-filter-controls { border:0 !important; box-shadow:none !important; }
     #adminSection .admin-filter-controls input,
     #adminSection .admin-filter-controls select { border:0 !important; box-shadow:none !important; outline-color:transparent; }
-    /* Fit the SUP/CAC summary and its ratio chart to equal grid edges. */
+    /* Compact left summary + wide right Target vs Achievement bar chart on SUP/TSO/ASM tab. */
     #adminSection #supCacDashboardLayout.sup-cac-mode {
       box-sizing:border-box !important;
-      grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr) !important;
-      grid-template-rows:minmax(220px,auto) !important;
+      grid-template-columns:minmax(240px,330px) minmax(0,1fr) !important;
+      grid-template-rows:minmax(240px,auto) !important;
       align-items:stretch !important;
-      column-gap:8px !important;
+      column-gap:10px !important;
     }
     #adminSection #supCacDashboardLayout.sup-cac-mode #executiveDashboardSection,
     #adminSection #supCacDashboardLayout.sup-cac-mode .primary-chart-box {
@@ -838,6 +838,15 @@
       height:100% !important;
       align-self:stretch !important;
       margin:0 !important;
+    }
+    #adminSection #supCacDashboardLayout.sup-cac-mode #statsSummary.sup-cac-view #supSummaryGroup {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      gap:5px !important;
+      padding:6px !important;
+    }
+    #adminSection #supCacDashboardLayout.sup-cac-mode #statsSummary.sup-cac-view .metric-card-group .metric-card {
+      min-height:36px !important;
+      padding:4px 6px !important;
     }
     #adminSection #supCacDashboardLayout.sup-cac-mode #executiveDashboardSection { grid-column:1 !important; grid-row:1 !important; }
     #adminSection #supCacDashboardLayout.sup-cac-mode .primary-chart-box { grid-column:2 !important; grid-row:1 !important; }
